@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63c8011c3511d493ea0ef6609104347b, type: 3}
+  m_Name: weapon_pisau
+  m_EditorClassIdentifier: Assembly-CSharp::DeepSeaDive.Game.ItemData
+  id: weapon_pisau
+  displayName: Dive Knife
+  icon: {fileID: 21300000, guid: ce39b37f5db454f9bb31aeaceb7063d5, type: 3}
+  prefab: {fileID: 3624749256883203733, guid: ca7c12dbb93ac4c7db6131dbef1a1073, type: 3}
+  junk: 0
+  twoHanded: 0
+  maxStack: 1
+  price: 0
+  rarity: 0
+  weight: 0
+  damage: 10
+  range: 1
+  cooldown: 0.8
+  stagger: 0.3
+  push: 0.5
+  handClip: serang_pisau
+  swingSound: sfx_pisau

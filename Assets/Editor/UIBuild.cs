@@ -19,9 +19,13 @@ public static class UIBuild
     // Relative to Assets/, so it survives a different user folder as long as both projects stay in Documents.
     const string Source = "../../../../Blender/ALP Comgraph/UI Asset";
 
+    // "Diving instrument" palette: one brass accent, flat dark panels, thin grey-teal lines.
     static readonly Color White = Color.white, Dim = new Color32(2, 10, 14, 205), Shade = new Color32(4, 15, 19, 185);
-    static readonly Color Cyan = new Color32(0x7F, 0xD0, 0xE0, 255), Yellow = new Color32(0xE0, 0xA8, 0x2E, 255);
-    static readonly Color Red = new Color32(0xD6, 0x4A, 0x3C, 255), Ink = new Color32(10, 20, 24, 255), Soft = new Color32(196, 222, 228, 255);
+    static readonly Color Deep = new Color32(0x0B, 0x14, 0x18, 255), Hull = new Color32(0x14, 0x23, 0x2A, 255);
+    static readonly Color Line = new Color32(0x2C, 0x46, 0x50, 255), Bright = new Color32(0xE8, 0xEE, 0xF0, 255);
+    static readonly Color Muted = new Color32(0x8F, 0xA3, 0xAA, 255), Brass = new Color32(0xE2, 0xA9, 0x3B, 255);
+    static readonly Color Danger = new Color32(0xD9, 0x57, 0x3F, 255), Good = new Color32(0x5F, 0xBF, 0x8F, 255);
+    static readonly Color Ink = new Color32(0x1A, 0x12, 0x06, 255);
 
     static TMP_FontAsset font;
     static Material outline;
@@ -102,8 +106,9 @@ public static class UIBuild
     {
         var importer = (TextureImporter)AssetImporter.GetAtPath(path);
         string name = Path.GetFileNameWithoutExtension(path);
-        float border = name == "ui_hud_panel_status" || name == "ui_gen_panel" || name == "ui_gen_card"
-            || name.StartsWith("ui_gen_button") ? 20 : 0;
+        // Nine-slice border for the sharp boxes (corner radius 4 px).
+        float border = name == "ui_hud_panel_status" ? 20
+            : name == "ui_gen_panel" || name == "ui_gen_card" || name.StartsWith("ui_gen_button") || name.StartsWith("ui_gen_slot") ? 6 : 0;
         var settings = new TextureImporterSettings();
         importer.ReadTextureSettings(settings);
         settings.textureType = TextureImporterType.Sprite;
@@ -122,15 +127,20 @@ public static class UIBuild
     // Panels, buttons and placeholders the art folder does not provide.
     static void Generate()
     {
-        Rounded("ui_gen_panel", new Color32(7, 30, 38, 255), new Color32(127, 208, 224, 120), 2);
-        Rounded("ui_gen_card", new Color32(15, 48, 59, 255), new Color32(127, 208, 224, 80), 2);
-        Rounded("ui_gen_button", new Color32(24, 86, 102, 255), new Color32(127, 208, 224, 255), 3);
-        Rounded("ui_gen_button_main", new Color32(224, 168, 46, 255), new Color32(255, 226, 150, 255), 3);
+        // Sharp boxes (4 px corners). Panels have no outline: their brass top rule is a child Image (see Panel).
+        Box("ui_gen_panel", Deep, Deep, 0);
+        Box("ui_gen_card", Hull, Line, 1);
+        Box("ui_gen_button", new Color(0, 0, 0, 0), Line, 1);      // secondary: transparent with a line
+        Box("ui_gen_button_main", Brass, Brass, 0);                // primary: brass fill, dark label
+        Box("ui_gen_slot", Hull, Line, 1);
+        Box("ui_gen_slot_active", Hull, Brass, 2);
         Paint("ui_gen_check", 64, 64, (x, y) =>
-            Alpha(Cyan, 6 - Mathf.Min(Segment(x, y, 10, 34, 26, 16), Segment(x, y, 26, 16, 55, 50))));
+            Alpha(Good, 6 - Mathf.Min(Segment(x, y, 10, 34, 26, 16), Segment(x, y, 26, 16, 55, 50))));
         Paint("ui_gen_pip_on", 32, 32, (x, y) => Alpha(White, 13 - Vector2.Distance(new Vector2(x, y), new Vector2(16, 16))));
         Paint("ui_gen_pip_off", 32, 32, (x, y) => Alpha(White, 2 - Mathf.Abs(Vector2.Distance(new Vector2(x, y), new Vector2(16, 16)) - 11)));
         Paint("ui_gen_fade", 256, 4, (x, y) => new Color(0.01f, 0.05f, 0.07f, 0.9f * (1 - Mathf.SmoothStep(0.45f, 1, x / 255f))));
+        // Darkens the bottom of a map picture, where its name sits (y = 0 is the bottom row).
+        Paint("ui_gen_shade_v", 4, 64, (x, y) => new Color(0.04f, 0.08f, 0.1f, 0.92f * (1 - y / 63f)));
         // Preview backdrop standing in for the 3D scene.
         Paint("ui_gen_water", 4, 256, (x, y) => Color.Lerp(new Color32(5, 22, 30, 255), new Color32(36, 104, 112, 255), y / 255f));
         Paint("ui_gen_placeholder", 64, 64, (x, y) => Color.Lerp(new Color32(8, 26, 34, 255), new Color32(30, 70, 84, 255), (x + y) / 126f));
@@ -144,11 +154,11 @@ public static class UIBuild
         return (p - d * Mathf.Clamp01(Vector2.Dot(p, d) / d.sqrMagnitude)).magnitude;
     }
 
-    static void Rounded(string name, Color fill, Color edge, float thickness)
+    static void Box(string name, Color fill, Color edge, float thickness)
     {
         Paint(name, 64, 64, (x, y) =>
         {
-            const float r = 18;
+            const float r = 4;
             var q = new Vector2(Mathf.Abs(x - 31.5f) - (32 - r), Mathf.Abs(y - 31.5f) - (32 - r));
             float d = Vector2.Max(q, Vector2.zero).magnitude + Mathf.Min(Mathf.Max(q.x, q.y), 0) - r;   // <0 inside
             var c = Color.Lerp(fill, edge, Mathf.Clamp01(d + thickness + 0.5f));
@@ -276,6 +286,25 @@ public static class UIBuild
         Color? color = null, TextAlignmentOptions align = TextAlignmentOptions.Center, Vector2? anchor = null) =>
         At(Txt(parent, text, size, color, align), anchor ?? Mid, x, y, w, h);
 
+    // Screen and window titles: uppercase, widely spaced.
+    static TMP_Text Head(Transform parent, string text, float size, float x, float y, float w, float h,
+        Color? color = null, TextAlignmentOptions align = TextAlignmentOptions.Left)
+    {
+        var t = Label(parent, text, size, x, y, w, h, color ?? Bright, align);
+        t.fontStyle = FontStyles.Bold | FontStyles.UpperCase;
+        t.characterSpacing = 7;
+        return t;
+    }
+
+    // Section header: small muted caps with a hairline rule running to the right edge.
+    static void Section(Transform parent, string text, float left, float y, float right)
+    {
+        var label = Head(parent, text, 22, left + 160, y, 320, 30, Muted);
+        label.characterSpacing = 10;
+        float start = left + Mathf.Max(200, text.Length * 18 + 24);     // caps run about 18 px a letter
+        At(Img(parent, "Rule", null, Line), Mid, (start + right) / 2, y, right - start, 1);
+    }
+
     static UIValueLabel Value(Transform parent, UIValue kind, float size, float x, float y, float w, float h,
         TextAlignmentOptions align = TextAlignmentOptions.Center, Vector2? anchor = null)
     {
@@ -328,7 +357,7 @@ public static class UIBuild
         colors.normalColor = new Color(0.8f, 0.8f, 0.8f);
         colors.highlightedColor = colors.selectedColor = White;
         colors.pressedColor = new Color(0.66f, 0.66f, 0.66f);
-        colors.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0.85f);
+        colors.disabledColor = new Color(0.42f, 0.46f, 0.48f, 0.9f);     // dims locked and unaffordable buttons
         button.colors = colors;
         var handler = image.gameObject.AddComponent<UIButtonAction>();
         handler.action = action;
@@ -355,8 +384,17 @@ public static class UIBuild
         Pic(button.transform, S("ui_hud_key_esc"), 28, 0, 62, 48);
     }
 
-    static Image Panel(Transform parent, float x, float y, float w, float h, string sprite = "ui_gen_panel", Vector2? anchor = null) =>
-        At(Img(parent, "Panel", S(sprite)), anchor ?? Mid, x, y, w, h);
+    static Image Panel(Transform parent, float x, float y, float w, float h, string sprite = "ui_gen_panel", Vector2? anchor = null)
+    {
+        var panel = At(Img(parent, "Panel", S(sprite)), anchor ?? Mid, x, y, w, h);
+        if (sprite == "ui_gen_panel")
+        {
+            // Brass rule on the top edge; ignored by layout groups so it never shifts children.
+            var rule = At(Img(panel.transform, "Rule", null, Brass), Top, 0, 1.5f, w, 3);
+            rule.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        }
+        return panel;
+    }
 
     static void Backdrop(Transform parent, Color color)
     {
@@ -419,7 +457,9 @@ public static class UIBuild
         Backdrop(screen, Dim);
         var panel = Panel(screen, 0, 0, 1780, height).transform;
         float y = -height / 2 + 62;
-        Label(panel, title, 52, -560, y, 580, 76, null, TextAlignmentOptions.Left);
+        Head(panel, title, 44, -560, y, 580, 76);
+        // Hairline under the header; content starts below it.
+        At(Img(panel, "HeaderRule", null, Line), Mid, 0, -height / 2 + 104, 1680, 1);
         Money(panel, 515, y);
         CloseButton(panel, 780, y);
         return panel;
@@ -500,7 +540,7 @@ public static class UIBuild
         var chip = card.gameObject.AddComponent<UICard>();
         chip.icon = Pic(card.transform, Icon("junk_kaleng"), -66, 0, 64, 64);
         chip.title = Label(card.transform, "Item", 19, 34, -17, 128, 52, null, TextAlignmentOptions.Left);
-        chip.detail = Label(card.transform, "x1", 24, 34, 27, 128, 30, Yellow, TextAlignmentOptions.Left);
+        chip.detail = Label(card.transform, "x1", 24, 34, 27, 128, 30, Brass, TextAlignmentOptions.Left);
         return card.gameObject;
     }
 
@@ -512,7 +552,7 @@ public static class UIBuild
         var row = card.gameObject.AddComponent<UICard>();
         row.icon = Pic(card.transform, Icon("junk_kaleng"), -440, 0, 80, 80);
         row.title = Label(card.transform, "Item", 30, -170, 0, 420, 50, null, TextAlignmentOptions.Left);
-        row.detail = Label(card.transform, "0 Credits", 28, 160, 0, 220, 50, Yellow, TextAlignmentOptions.Right);
+        row.detail = Label(card.transform, "0 Credits", 28, 160, 0, 220, 50, Brass, TextAlignmentOptions.Right);
         row.button = TextButton(card.transform, UIStrings.Sell, UIAction.SellOne, 0, 390, 0, 190, 68, 28);
         row.buttonLabel = LabelOf(row.button);
         return card.gameObject;
@@ -545,7 +585,8 @@ public static class UIBuild
     {
         Backdrop(s, new Color32(2, 10, 14, 235));
         var p = Panel(s, 0, 0, 1060, 720).transform;
-        Label(p, UIStrings.Settings, 52, -190, -290, 580, 76, null, TextAlignmentOptions.Left);
+        Head(p, UIStrings.Settings, 44, -190, -290, 580, 76);
+        At(Img(p, "HeaderRule", null, Line), Mid, 0, -246, 1000, 1);
         CloseButton(p, 400, -290);
         var view = s.gameObject.AddComponent<SettingsView>();
         string[] names = { UIStrings.MusicVolume, UIStrings.EffectsVolume, UIStrings.Sensitivity };
@@ -578,10 +619,10 @@ public static class UIBuild
     static Slider MakeSlider(Transform parent, string name, float x, float y, float width)
     {
         var root = At(Node(name, parent).gameObject.AddComponent<Slider>(), Mid, x, y, width, 44);
-        var back = At(Img(root.transform, "Back", S("ui_hud_bersih_bingkai")), Mid, 0, 0, width, 24);
+        var back = At(Img(root.transform, "Back", S("ui_gen_slot")), Mid, 0, 0, width, 24);
         back.raycastTarget = true;
         var fillArea = At(Node("FillArea", root.transform), Mid, 0, 0, width - 12, 14);
-        var fill = Img(fillArea, "Fill", null, Cyan);
+        var fill = Img(fillArea, "Fill", null, Brass);
         fill.rectTransform.sizeDelta = Vector2.zero;
         var handleArea = At(Node("HandleArea", root.transform), Mid, 0, 0, width - 34, 44);
         var handle = Img(handleArea, "Handle", S("ui_gen_button_main"));
@@ -601,7 +642,7 @@ public static class UIBuild
         view.picture = Picture(s, view.pictures[0]);
         var p = Panel(s, 0, -140, 1680, 232, "ui_gen_panel", Bottom).transform;
         view.body = Label(p, UIStrings.Opening[0], 40, -150, -18, 1260, 160, null, TextAlignmentOptions.Left);
-        view.counter = Label(p, "1 / " + UIStrings.Opening.Length, 26, -700, 82, 160, 36, Soft, TextAlignmentOptions.Left);
+        view.counter = Label(p, "1 / " + UIStrings.Opening.Length, 26, -700, 82, 160, 36, Muted, TextAlignmentOptions.Left);
         TextButton(p, UIStrings.Continue, UIAction.IntroNext, 0, 660, 0, 280, 88, 34, true);
         var skip = Panel(s, -290, 74, 520, 84, "ui_gen_panel", TopRight).transform;
         Keys(skip, UIStrings.Skip, 30, 0, 0, 500, 70, null, 50);
@@ -624,7 +665,8 @@ public static class UIBuild
         };
         for (int i = 0; i < terminals.Length; i++)
         {
-            var b = At(Btn(s, terminals[i].name, UIAction.OpenScreen, (int)terminals[i].id), Mid, (i - 1.5f) * 420, 150, 390, 340);
+            // Solid tiles: an outline-only button disappears on the teal backdrop.
+            var b = At(Btn(s, terminals[i].name, UIAction.OpenScreen, (int)terminals[i].id, "ui_gen_panel"), Mid, (i - 1.5f) * 420, 150, 390, 340);
             Pic(b.transform, terminals[i].icon, 0, -45, 180, 180);
             Label(b.transform, terminals[i].name, 36, 0, 110, 360, 60);
         }
@@ -634,15 +676,27 @@ public static class UIBuild
     {
         Backdrop(s, Dim);
         var p = Panel(s, 0, 0, 660, 520).transform;
-        Label(p, UIStrings.Title, 40, 0, -185, 600, 60, Soft);
-        TextButton(p, UIStrings.Resume, UIAction.Back, 0, 0, -65, 480, 90, 36, true);
-        TextButton(p, UIStrings.Settings, UIAction.OpenScreen, (int)UIScreenId.Settings, 0, 50, 480, 90, 36);
-        TextButton(p, UIStrings.QuitToMenu, UIAction.QuitToMenu, 0, 0, 165, 480, 90, 36);
+        // The panel grows when the Tutorial adds its Skip button.
+        var list = p.gameObject.AddComponent<VerticalLayoutGroup>();
+        list.padding = new RectOffset(0, 0, 45, 60);
+        list.spacing = 25;
+        list.childAlignment = TextAnchor.UpperCenter;
+        list.childControlWidth = list.childControlHeight = false;
+        list.childForceExpandWidth = list.childForceExpandHeight = false;
+        p.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        Head(p, UIStrings.Title, 40, 0, 0, 600, 60, Muted, TextAlignmentOptions.Center);
+        TextButton(p, UIStrings.Resume, UIAction.Back, 0, 0, 0, 480, 90, 36, true);
+        TextButton(p, UIStrings.Settings, UIAction.OpenScreen, (int)UIScreenId.Settings, 0, 0, 480, 90, 36);
+        var skip = TextButton(p, UIStrings.SkipTutorial, UIAction.SkipTutorial, 0, 0, 0, 480, 90, 36);
+        TextButton(p, UIStrings.QuitToMenu, UIAction.QuitToMenu, 0, 0, 0, 480, 90, 36);
+        s.gameObject.AddComponent<PauseView>().skip = skip.gameObject;
+        skip.gameObject.SetActive(false);
     }
 
     static void Confirm(RectTransform s)
     {
-        Backdrop(s, Dim);
+        // Nearly opaque: the Pause panel sits under this one and its buttons must not show through.
+        Backdrop(s, new Color32(2, 10, 14, 235));
         var p = Panel(s, 0, 0, 1040, 440).transform;
         Pic(p, S("ui_hud_peringatan"), 0, -155, 64, 58);
         var view = s.gameObject.AddComponent<ConfirmView>();
@@ -670,29 +724,31 @@ public static class UIBuild
     {
         var hud = s.gameObject.AddComponent<HudView>();
         hud.oil = Stretch(Img(s, "Oil", S("ui_hud_minyak")));
+        hud.hurtFlash = Stretch(Img(s, "HurtFlash", null, new Color(0.8f, 0.08f, 0.06f, 0)));
         hud.crack1 = Stretch(Img(s, "Crack1", S("ui_hud_masker_retak_1"))).gameObject;
         hud.crack2 = Stretch(Img(s, "Crack2", S("ui_hud_masker_retak_2"))).gameObject;
 
-        Pic(s, S("ui_hud_hp_bingkai"), 212, -60, 360, 44, BottomLeft);
+        var hpFrame = Pic(s, S("ui_hud_hp_bingkai"), 212, -60, 360, 44, BottomLeft);
         hud.hpFill = Filled(Pic(s, S("ui_hud_hp_isi"), 231, -60, 300, 18, BottomLeft), Image.FillMethod.Horizontal);
-        hud.hpFill.color = Red;
-        Pic(s, S("ui_hud_oksigen_bingkai"), 74, 190, 84, 320, TopLeft);
+        hud.hpFill.color = Danger;
+        var tankFrame = Pic(s, S("ui_hud_oksigen_bingkai"), 74, 190, 84, 320, TopLeft);
         hud.oxygenFill = Filled(Pic(s, S("ui_hud_oksigen_isi"), 74, 194, 56, 268, TopLeft), Image.FillMethod.Vertical);
-        hud.oxygenFill.color = Cyan;
+        hud.oxygenFill.color = Bright;
+        hud.diveOnly = new[] { hpFrame.gameObject, hud.hpFill.gameObject, tankFrame.gameObject, hud.oxygenFill.gameObject };
         hud.warning = Pic(s, S("ui_hud_peringatan"), 150, 320, 48, 44, TopLeft).gameObject;
 
         hud.slots = new HudSlot[7];
         for (int i = 0; i < 7; i++)
         {
-            var frame = At(Img(s, "Slot" + (i + 1), S("ui_hud_slot")), Bottom, (i - 1) * 104, -64, 96, 96);
+            var frame = At(Img(s, "Slot" + (i + 1), S("ui_gen_slot")), Bottom, (i - 1) * 104, -64, 96, 96);
             var slot = frame.gameObject.AddComponent<HudSlot>();
             slot.frame = frame;
-            slot.normal = S("ui_hud_slot");
-            slot.active = S("ui_hud_slot_aktif");
+            slot.normal = S("ui_gen_slot");
+            slot.active = S("ui_gen_slot_active");
             slot.icon = Pic(frame.transform, Icon("weapon_pisau"), 0, 0, 80, 80);
             var meter = At(Img(frame.transform, "Meter", S("ui_hud_meter_kecil_bingkai")), Mid, 0, 36, 76, 14);
             slot.meter = meter.gameObject;
-            slot.meterFill = Filled(At(Img(meter.transform, "Fill", S("ui_hud_meter_kecil_isi"), Cyan), Mid, 0, 0, 70, 8), Image.FillMethod.Horizontal);
+            slot.meterFill = Filled(At(Img(meter.transform, "Fill", S("ui_hud_meter_kecil_isi"), Brass), Mid, 0, 0, 70, 8), Image.FillMethod.Horizontal);
             var badge = At(Img(frame.transform, "Badge", S("ui_hud_badge_angka")), Mid, 34, -34, 40, 40);
             slot.badge = badge.gameObject;
             slot.count = Label(badge.transform, "3", 24, 0, 0, 38, 34);
@@ -703,14 +759,14 @@ public static class UIBuild
         }
 
         // Item status panel grows with the item name.
-        var status = At(Img(s, "ItemStatus", S("ui_hud_panel_status")), Bottom, 0, -150, 240, 52);
+        var status = At(Img(s, "ItemStatus", S("ui_gen_panel")), Bottom, 0, -150, 240, 52);
         Row(status.rectTransform, 0).padding = new RectOffset(24, 24, 0, 0);
         status.gameObject.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
         hud.itemStatus = status.gameObject;
         hud.itemStatusText = Txt(status.transform, "Stun Baton  3/8", 26);
         hud.itemStatusText.textWrappingMode = TextWrappingModes.NoWrap;
 
-        Pic(s, S("ui_hud_crosshair"), 0, 0, 16, 16);
+        hud.crosshair = Pic(s, S("ui_hud_crosshair"), 0, 0, 16, 16).gameObject;
         var grapple = Pic(s, S("ui_hud_cooldown_latar"), 58, 0, 64, 64);
         hud.grapple = grapple.gameObject;
         hud.grappleFill = Filled(Pic(grapple.transform, S("ui_hud_cooldown_isi"), 0, 0, 64, 64), Image.FillMethod.Radial360, 2);
@@ -726,7 +782,7 @@ public static class UIBuild
         Row(guarded, 12);
         hud.guarded = guarded.gameObject;
         Size(Img(guarded, "Lock", S("ui_hud_gembok")), 48, 48);
-        hud.guardedText = Txt(guarded, UIStrings.Guarded.Replace("{item}", "Old TV"), 30, Yellow);
+        hud.guardedText = Txt(guarded, UIStrings.Guarded.Replace("{item}", "Old TV"), 30, Brass);
         hud.guardedText.fontSharedMaterial = outline;
 
         hud.message = Keys(s, UIStrings.TwoMinutes, 40, 0, 150, 1760, 66, Top);
@@ -748,14 +804,14 @@ public static class UIBuild
         Backdrop(s, Shade);
         var view = s.gameObject.AddComponent<SummaryView>();
         view.chipPrefab = chip;
-        Label(s, UIStrings.DaySummary, 60, 0, -480, 900, 80);
+        Head(s, UIStrings.DaySummary, 44, -440, -480, 900, 80);
         Value(s, UIValue.Cycle, 30, -140, -420, 240, 40);
         Value(s, UIValue.Day, 30, 140, -420, 240, 40);
 
         Transform List(string title, float x)
         {
             var p = Panel(s, x, -140, 880, 500).transform;
-            Label(p, title, 34, 0, -210, 820, 46);
+            Section(p, title, -410, -210, 410);
             var grid = At(Node("Items", p).gameObject.AddComponent<GridLayoutGroup>(), Mid, 0, 30, 840, 410);
             grid.cellSize = new Vector2(204, 96);
             grid.spacing = new Vector2(8, 8);
@@ -767,7 +823,7 @@ public static class UIBuild
         var found = Panel(s, -450, 325, 880, 380).transform;
         Fragments(found, 0, 130, 180);
         var totals = Panel(s, 450, 325, 880, 380).transform;
-        view.value = Label(totals, UIStrings.Value + ": 0 " + UIStrings.Credits, 36, 0, -110, 820, 54, Yellow);
+        view.value = Label(totals, UIStrings.Value + ": 0 " + UIStrings.Credits, 36, 0, -110, 820, 54, Brass);
         Value(totals, UIValue.TotalTrash, 36, 0, -30, 820, 54);
         TextButton(totals, UIStrings.Continue, UIAction.SummaryContinue, 0, 0, 90, 420, 96, 38, true);
     }
@@ -797,7 +853,7 @@ public static class UIBuild
         bar.raycastTarget = true;
         var scrollbar = bar.gameObject.AddComponent<Scrollbar>();
         var area = Stretch(Node("SlidingArea", bar.transform));
-        var handle = Stretch(Img(area, "Handle", null, Cyan));
+        var handle = Stretch(Img(area, "Handle", null, Muted));
         handle.raycastTarget = true;
         scrollbar.handleRect = handle.rectTransform;
         scrollbar.targetGraphic = handle;
@@ -814,12 +870,12 @@ public static class UIBuild
 
         Value(p, UIValue.Quota, 36, 545, -300, 620, 50);
         QuotaBar(p, 545, -250, 560);
-        view.value = Label(p, UIStrings.Value + ": 0 " + UIStrings.Credits, 30, 545, -180, 620, 44, Yellow);
+        view.value = Label(p, UIStrings.Value + ": 0 " + UIStrings.Credits, 30, 545, -180, 620, 44, Brass);
         view.sellAll = TextButton(p, UIStrings.SellAll, UIAction.SellAll, 0, 545, -90, 460, 96, 36, true);
         var fact = Panel(p, 545, 240, 620, 440, "ui_gen_card").transform;
         view.factBox = fact.gameObject;
         view.factIcon = Pic(fact, Icon("junk_botol_plastik"), 0, -125, 150, 150);
-        view.factName = Label(fact, "Plastic Bottle", 32, 0, -20, 560, 46, Cyan);
+        view.factName = Label(fact, "Plastic Bottle", 32, 0, -20, 560, 46, Brass);
         view.fact = Label(fact, UIStrings.Facts[1], 32, 0, 100, 540, 180);
         view.factBox.SetActive(false);
     }
@@ -828,57 +884,48 @@ public static class UIBuild
     {
         var p = Window(s, UIStrings.Shop);
         var view = s.gameObject.AddComponent<ShopView>();
-        view.pages = new GameObject[2];
-        view.tabMarks = new GameObject[2];
-        string[] tabs = { UIStrings.Weapons, UIStrings.Utilities };
-        for (int i = 0; i < 2; i++)
-        {
-            float x = -170 + i * 340;
-            TextButton(p, tabs[i], UIAction.ShopTab, i, x, -428, 320, 72, 32);
-            // Selected tab: pointer and bar, so it does not rely on colour.
-            var mark = At(Node("Selected" + i, p), Mid, x, -372, 320, 36);
-            Pic(mark, S("ui_hud_sonar_panah"), 0, 0, 34, 34);
-            At(Img(mark, "Left", null, Yellow), Mid, -90, 6, 130, 6);
-            At(Img(mark, "Right", null, Yellow), Mid, 90, 6, 130, 6);
-            view.tabMarks[i] = mark.gameObject;
-            view.pages[i] = At(Node(tabs[i], p), Mid, 0, 66, 1700, 800).gameObject;
-        }
 
-        // GDD 6.3, 6.4 and 6.5. tab, name, icon, price, shop level, required entry, bought once.
-        (int tab, string name, string icon, int price, int level, int needs, bool once)[] items =
+        // GDD 6.3, 6.4 and 6.5. name, icon, price, shop level, required entry, bought once.
+        // Entry order is kept: GameDirector.Buy and the tests use these indices.
+        (string name, string icon, int price, int level, int needs, bool once)[] items =
         {
-            (0, "Dive Knife", "weapon_pisau", 80, 1, -1, false),
-            (0, "Harpoon Gun", "weapon_harpoon", 300, 2, -1, false),
-            (0, "Spear Refill", "weapon_tombak", 40, 2, -1, false),
-            (0, "Stun Baton", "weapon_stunbaton", 450, 3, -1, false),
-            (1, "Spare Tank", "util_tabung", 100, 1, -1, false),
-            (1, "Upgraded Flashlight", "util_senter_upgrade", 100, 1, -1, true),
-            (1, "Basic Diving Gear", "util_gear_basic", 150, 1, -1, true),
-            (1, "Expert Diving Gear", "util_gear_expert", 400, 2, 6, true),
-            (1, "Swift Fins", "util_sirip", 150, 1, -1, true),
-            (1, "Grappling Hook", "util_grappling", 200, 2, -1, true),
-            (1, "Net Bag", "util_tasjaring", 300, 2, -1, true),
-            (1, "Underwater Scooter", "util_scooter", 450, 3, -1, false),
-            (1, "Flare", "util_flare", 20, 1, -1, false),
+            ("Dive Knife", "weapon_pisau", 80, 1, -1, false),
+            ("Harpoon Gun", "weapon_harpoon", 300, 2, -1, false),
+            ("Spear Refill", "weapon_tombak", 40, 2, -1, false),
+            ("Stun Baton", "weapon_stunbaton", 450, 3, -1, false),
+            ("Spare Tank", "util_tabung", 100, 1, -1, false),
+            ("Upgraded Flashlight", "util_senter_upgrade", 100, 1, -1, true),
+            ("Basic Diving Gear", "util_gear_basic", 150, 1, -1, true),
+            ("Expert Diving Gear", "util_gear_expert", 400, 2, 6, true),
+            ("Swift Fins", "util_sirip", 150, 1, -1, true),
+            ("Grappling Hook", "util_grappling", 200, 2, -1, true),
+            ("Net Bag", "util_tasjaring", 300, 2, -1, true),
+            ("Underwater Scooter", "util_scooter", 450, 3, -1, false),
+            ("Flare", "util_flare", 20, 1, -1, false),
         };
-        var placed = new int[2];
+
+        // One page: weapons on one row, utilities six to a row. Cards are 272 x 220.
+        Section(p, UIStrings.Weapons, -846, -330, 846);
+        Section(p, UIStrings.Utilities, -846, -44, 846);
         view.entries = new ShopView.Entry[items.Length];
         for (int i = 0; i < items.Length; i++)
         {
             var item = items[i];
-            int n = placed[item.tab]++;
-            var card = Panel(view.pages[item.tab].transform, (n % 5 - 2) * 340, -200 + n / 5 * 395, 324, 382, "ui_gen_card").transform;
+            int n = i < 4 ? i : i - 4;          // position inside its section
+            float x = -710 + n % 6 * 284;
+            float y = i < 4 ? -190 : 96 + n / 6 * 234;
+            var card = Panel(p, x, y, 272, 220, "ui_gen_card").transform;
             card.name = item.name;
             var ui = card.gameObject.AddComponent<UICard>();
-            ui.icon = Pic(card, Icon(item.icon), 0, -108, 150, 150);
-            ui.title = Label(card, item.name, 27, 0, -9, 310, 40);
-            Pic(card, S("ui_hud_uang"), -86, 40, 36, 36);
-            ui.price = Label(card, item.price + " " + UIStrings.Credits, 27, 24, 40, 180, 40, Yellow, TextAlignmentOptions.Left);
-            ui.detail = Label(card, "", 22, 0, 82, 310, 34, Soft);
-            ui.button = TextButton(card, UIStrings.Buy, UIAction.Buy, i, 0, 142, 296, 68, 24);
+            ui.icon = Pic(card, Icon(item.icon), 0, -70, 72, 72);
+            ui.title = Label(card, item.name, 24, 0, -20, 250, 30);
+            ui.detail = Label(card, "", 20, 0, 4, 250, 24, Muted);
+            Pic(card, S("ui_hud_uang"), -78, 30, 24, 24);
+            ui.price = Label(card, item.price + " " + UIStrings.Credits, 24, 42, 30, 170, 30, Brass, TextAlignmentOptions.Left);
+            ui.button = TextButton(card, UIStrings.Buy, UIAction.Buy, i, 0, 82, 232, 40, 22);
             ui.buttonLabel = LabelOf(ui.button);
-            ui.lockMark = Pic(card, S("ui_hud_gembok"), 128, -156, 48, 48).gameObject;
-            ui.checkMark = Pic(card, S("ui_gen_check"), 0, 142, 72, 72).gameObject;
+            ui.lockMark = Pic(card, S("ui_hud_gembok"), 110, -84, 34, 34).gameObject;
+            ui.checkMark = Pic(card, S("ui_gen_check"), 0, 82, 40, 40).gameObject;
             view.entries[i] = new ShopView.Entry { name = item.name, price = item.price, shopLevel = item.level, requires = item.needs, once = item.once, card = ui };
         }
     }
@@ -891,19 +938,21 @@ public static class UIBuild
         (string name, int price, int needs, string effect, string[] icons)[] rows =
         {
             (UIStrings.Shop + " 2", 250, -1, "", new[] { "weapon_harpoon", "weapon_tombak", "util_gear_expert", "util_tasjaring", "util_grappling" }),
-            (UIStrings.Shop + " 3", 800, 0, "", new[] { "weapon_stunbaton", "util_scooter" }),
-            ("Oxygen Compressor", 250, -1, "25 > 15 " + UIStrings.Credits, new[] { "refill_oksigen" }),
-            ("Clinic", 350, -1, "HP +10", new string[0]),
-            ("Sorting Rack 1", 600, -1, UIStrings.Sell + " +10%", new string[0]),
-            ("Sorting Rack 2", 1000, 4, UIStrings.Sell + " +20%", new string[0]),
+            (UIStrings.Shop + " 3", 600, 0, "", new[] { "weapon_stunbaton", "util_scooter" }),
+            ("Oxygen Compressor", 150, -1, "25 > 10 " + UIStrings.Credits, new[] { "refill_oksigen" }),
+            ("Clinic", 250, -1, "HP +20", new string[0]),
+            ("Sorting Rack 1", 400, -1, UIStrings.Sell + " +15%", new string[0]),
+            ("Sorting Rack 2", 600, 4, UIStrings.Sell + " +30%", new string[0]),
             (UIStrings.RadarUpgrade, 800, -1, "", new[] { "radar" }),
-            ("Lounge", 300, -1, "", new string[0]),
+            (UIStrings.Lounge, 100, -1, UIStrings.LoungeEffect, new string[0]),
+            (UIStrings.SturdyBag1, 300, -1, "Bag 25 total", new[] { "util_tasjaring" }),
+            (UIStrings.SturdyBag2, 600, 8, "Bag 30 total", new[] { "util_tasjaring" }),
         };
         view.entries = new UpgradeView.Entry[rows.Length];
         for (int i = 0; i < rows.Length; i++)
         {
             var r = rows[i];
-            var card = Panel(p, i % 2 == 0 ? -433 : 433, -265 + i / 2 * 207, 850, 195, "ui_gen_card").transform;
+            var card = Panel(p, i % 2 == 0 ? -433 : 433, -290 + i / 2 * 166, 850, 158, "ui_gen_card").transform;
             card.name = r.name;
             var ui = card.gameObject.AddComponent<UICard>();
             ui.title = Label(card, r.name, 34, -195, -52, 420, 50, null, TextAlignmentOptions.Left);
@@ -912,13 +961,13 @@ public static class UIBuild
             if (r.effect.Length > 0)
             {
                 float left = r.icons.Length > 0 ? 72 : 0;
-                Label(card, r.effect, 28, -195 + left, 30, 420, 44, Soft, TextAlignmentOptions.Left);
+                Label(card, r.effect, 28, -195 + left, 30, 420, 44, Muted, TextAlignmentOptions.Left);
             }
             Pic(card, S("ui_hud_uang"), 12, 0, 38, 38);
-            ui.price = Label(card, r.price + " " + UIStrings.Credits, 27, 133, 0, 192, 40, Yellow, TextAlignmentOptions.Left);
+            ui.price = Label(card, r.price + " " + UIStrings.Credits, 27, 133, 0, 192, 40, Brass, TextAlignmentOptions.Left);
             ui.button = TextButton(card, UIStrings.Buy, UIAction.BuyUpgrade, i, 320, -22, 180, 90, 24);
             ui.buttonLabel = LabelOf(ui.button);
-            ui.detail = Label(card, "", 22, 225, 58, 370, 34, Soft, TextAlignmentOptions.Right);
+            ui.detail = Label(card, "", 22, 225, 58, 370, 34, Muted, TextAlignmentOptions.Right);
             ui.lockMark = Pic(card, S("ui_hud_gembok"), 185, -55, 48, 48).gameObject;
             ui.checkMark = Pic(card, S("ui_gen_check"), 320, -22, 84, 84).gameObject;
             view.entries[i] = new UpgradeView.Entry { name = r.name, price = r.price, requires = r.needs, card = ui };
@@ -933,31 +982,38 @@ public static class UIBuild
         view.cards = new MapCard[4];
         for (int i = 0; i < 4; i++)
         {
-            var c = Panel(p, (i - 1.5f) * 434, -150, 416, 400, "ui_gen_card").transform;
+            // 420 x 340: preview picture on top, name over its bottom, danger pips, then the action.
+            var c = Panel(p, (i - 1.5f) * 434, -166, 420, 340, "ui_gen_card").transform;
             c.name = UIStrings.Maps[i];
             var card = c.gameObject.AddComponent<MapCard>();
             card.unlockCost = costs[i];
             card.unlocked = i == 0;
-            Label(c, UIStrings.Maps[i], 36, 0, -150, 396, 50);
+            card.picture = Pic(c, S("ui_map_preview_" + (i + 1)), 0, -65, 420, 210);
+            At(Img(c, "Shade", S("ui_gen_shade_v")), Mid, 0, 0, 420, 80);
+            Head(c, UIStrings.Maps[i], 30, -10, -26, 380, 40);
             for (int k = 0; k < 4; k++) // difficulty 1 to 4, filled pips
-                Pic(c, S(k <= i ? "ui_gen_pip_on" : "ui_gen_pip_off"), (k - 1.5f) * 40, -92, 30, 30);
+                Pic(c, S(k <= i ? "ui_gen_pip_on" : "ui_gen_pip_off"), -170 + k * 26, 58, 20, 20);
 
-            card.go = At(Btn(c, "Go", UIAction.SelectMap, i, "ui_gen_button_main"), Mid, 0, 80, 370, 150);
-            Pic(card.go.transform, S("ui_hud_sonar_panah"), 0, 0, 96, 96).rectTransform.localEulerAngles = new Vector3(0, 0, -90);
-            var closed = At(Node("Closed", c), Mid, 0, -30, 370, 40);
-            Pic(closed, S("ui_hud_gembok"), -80, 0, 40, 40);
-            Label(closed, UIStrings.Locked, 28, 20, 0, 150, 40);
+            card.go = At(Btn(c, "Go", UIAction.SelectMap, i, "ui_gen_button_main"), Mid, 0, 112, 380, 56);
+            var arrow = Pic(card.go.transform, S("ui_hud_sonar_panah"), 0, 0, 40, 40);
+            arrow.rectTransform.localEulerAngles = new Vector3(0, 0, -90);
+            arrow.color = Ink;
+            // Closed on a closed day: a hull-coloured block covers the Go button, so the words can be read.
+            var closed = At(Node("Closed", c), Mid, 0, 112, 380, 56);
+            Stretch(Img(closed, "Back", S("ui_gen_card")));
+            Pic(closed, S("ui_hud_gembok"), -80, 0, 30, 30);
+            Label(closed, UIStrings.Locked, 26, 20, 0, 180, 40, Muted);
             card.closedMark = closed.gameObject;
             var locked = Stretch(Node("Locked", c));
             card.lockedGroup = locked.gameObject;
-            Pic(locked, S("ui_hud_gembok"), -150, 35, 44, 44);
-            card.price = Label(locked, costs[i] + " " + UIStrings.Credits, 30, 15, 35, 260, 44, Yellow);
-            card.buy = TextButton(locked, UIStrings.Buy, UIAction.UnlockMap, i, 0, 122, 370, 90, 28);
+            Pic(locked, S("ui_hud_gembok"), 0, 58, 28, 28);
+            card.price = Label(locked, costs[i] + " " + UIStrings.Credits, 24, 114, 58, 180, 32, Brass, TextAlignmentOptions.Left);
+            card.buy = TextButton(locked, UIStrings.Buy, UIAction.UnlockMap, i, 0, 112, 380, 56, 28);
             card.buyLabel = LabelOf(card.buy);
             view.cards[i] = card;
         }
 
-        var progress = Panel(p, -580, 262, 548, 360, "ui_gen_card").transform;
+        var progress = Panel(p, -580, 226, 548, 360, "ui_gen_card").transform;
         Value(progress, UIValue.Cycle, 36, 0, -130, 500, 48);
         Value(progress, UIValue.Day, 36, 0, -72, 500, 48);
         Value(progress, UIValue.Quota, 34, 0, -6, 500, 48);
@@ -965,15 +1021,15 @@ public static class UIBuild
         Value(progress, UIValue.TotalTrash, 30, 0, 122, 510, 44);
 
         // Fragment status is always shown; the special mission card joins it after the fourth fragment.
-        var heart = Panel(p, 0, 262, 548, 360, "ui_gen_card").transform;
+        var heart = Panel(p, 0, 226, 548, 360, "ui_gen_card").transform;
         Fragments(heart, -78, 90, 120);
         var mission = Stretch(Node("MissionCard", heart));
         view.missionCard = mission.gameObject;
-        Label(mission, UIStrings.Heart, 32, 0, 36, 500, 44, Cyan);
+        Label(mission, UIStrings.Heart, 32, 0, 36, 500, 44, Brass);
         view.mission = TextButton(mission, UIStrings.SpecialMission, UIAction.SpecialMission, 0, 0, 112, 490, 82, 32, true);
         view.missionLock = Pic(view.mission.transform, S("ui_hud_gembok"), -200, 0, 44, 44).gameObject;
 
-        var actions = Panel(p, 580, 262, 548, 360, "ui_gen_card").transform;
+        var actions = Panel(p, 580, 226, 548, 360, "ui_gen_card").transform;
         view.submit = TextButton(actions, UIStrings.SubmitQuota, UIAction.SubmitQuota, 0, 0, 0, 490, 110, 36, true);
         view.submitLock = Pic(view.submit.transform, S("ui_hud_gembok"), -200, 0, 44, 44).gameObject;
     }
@@ -981,7 +1037,7 @@ public static class UIBuild
     static void FerryBoard(RectTransform s)
     {
         Backdrop(s, new Color32(2, 10, 14, 150));
-        var p = Panel(s, 0, 0, 840, 700).transform;
+        var p = Panel(s, 470, 0, 840, 700).transform;       // the sea chart is drawn to its left (FerryChart)
         CloseButton(p, 310, -280);
         Value(p, UIValue.Cycle, 40, -190, -280, 360, 56, TextAlignmentOptions.Left);
         Value(p, UIValue.Day, 60, 0, -170, 700, 80);
@@ -1021,7 +1077,7 @@ public static class UIBuild
         var view = s.gameObject.AddComponent<SignalLostView>();
         view.lines = new[]
         {
-            Label(s, UIStrings.SignalCall, 40, 0, -130, 1500, 60, Soft).gameObject,
+            Label(s, UIStrings.SignalCall, 40, 0, -130, 1500, 60, Muted).gameObject,
             Label(s, UIStrings.SignalLost, 86, 0, 0, 1500, 120).gameObject,
             Label(s, UIStrings.NewDiver, 40, 0, 140, 1500, 60).gameObject
         };
@@ -1056,7 +1112,7 @@ public static class UIBuild
         Picture(s, Story(picture));
         var p = CaptionPanel(s, 300);
         Label(p, text, 38, 0, -88, 1500, 100);
-        Label(p, UIStrings.Sdg, 28, 0, -5, 1700, 44, Cyan);
+        Label(p, UIStrings.Sdg, 28, 0, -5, 1700, 44, Muted);
         Value(p, UIValue.TotalTrash, 32, -560, 83, 500, 50);
         Value(p, UIValue.Cycle, 32, -170, 83, 220, 50);
         Value(p, UIValue.CreditsAmount, 32, 140, 83, 300, 50);

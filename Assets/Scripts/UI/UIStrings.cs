@@ -8,6 +8,7 @@ namespace DeepSeaDive.UI
         public const string MusicVolume = "Music Volume", EffectsVolume = "Effects Volume", Sensitivity = "Mouse Sensitivity", Fullscreen = "Fullscreen";
         public const string Camera = "Camera", FirstPerson = "First Person", ThirdPerson = "Third Person";
         public const string Resume = "Resume", QuitToMenu = "Quit to Menu", QuitConfirm = "Quitting now will use up this day. Quit anyway?";
+        public const string SkipTutorial = "Skip Tutorial";
         public const string TryAgain = "Try Again", MainMenu = "Main Menu", Skip = "Press [SPACE] to skip", Heading = "Heading to {map}...";
         public const string Sell = "Sell", SellAll = "Sell All", Shop = "Shop", Buy = "Buy", Weapons = "Weapons", Utilities = "Utilities";
         public const string Locked = "Locked", NotEnough = "Not enough Credits", Credits = "Credits";
@@ -20,8 +21,9 @@ namespace DeepSeaDive.UI
         public const string DaySummary = "Day Summary", Brought = "Trash Brought Back", Value = "Estimated Value", Lost = "Trash Lost";
         public const string TotalTrash = "Total Trash Removed", GameOver = "Game Over", Voss = "Voss";
 
-        public const string PickUp = "Press [E] to pick up the {item}", Drop = "Press [G] to drop", Refill = "Press [E] to refill your tank ({price} Credits)";
+        public const string PickUp = "Press [E] to pick up the {item}", Drop = "Press [G] to drop", Refill = "Press [E] to refill your tank ({price} Credits)", RefillFree = "Press [E] to refill your tank (free)";
         public const string Guarded = "The {item} is being guarded", Tangled = "You're tangled! Wait, or hold a Dive Knife and [LEFT CLICK]";
+        public const string Poison = "Toxic water!";
         public const string SlotsFull = "Your slots are full", TwoHands = "You need both hands for this";
         public const string TwoMinutes = "The ferry leaves in 2 minutes!", ThirtySeconds = "The ferry leaves in 30 seconds!";
         public const string NoOxygen = "Out of oxygen! Reach the ferry!", Died = "You blacked out", PlaceFragment = "Hold [E] to place the fragment";
@@ -31,6 +33,18 @@ namespace DeepSeaDive.UI
         public const string TutorialCaption = "Meridian Station. Before Rowan Hale.";
         public const string RadioWelcome = "Welcome to Meridian Station, Hale. Meet the quota, and we will talk about your sentence.";
         public const string RadioSignal = "That is the signal our last diver reported. Something down there is still alive. Bring it to the cargo area so I can study it.";
+        // Tutorial radio, T2 to T12 (GDD 15.9).
+        public const string Diver = "Diver";
+        public const string RadioSupply = "Welcome, diver. Here are your supply Credits. Spend them well.";
+        public const string RadioUpgrade = "This is the Upgrade terminal. Upgrades stay with the station.";
+        public const string RadioPickSite = "Pick today's site at Map & Progress.";
+        public const string RadioArrive = "Collect the trash and bring it to the cargo area. Watch your oxygen.";
+        public const string RadioCreature = "Mutated creature. Strike it or swim away.";
+        public const string RadioChart = "That is not on any chart. Take a look, carefully.";
+        public const string DiverGlow = "It's glowing... and it's beating.";
+        public const string RadioFlee = "Diver, get out of there!";
+        // Prompts for things the GDD gives no sentence: the keycap alone, or the keycap and the terminal's name.
+        public const string UseKey = "[E]";
         public const string SignalCall = "Voss: \"Do you copy? Diver?\"", SignalLost = "Signal lost.", NewDiver = "Meridian Station needs a new diver.";
 
         public static readonly string[] Opening =
@@ -64,6 +78,68 @@ namespace DeepSeaDive.UI
             "Plastic Bag", "Plastic Bottle", "Tin Can", "Glass Bottle", "Iron Pipe", "Car Battery", "Old Tire",
             "Fishing Net", "Oil Drum", "Old TV", "Anchor", "Boat Engine", "Flight Recorder"
         };
+
+        public const string Dragged = "The swarm drags you overboard!";     // GDD 7.7
+
+        public const string Lounge = "Lounge", LoungeEffect = "Plants grow x2", Clinic = "Clinic";     // GDD 6.5
+
+        // Rowan's cycle (GDD 15.9)
+        public const string QuotaMet = "Quota met. Three more days.", SomethingComing = "Something is coming.", Rowan = "Rowan";
+        public const string FragmentFirst = "It is a piece of something bigger, a living filter. I am calling it the Heart of the Ocean. My readings show four pieces. Cleaning only treats the wound, but with all four, the sea may heal itself.";
+        public const string RowanFirst = "I came here to get out. Maybe this is bigger than that.";
+
+        // Tutorial v2 and Rowan's first days (GDD 15.6, 15.9). Approved by the team 2 December 2026 (GDD 24).
+        public const string GoalTutorial = "Goal: bring trash back and sell it", GoalRun = "Goal: sell {sold}/{quota} Credits of trash by Day 3",
+            GoalSubmit = "Goal: submit the quota at Map & Progress", GoalSignal = "Goal: find the signal";
+        // Tutorial upgrade (changed 2 December 2026): the Oxygen Compressor is bought at T3 and the station grows.
+        public const string RadioUpgradeBuy = "This is the Upgrade terminal. Buy the Oxygen Compressor and watch the station grow.",
+            GoalUpgrade = "Goal: buy the Oxygen Compressor";
+        public const string RadioBoard = "Map & Progress shows your day and the quota. You have three days.",
+            RadioChartTable = "The chart table shows the site and the time left today.",
+            HintBag = "Heavier trash fills your bag faster and slows you down.",
+            RadioHeadBack = "That will do for today. Head back from the chart table.",
+            RadioSell = "Each credit sold counts toward the quota. Miss it after day three and the station explodes.",
+            RadioDayTwo = "Day two. Pick a site and set sail.", RadioHelm = "Take the helm and steer toward the signal.";
+        public const string HintDeath = "You lost what you were carrying. Two minutes of the day are gone.",
+            HintStoreBag = "Empty your bag in the ferry cargo area with [G].", HintUnlock = "You can buy {map} at Map & Progress.",
+            RadioSubmit = "Day three is over. Submit the quota to sell all trash on the ferry.";
+        public const string RadioRadar = "Your radar is on your left arm. Press [M].", SubmitFirst = "Submit the quota first";
+
+        // Bag, containers, chart table and helm (GDD 4.3, 5, 18.1)
+        public const string Bag = "Bag {load}/{max}", BagFull = "Your bag is full", SturdyBag1 = "Sturdy Bag 1", SturdyBag2 = "Sturdy Bag 2";
+        public static readonly string[] Containers = { "Trash Bin", "Wooden Crate", "Old Fridge", "Small Container" };
+        public const string ChartTable = "[E] Chart Table", TakeHelm = "[E] Take the helm",
+            SteerHint = "[W] [S] Speed   [A] [D] Steer   [E] Leave the helm", FerryBlocked = "The ferry can't go any further.";
+
+        // Getting about (GDD 4.1, 15.9, 18.1)
+        public const string SetSail = "[E] Set sail to {map}", ClimbHint = "[W] Climb the ladder",
+            VossLab = "Dr. Voss's Lab", Barracks = "Barracks", TestCredits = "+500 Credits (test key)";
+
+        // Arriving at a map (GDD 18.3)
+        public const string BoardFor = "Board the ferry to sail to {map}.", TorchHint = "Press [F] for your flashlight";
+        public static readonly string[] MapLines =
+        {
+            "Plastic everywhere. Easy pickings, Hale.",
+            "This reef used to be loud. Listen to it now.",
+            "That ship went down full. Watch the corridors.",
+            "Do not touch the green. I mean it."
+        };
+
+        // Shop items (GDD 6.3, 6.4, 17.5)
+        public const string Spears = "Spears {n}/15", BatonUses = "Charges {n}/8", Battery = "Battery {n} s", GrappleHint = "[Q] Let go";
+
+        // Island mini games (GDD 18.2)
+        public const string RangeStart = "[E] Start the shooting range", RangePlay = "Time {time}   Hits {score}   [LEFT CLICK] Shoot   [E] Stop",
+            RangeEnd = "Hits: {score}. Best: {best}.";
+        public const string FishingStart = "[E] Cast the magnet", FishingWait = "Waiting for a pull...   [E] Reel in", FishingPull = "Pull now! [E]",
+            FishingEarly = "Nothing on the magnet yet.", FishingLost = "It slipped off.";
+        public const string SortStart = "[E] Sort trash", SortAsk = "{item}:   [1] Plastic   [2] Metal   [3] Glass   [4] Special",
+            SortRight = "Correct!", SortWrong = "{item} goes in {bin}.", SortEnd = "Sorted {right} of {total} correctly.";
+        public static readonly string[] SortBins = { "Plastic", "Metal", "Glass", "Special" };
+        public const string GardenPlant = "[E] Plant seeds", Water = "[E] Water", Growing = "Growing... {seconds} s",
+            GardenHarvest = "[E] Harvest", Harvested = "Harvest collected: {count}";
+        public const string NurseryPlant = "[E] Plant a mangrove seedling", NurseryMove = "[E] Plant it in the cove",
+            CovePlanted = "Mangrove planted in the cove ({count} of {max})", CoveFull = "The cove is already full of mangroves.";
 
         public static readonly string[] Facts =
         {

@@ -20,17 +20,6 @@ namespace DeepSeaDive.UI
 
         public Entry[] entries;
         public int shopLevel = 1;
-        public GameObject[] pages;
-        public GameObject[] tabMarks;
-
-        public void SetTab(int tab)
-        {
-            for (int i = 0; i < pages.Length; i++)
-            {
-                pages[i].SetActive(i == tab);
-                tabMarks[i].SetActive(i == tab);
-            }
-        }
 
         public void Refresh(int money)
         {

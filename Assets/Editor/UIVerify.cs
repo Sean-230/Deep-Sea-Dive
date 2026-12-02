@@ -433,8 +433,9 @@ public static class UIVerify
         int before = ui.View<UpgradeView>().RefillPrice;
         compressor.owned = true;
         ui.ShowRefillPrompt();
-        Check(before == 25 && ui.View<UpgradeView>().RefillPrice == 15 && ui.Hud.GetComponentsInChildren<KeycapText>(true).Any(k => k.Value != null && k.Value.Contains("(15 Credits)")),
-            "  refill price is 25, then 15 with the compressor");
+        Check(ui.View<UpgradeView>().entries.Sum(e => e.price) == 4050, "  all upgrades together cost 4050 Credits (GDD 6.5)");
+        Check(before == 25 && ui.View<UpgradeView>().RefillPrice == 10 && ui.Hud.GetComponentsInChildren<KeycapText>(true).Any(k => k.Value != null && k.Value.Contains("(10 Credits)")),
+            "  refill price is 25, then 10 with the compressor");
         compressor.owned = had;
         ui.Open(UIScreenId.Pause);
         InputSystem.RemoveDevice(keyboard);
@@ -589,15 +590,14 @@ public static class UIVerify
         yield return S("10_sell", UIScreenId.Base, UIScreenId.Sell);
         yield return Shot("10_sell_fact", () => { ui.Show(UIScreenId.Base); ui.Open(UIScreenId.Sell); ui.Do(UIAction.SellOne, 7); });
         yield return Shot("10_sell_empty_longest_fact", () => { ui.Show(UIScreenId.Base); ui.Open(UIScreenId.Sell); ui.Do(UIAction.SellAll); ui.View<SellView>().ShowFact(Everything()[12]); });
-        yield return S("11_shop_weapons", UIScreenId.Base, UIScreenId.Shop);
-        yield return Shot("11_shop_utilities", () => { ui.Show(UIScreenId.Base); ui.Open(UIScreenId.Shop); ui.Do(UIAction.ShopTab, 1); });
-        yield return Shot("11_shop_utilities_level3", () =>
+        yield return S("11_shop", UIScreenId.Base, UIScreenId.Shop);
+        yield return Shot("11_shop_level3", () =>
         {
             var shop = ui.View<ShopView>();
             shop.shopLevel = 3;
             System.Array.Find(shop.entries, e => e.name == "Swift Fins").owned = true;
             ui.SetMoney(320);
-            ui.Show(UIScreenId.Base); ui.Open(UIScreenId.Shop); ui.Do(UIAction.ShopTab, 1);
+            ui.Show(UIScreenId.Base); ui.Open(UIScreenId.Shop);
         });
         yield return Shot("12_upgrades", () => { ui.SetMoney(400); ui.Show(UIScreenId.Base); ui.Open(UIScreenId.Upgrades); });
         yield return Shot("12_upgrades_owned", () => { ui.View<UpgradeView>().entries[0].owned = true; ui.View<UpgradeView>().entries[4].owned = true; ui.SetMoney(900); ui.Show(UIScreenId.Base); ui.Open(UIScreenId.Upgrades); });

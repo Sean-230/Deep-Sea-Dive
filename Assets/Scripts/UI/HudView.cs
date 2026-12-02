@@ -23,14 +23,19 @@ namespace DeepSeaDive.UI
         static readonly Color Red = new Color32(0xD6, 0x4A, 0x3C, 255);
         public const float SlotSpacing = 104;
 
-        public Image oxygenFill, hpFill, grappleFill, oil;
+        public Image oxygenFill, hpFill, grappleFill, oil, hurtFlash;
         public GameObject warning, crack1, crack2, itemStatus, tangled, grapple, guarded, money;
         public TMP_Text itemStatusText, guardedText;
         public KeycapText prompt, message;
         public HudSlot[] slots;     // 7; the first 3 are used without the Net Bag
         public RadarView radar;
+        public GameObject[] diveOnly;   // HP and oxygen, hidden on the island
+        public GameObject crosshair;
 
-        float oxygen = 1, hpRatio = 1, messageUntil, oilUntil;
+        float oxygen = 1, hpRatio = 1, messageUntil, oilUntil, hurtUntil;
+
+        // A hit reddens the screen to 45% and it fades over 0.4 s (set in Update).
+        public void Hurt() => hurtUntil = Time.unscaledTime + 0.4f;
 
         public void SetOxygen(float fraction)
         {
@@ -38,6 +43,13 @@ namespace DeepSeaDive.UI
             oxygenFill.fillAmount = oxygen;
             oxygenFill.color = oxygen < 0.15f ? Red : oxygen < 0.3f ? Yellow : Cyan;
             Warn();
+        }
+
+        public void SetDiveHud(bool dive, bool aim)
+        {
+            foreach (var go in diveOnly) go.SetActive(dive);
+            if (!dive) { warning.SetActive(false); crack1.SetActive(false); crack2.SetActive(false); }
+            crosshair.SetActive(aim);
         }
 
         public void SetHp(float hp, float max)
@@ -93,7 +105,7 @@ namespace DeepSeaDive.UI
         {
             message.Set(text);
             message.gameObject.SetActive(true);
-            messageUntil = Time.unscaledTime + seconds;
+            messageUntil = Time.time + seconds;     // scaled: a message waits while the game is paused
         }
 
         public bool RadarOpen => radar.gameObject.activeSelf;
@@ -129,7 +141,13 @@ namespace DeepSeaDive.UI
             var c = oxygenFill.color;
             c.a = oxygen < 0.15f && now % 0.6f > 0.3f ? 0.25f : 1;
             oxygenFill.color = c;
-            if (message.gameObject.activeSelf && now > messageUntil) message.gameObject.SetActive(false);
+            if (hurtFlash)
+            {
+                var red = hurtFlash.color;
+                red.a = Mathf.Clamp01((hurtUntil - now) / 0.4f) * 0.45f;
+                hurtFlash.color = red;
+            }
+            if (message.gameObject.activeSelf && Time.time > messageUntil) message.gameObject.SetActive(false);
             if (oil.gameObject.activeSelf)
             {
                 oil.color = new Color(1, 1, 1, Mathf.Clamp01(oilUntil - now));

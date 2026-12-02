@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63c8011c3511d493ea0ef6609104347b, type: 3}
+  m_Name: junk_pipa_besi
+  m_EditorClassIdentifier: Assembly-CSharp::DeepSeaDive.Game.ItemData
+  id: junk_pipa_besi
+  displayName: Iron Pipe
+  icon: {fileID: 21300000, guid: 1057cb737ed7647289fa056c7e4cdf3e, type: 3}
+  prefab: {fileID: 4232341721974937668, guid: 8e281d99894f54f7bacf65ba1ae1de5c, type: 3}
+  junk: 1
+  twoHanded: 0
+  maxStack: 1
+  price: 22
+  rarity: 1
+  weight: 2
+  damage: 15
+  range: 1.5
+  cooldown: 1.5
+  stagger: 0.5
+  push: 0
+  handClip: pukul
+  swingSound: sfx_pipa

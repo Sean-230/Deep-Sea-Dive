@@ -1,0 +1,150 @@
+using System.Linq;
+using UnityEngine;
+
+namespace DeepSeaDive.Game
+{
+    // Picks the hand clip (GDD 17.6, 21.2). The arm radar is lowered by playing lihat_radar backwards. A weapon rests
+    // in the closed hand at the first frame of its attack clip.
+    public class PlayerHands : MonoBehaviour
+    {
+        // The knife in "serang_pisau" frame 0 as placed in Weapon Asset/weapon_preview_pegangan.blend, in the model's space.
+        static readonly Vector3 HandleAt = new Vector3(0.092f, -0.013f, 0.076f);
+        static readonly Quaternion HandleTurn = Quaternion.LookRotation(new Vector3(-0.385f, 0.76f, 0.524f), new Vector3(-0.923f, -0.317f, -0.218f));
+
+        Vector3 handleOffset;
+        Quaternion handleTurn;
+        public GameDirector game;
+        Animator animator;
+        Transform grip, leftTip, rightTip;      // the right hand and both middle fingers, if the model has them
+        string playing;
+        float radar, radarLength = 0.5f, once;
+
+        public Transform Gun { get; set; }      // the practice harpoon of the shooting range
+        public string Clip => playing;
+        // Walking bob: x swings from side to side (-1..1), y is the dip (0..1, deepest on the footstep). Zero at rest.
+        public Vector2 Sway => new Vector2(Mathf.Sin(stride), Mathf.Abs(Mathf.Cos(stride))) * walking;
+        Transform model;
+        Vector3 rest;
+        float stride, walking;
+
+        public void Bind(Animator hands, Transform root)
+        {
+            model = root;
+            rest = root.localPosition;
+            animator = hands;
+            animator.applyRootMotion = false;
+            Transform Bone(string name) => hands.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == name);
+            grip = Bone("RightHand");
+            leftTip = Bone("LeftMiddle2");
+            rightTip = Bone("RightMiddle2");
+            var clips = animator.runtimeAnimatorController.animationClips;
+            var look = clips.FirstOrDefault(c => c.name == "lihat_radar");
+            if (look) radarLength = Mathf.Max(0.2f, look.length);
+            var knife = clips.FirstOrDefault(c => c.name == "serang_pisau");
+            if (!knife || !grip) return;
+            knife.SampleAnimation(hands.gameObject, 0);
+            var rig = hands.transform;
+            var toHand = Quaternion.Inverse(grip.rotation);
+            handleOffset = toHand * (rig.TransformPoint(HandleAt) - grip.position);
+            handleTurn = toHand * rig.rotation * HandleTurn;
+        }
+
+        public void ResetState()
+        {
+            radar = once = stride = walking = 0;
+            if (model) model.localPosition = rest;
+            Gun = null;
+            playing = null;
+        }
+
+        public void Show(bool visible)
+        {
+            if (animator.gameObject.activeSelf == visible) return;
+            animator.gameObject.SetActive(visible);
+            playing = null;
+        }
+
+        public void Once(string clip, float seconds = 0.6f)
+        {
+            if (string.IsNullOrEmpty(clip) || !animator.gameObject.activeInHierarchy) return;
+            once = seconds;
+            playing = null;
+            Play(clip);
+        }
+
+        // A weapon sits in the fist; another one-handed item follows the right hand, so it swings with the attack clips; a two-handed one sits between
+        // the fingers of both hands (and stays put while the left arm is away showing the radar).
+        void LateUpdate()
+        {
+            if (Gun && grip)
+            {
+                var camera = game.view.transform;
+                Gun.SetPositionAndRotation(grip.position + camera.TransformVector(new Vector3(0.03f, -0.025f, 0.07f)), camera.rotation);
+                return;
+            }
+            var item = game.inventory.Held;
+            if (!grip || !leftTip || !rightTip || !item || !animator.gameObject.activeInHierarchy) return;
+            var view = game.view.transform;
+            if (item.data.twoHanded && radar > 0) return;
+            if (!item.data.twoHanded && item.data.damage > 0)
+            {
+                item.transform.rotation = grip.rotation * handleTurn;
+                item.transform.position = grip.position + grip.rotation * handleOffset - item.transform.TransformVector(item.GripPoint);
+                return;
+            }
+            var wanted = item.data.twoHanded
+                ? (leftTip.position + rightTip.position) / 2 + view.TransformVector(new Vector3(0, -0.02f, 0))
+                : grip.position + view.TransformVector(new Vector3(-0.01f, 0.02f, 0.09f));
+            item.transform.position += wanted - item.Bounds.center;
+        }
+
+        public void Tick(float dt)
+        {
+            if (!animator.gameObject.activeInHierarchy) return;
+            Bob(dt);
+            bool open = game.ui.Hud.RadarOpen;
+            if (open ? radar < 1 : radar > 0)
+            {
+                radar = Mathf.Clamp01(radar + (open ? dt : -dt) / radarLength);
+                animator.speed = 0;
+                playing = "lihat_radar";
+                animator.Play("lihat_radar", 0, Mathf.Min(radar, 0.999f));
+                once = 0;
+                return;
+            }
+            animator.speed = 1;
+            if (open) { Play("radar_tahan"); return; }
+            if ((once -= dt) > 0) return;
+            if (Gun) { Rest("tembak"); return; }
+            var held = game.inventory.Held;
+            if (held && !held.data.twoHanded && held.data.damage > 0) { Rest(held.data.handClip); return; }
+            var player = game.player;
+            Play(game.inventory.twoHanded ? "bawa_2tangan" : player.Swimming && player.Moving ? "renang" : "idle");
+        }
+
+        void Bob(float dt)
+        {
+            bool steps = game.player.Moving && !game.player.Swimming && !game.player.Airborne;     // swimming has its own clip
+            walking = Mathf.MoveTowards(walking, steps ? 1 : 0, dt * 5);
+            stride = walking > 0 ? stride + dt * Mathf.PI / game.player.StepTime : 0;
+            var sway = Sway;
+            model.localPosition = rest + new Vector3(sway.x * 0.035f, -sway.y * 0.035f, 0);
+        }
+
+        void Rest(string clip)
+        {
+            animator.speed = 0;
+            if (playing == clip + " rest") return;
+            playing = clip + " rest";
+            animator.Play(clip, 0, 0);
+        }
+
+        void Play(string clip)
+        {
+            if (playing == clip) return;
+            playing = clip;
+            animator.speed = 1;
+            animator.CrossFadeInFixedTime(clip, 0.15f, 0, 0);
+        }
+    }
+}

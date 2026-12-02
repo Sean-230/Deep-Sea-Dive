@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63c8011c3511d493ea0ef6609104347b, type: 3}
+  m_Name: weapon_stunbaton
+  m_EditorClassIdentifier: Assembly-CSharp::DeepSeaDive.Game.ItemData
+  id: weapon_stunbaton
+  displayName: Stun Baton
+  icon: {fileID: 21300000, guid: 2ad0382aee3734ffc8a38c9bc3450ee6, type: 3}
+  prefab: {fileID: 7095182925190895750, guid: e915fee25edb6428687ad65c5716a276, type: 3}
+  junk: 0
+  twoHanded: 0
+  maxStack: 1
+  price: 0
+  rarity: 0
+  weight: 0
+  damage: 30
+  range: 1.5
+  cooldown: 2
+  stagger: 1.2
+  push: 0
+  handClip: pukul
+  swingSound: sfx_baton

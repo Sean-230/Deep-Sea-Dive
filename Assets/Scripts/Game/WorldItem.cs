@@ -1,0 +1,91 @@
+using UnityEngine;
+
+namespace DeepSeaDive.Game
+{
+    // An item in the world, in a slot or in the hands. Items never block movement; picking up is by distance.
+    public class WorldItem : MonoBehaviour
+    {
+        public ItemData data;
+        public int count = 1;           // flares stack
+        public float charge = 1;        // oxygen left in a tank
+        public bool found;              // a found tank is thrown away once empty (GDD 4.2)
+        public bool counted;            // counts once for Total Trash Removed (GDD 4.3)
+        public int origin = -1;         // the map it was found on, for its price (GDD 6.2)
+        public bool earlier;            // already in the cargo when the expedition began
+
+        public Vector3 GripPoint { get; private set; }     // where a weapon is held, in the model's own space
+
+        Transform home;
+        Vector3 homeScale;
+        float sinkTo, sinkSpeed;
+
+        public static WorldItem Make(ItemData data, Transform parent, Vector3 position)
+        {
+            var go = data.prefab ? Instantiate(data.prefab, position, data.prefab.transform.rotation, parent) : new GameObject(data.id);
+            go.transform.SetParent(parent, true);
+            go.transform.position = position;
+            foreach (var c in go.GetComponentsInChildren<Collider>(true)) c.enabled = false;
+            var item = go.AddComponent<WorldItem>();
+            item.data = data;
+            item.home = parent;
+            item.homeScale = go.transform.localScale;
+            // The weapons point along +Z; the hand closes a fifth of the way up from the back end.
+            var b = item.Bounds;
+            item.GripPoint = Vector3.forward * Mathf.Min(0, b.min.z - go.transform.position.z + 0.2f * b.size.z);
+            return item;
+        }
+
+        public Bounds Bounds
+        {
+            get
+            {
+                var renderers = GetComponentsInChildren<Renderer>();
+                if (renderers.Length == 0) return new Bounds(transform.position, Vector3.zero);
+                var b = renderers[0].bounds;
+                foreach (var r in renderers) b.Encapsulate(r.bounds);
+                return b;
+            }
+        }
+
+        // Moves into a slot or the hands: hidden, or shown on the camera scaled to fit the view.
+        public void Hold(Transform camera, bool visible)
+        {
+            sinkSpeed = 0;
+            transform.SetParent(camera, false);
+            transform.localScale = homeScale;
+            gameObject.SetActive(visible);
+            if (!visible) return;
+            var model = data.prefab ? data.prefab.transform.rotation : Quaternion.identity;
+            transform.localRotation = (data.twoHanded ? Quaternion.Euler(0, 25, 0) : Quaternion.Euler(10, -20, -15)) * model;
+            transform.localPosition = Vector3.zero;
+            var b = Bounds;
+            float size = Mathf.Max(b.size.x, b.size.y, b.size.z);
+            float fit = data.damage > 0 ? 0.6f : data.twoHanded ? 0.34f : 0.28f;
+            if (size > fit) transform.localScale = homeScale * (fit / size);
+            var wanted = camera.TransformPoint(data.twoHanded ? new Vector3(0, -0.29f, 0.72f) : new Vector3(0.24f, -0.18f, 0.55f));
+            transform.position += wanted - Bounds.center;
+        }
+
+        // Back into the world, resting with its underside on 'ground'. speed > 0 sinks there from 'from'.
+        public void Release(Vector3 from, float ground, float speed = 0)
+        {
+            gameObject.SetActive(true);
+            transform.SetParent(home, false);
+            transform.localScale = homeScale;
+            transform.rotation = data.prefab ? data.prefab.transform.rotation : Quaternion.identity;
+            transform.position = from;
+            sinkTo = ground + (from.y - Bounds.min.y);
+            sinkSpeed = speed;
+            if (speed <= 0 || sinkTo >= from.y) { sinkSpeed = 0; transform.position = new Vector3(from.x, sinkTo, from.z); }
+        }
+
+        void Update()
+        {
+            if (sinkSpeed <= 0 || Time.deltaTime <= 0) return;
+            var p = transform.position;
+            p.y = Mathf.MoveTowards(p.y, sinkTo, sinkSpeed * Time.deltaTime);
+            transform.position = p;
+            if (p.y == sinkTo) sinkSpeed = 0;
+        }
+    }
+}

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9149ef9b0f224d1db888b155c3e2a74, type: 3}
+  m_Name: enemy_hiu
+  m_EditorClassIdentifier: Assembly-CSharp::DeepSeaDive.Game.EnemyData
+  prefab: {fileID: 5871158485736323826, guid: 4b48e14bb3cc44811af90b4fc5eb20ba, type: 3}
+  hp: 110
+  damage: 30
+  detectRange: 12
+  giveUpRange: 18
+  chaseSpeed: 2.7
+  patrolSpeed: 1.5
+  alertSeconds: 1
+  attackRange: 2.4
+  attackInterval: 2
+  healAfter: 10
+  radius: 1.5
+  stunSeconds: 30
+  alertSound: 
+  id: enemy_hiu
+  swimClip: patroli
+  alertClip: ancang
+  attackClip: terjang
+  stunClip: pingsan
+  chaseClip: 
+  chases: 1
+  floor: 0
+  immune: 0
+  patrolRadius: 10
+  leash: 999
+  lungeSpeed: 3.9
+  lungeRange: 4
+  strikeRange: 0

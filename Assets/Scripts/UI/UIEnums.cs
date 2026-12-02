@@ -12,7 +12,7 @@ namespace DeepSeaDive.UI
         None, NewGame, Continue, OpenScreen, ShowScreen, Back, QuitGame, IntroNext, QuitToMenu, ConfirmYes,
         SellOne, SellAll, Buy, ShopTab, BuyUpgrade, SelectMap, UnlockMap, SubmitQuota, SpecialMission,
         HeadBack, SummaryContinue, TryAgain, MainMenu, PreviewToggle, PreviewHud, ToggleCamera,
-        Tutorial, ToggleRadar, PreviewRadio
+        Tutorial, ToggleRadar, PreviewRadio, SkipTutorial
     }
 
     public enum CardState { Buy, NotEnough, Locked, Owned }

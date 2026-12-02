@@ -32,7 +32,7 @@ public static class AudioSetup
             Debug.Log($"AudioSetup: {path} {clip.length:0.00}s ch{clip.channels}");
         }
         int Count(string folder) => paths.Count(p => p.StartsWith($"Assets/Audio/{folder}/"));
-        if (Count("SFX") != 68 || Count("Ambience") != 2 || Count("Music") != 3)
+        if (Count("SFX") != 69 || Count("Ambience") != 10 || Count("Music") != 7)
             throw new Exception($"AudioSetup: wrong counts {Count("SFX")}/{Count("Ambience")}/{Count("Music")}");
         Debug.Log("AudioSetup: PASS");
     }

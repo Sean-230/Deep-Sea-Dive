@@ -17,7 +17,7 @@ namespace DeepSeaDive.UI
         {
             text.text = speaker.Length > 0 ? $"<color=#E0A82E>{speaker}:</color> \"{line}\"" : line;
             text.gameObject.SetActive(true);
-            until = Time.unscaledTime + (seconds > 0 ? seconds : Mathf.Max(4, line.Length * 0.07f));
+            until = Time.time + (seconds > 0 ? seconds : Mathf.Max(4, line.Length * 0.07f));
         }
 
         public void Hide() => text.gameObject.SetActive(false);
@@ -31,7 +31,7 @@ namespace DeepSeaDive.UI
 
         void Update()
         {
-            if (Playing && Time.unscaledTime > until) Hide();
+            if (Playing && Time.time > until) Hide();     // scaled: pausing keeps the line
         }
     }
 }

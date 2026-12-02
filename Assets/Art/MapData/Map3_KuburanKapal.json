@@ -1,0 +1,10325 @@
+{
+ "map": "Map3_KuburanKapal",
+ "units": "meter, Blender Z up",
+ "size": [
+  100,
+  100
+ ],
+ "depth": 30,
+ "fog": {
+  "color": "#0B2A33",
+  "visibility_m": 10
+ },
+ "objects": [
+  {
+   "name": "map_dasar_laut_001",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    -40.0,
+    -40.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_002",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    -40.0,
+    -20.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_003",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    -40.0,
+    0.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_004",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    -40.0,
+    20.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_005",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    -40.0,
+    40.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_006",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    -20.0,
+    -40.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_007",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    -20.0,
+    -20.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_008",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    -20.0,
+    0.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_009",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    -20.0,
+    20.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_010",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    -20.0,
+    40.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_011",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    0.0,
+    -40.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_012",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    0.0,
+    -20.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_013",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    0.0,
+    0.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_014",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    0.0,
+    20.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_015",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    0.0,
+    40.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_016",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    20.0,
+    -40.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_017",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    20.0,
+    -20.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_018",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    20.0,
+    0.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_019",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    20.0,
+    20.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_020",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    20.0,
+    40.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_021",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    40.0,
+    -40.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_022",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    40.0,
+    -20.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_023",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    40.0,
+    0.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_024",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    40.0,
+    20.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_dasar_laut_025",
+   "asset": "map_dasar_laut",
+   "folder": "Map Asset",
+   "pos": [
+    40.0,
+    40.0,
+    -30.5477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_batu_01_003",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -37.3608,
+    42.7373,
+    -29.7592
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    115.9869
+   ],
+   "scale": [
+    1.1815,
+    1.1815,
+    1.1815
+   ]
+  },
+  {
+   "name": "map_batu_01_004",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    26.1958,
+    19.9999,
+    -29.8617
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    69.5608
+   ],
+   "scale": [
+    1.2555,
+    1.2555,
+    1.2555
+   ]
+  },
+  {
+   "name": "map_batu_01_005",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -8.9517,
+    28.1679,
+    -29.8234
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    234.6059
+   ],
+   "scale": [
+    0.8728,
+    0.8728,
+    0.8728
+   ]
+  },
+  {
+   "name": "map_batu_01_006",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -20.8128,
+    -22.3028,
+    -30.0854
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    324.7446
+   ],
+   "scale": [
+    0.7946,
+    0.7946,
+    0.7946
+   ]
+  },
+  {
+   "name": "map_batu_01_007",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    21.5904,
+    1.1804,
+    -29.8114
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    344.4907
+   ],
+   "scale": [
+    0.7155,
+    0.7155,
+    0.7155
+   ]
+  },
+  {
+   "name": "map_batu_01_008",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    33.2079,
+    -7.6522,
+    -29.9151
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    305.3214
+   ],
+   "scale": [
+    1.4634,
+    1.4634,
+    1.4634
+   ]
+  },
+  {
+   "name": "map_batu_01_009",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    28.8497,
+    4.1118,
+    -30.1566
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    337.767
+   ],
+   "scale": [
+    0.9495,
+    0.9495,
+    0.9495
+   ]
+  },
+  {
+   "name": "map_batu_01_010",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -28.7951,
+    43.2406,
+    -30.238
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    276.8977
+   ],
+   "scale": [
+    1.2381,
+    1.2381,
+    1.2381
+   ]
+  },
+  {
+   "name": "map_batu_01_011",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -21.0249,
+    -22.8731,
+    -30.0744
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    243.4585
+   ],
+   "scale": [
+    1.1695,
+    1.1695,
+    1.1695
+   ]
+  },
+  {
+   "name": "map_batu_01_012",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    24.9389,
+    -1.7369,
+    -29.8063
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    69.7882
+   ],
+   "scale": [
+    0.984,
+    0.984,
+    0.984
+   ]
+  },
+  {
+   "name": "map_batu_01_013",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    42.9593,
+    15.1604,
+    -30.2175
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    313.6059
+   ],
+   "scale": [
+    1.1468,
+    1.1468,
+    1.1468
+   ]
+  },
+  {
+   "name": "map_batu_01_014",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -5.9085,
+    -33.7947,
+    -29.906
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    140.9349
+   ],
+   "scale": [
+    1.0288,
+    1.0288,
+    1.0288
+   ]
+  },
+  {
+   "name": "map_batu_01_015",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -17.493,
+    11.9732,
+    -30.4924
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    210.88
+   ],
+   "scale": [
+    1.3845,
+    1.3845,
+    1.3845
+   ]
+  },
+  {
+   "name": "map_batu_01_016",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -3.1498,
+    -26.8832,
+    -29.881
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    245.4014
+   ],
+   "scale": [
+    1.0502,
+    1.0502,
+    1.0502
+   ]
+  },
+  {
+   "name": "map_batu_01_017",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    20.3366,
+    -20.6744,
+    -30.0102
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    24.5824
+   ],
+   "scale": [
+    0.8878,
+    0.8878,
+    0.8878
+   ]
+  },
+  {
+   "name": "map_batu_01_018",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    3.5232,
+    -19.5404,
+    -29.7012
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    230.1553
+   ],
+   "scale": [
+    0.8982,
+    0.8982,
+    0.8982
+   ]
+  },
+  {
+   "name": "map_batu_01_019",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    32.0937,
+    -39.688,
+    -30.4149
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    27.1124
+   ],
+   "scale": [
+    1.1591,
+    1.1591,
+    1.1591
+   ]
+  },
+  {
+   "name": "map_batu_01_020",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -31.0181,
+    10.9817,
+    -29.8524
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    235.5248
+   ],
+   "scale": [
+    0.785,
+    0.785,
+    0.785
+   ]
+  },
+  {
+   "name": "map_batu_01_021",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    0.2918,
+    -41.9488,
+    -30.0981
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    37.4973
+   ],
+   "scale": [
+    0.9591,
+    0.9591,
+    0.9591
+   ]
+  },
+  {
+   "name": "map_batu_01_022",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    24.6743,
+    -34.4107,
+    -30.0821
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    31.7686
+   ],
+   "scale": [
+    0.7542,
+    0.7542,
+    0.7542
+   ]
+  },
+  {
+   "name": "map_batu_01_023",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    19.4797,
+    15.2577,
+    -29.9048
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    305.2229
+   ],
+   "scale": [
+    0.8464,
+    0.8464,
+    0.8464
+   ]
+  },
+  {
+   "name": "map_batu_01_024",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -27.8051,
+    16.6517,
+    -30.3462
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    26.0802
+   ],
+   "scale": [
+    1.0888,
+    1.0888,
+    1.0888
+   ]
+  },
+  {
+   "name": "map_batu_01_025",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    14.0207,
+    -31.5171,
+    -29.9586
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    81.1736
+   ],
+   "scale": [
+    1.088,
+    1.088,
+    1.088
+   ]
+  },
+  {
+   "name": "map_batu_01_026",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -8.4085,
+    15.1595,
+    -30.2598
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    318.2647
+   ],
+   "scale": [
+    0.8847,
+    0.8847,
+    0.8847
+   ]
+  },
+  {
+   "name": "map_batu_01_027",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -17.5524,
+    15.3058,
+    -30.1646
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    316.7587
+   ],
+   "scale": [
+    1.2125,
+    1.2125,
+    1.2125
+   ]
+  },
+  {
+   "name": "map_batu_01_028",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -29.9665,
+    10.6153,
+    -29.6979
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    161.5412
+   ],
+   "scale": [
+    1.3159,
+    1.3159,
+    1.3159
+   ]
+  },
+  {
+   "name": "map_batu_01_029",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -23.1987,
+    -34.4718,
+    -30.1729
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    62.4268
+   ],
+   "scale": [
+    0.8072,
+    0.8072,
+    0.8072
+   ]
+  },
+  {
+   "name": "map_batu_01_030",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    40.1216,
+    -16.1589,
+    -30.161
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    76.1468
+   ],
+   "scale": [
+    1.3207,
+    1.3207,
+    1.3207
+   ]
+  },
+  {
+   "name": "map_batu_01_031",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    38.4273,
+    -18.074,
+    -30.0807
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    157.6405
+   ],
+   "scale": [
+    1.1017,
+    1.1017,
+    1.1017
+   ]
+  },
+  {
+   "name": "map_batu_01_032",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -23.2,
+    -8.2963,
+    -30.0598
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    307.1921
+   ],
+   "scale": [
+    1.2006,
+    1.2006,
+    1.2006
+   ]
+  },
+  {
+   "name": "map_batu_01_033",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    9.2761,
+    -29.8944,
+    -29.894
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    238.0566
+   ],
+   "scale": [
+    1.4052,
+    1.4052,
+    1.4052
+   ]
+  },
+  {
+   "name": "map_batu_01_034",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    2.4115,
+    -35.399,
+    -29.9945
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    168.6769
+   ],
+   "scale": [
+    1.3916,
+    1.3916,
+    1.3916
+   ]
+  },
+  {
+   "name": "map_batu_01_035",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    34.5848,
+    42.4627,
+    -30.1711
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    9.6118
+   ],
+   "scale": [
+    1.0087,
+    1.0087,
+    1.0087
+   ]
+  },
+  {
+   "name": "map_batu_01_036",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    29.2402,
+    3.8699,
+    -30.1517
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    312.0303
+   ],
+   "scale": [
+    0.8318,
+    0.8318,
+    0.8318
+   ]
+  },
+  {
+   "name": "map_batu_01_037",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -37.2679,
+    -2.3334,
+    -30.0452
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    291.952
+   ],
+   "scale": [
+    0.8406,
+    0.8406,
+    0.8406
+   ]
+  },
+  {
+   "name": "map_batu_01_038",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -15.5233,
+    9.4277,
+    -30.3621
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    326.813
+   ],
+   "scale": [
+    0.9658,
+    0.9658,
+    0.9658
+   ]
+  },
+  {
+   "name": "map_batu_01_039",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    36.4926,
+    -3.5942,
+    -30.054
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    27.582
+   ],
+   "scale": [
+    1.4253,
+    1.4253,
+    1.4253
+   ]
+  },
+  {
+   "name": "map_batu_01_040",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    26.4542,
+    -12.3954,
+    -30.3846
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    206.1182
+   ],
+   "scale": [
+    0.7165,
+    0.7165,
+    0.7165
+   ]
+  },
+  {
+   "name": "map_batu_01_041",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -12.4269,
+    -40.8981,
+    -29.9747
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    64.6379
+   ],
+   "scale": [
+    0.7956,
+    0.7956,
+    0.7956
+   ]
+  },
+  {
+   "name": "map_batu_01_042",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    31.8465,
+    16.4508,
+    -30.3377
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    223.5126
+   ],
+   "scale": [
+    1.0758,
+    1.0758,
+    1.0758
+   ]
+  },
+  {
+   "name": "map_batu_01_043",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -43.3987,
+    37.9986,
+    -30.0092
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    151.6721
+   ],
+   "scale": [
+    1.4173,
+    1.4173,
+    1.4173
+   ]
+  },
+  {
+   "name": "map_batu_01_044",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -39.5886,
+    -13.762,
+    -30.1161
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    303.8857
+   ],
+   "scale": [
+    0.9816,
+    0.9816,
+    0.9816
+   ]
+  },
+  {
+   "name": "map_batu_01_045",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    13.1694,
+    -38.0624,
+    -30.3078
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    281.6286
+   ],
+   "scale": [
+    0.9396,
+    0.9396,
+    0.9396
+   ]
+  },
+  {
+   "name": "map_batu_01_046",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    21.7326,
+    -10.6383,
+    -30.1504
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    140.2503
+   ],
+   "scale": [
+    0.7661,
+    0.7661,
+    0.7661
+   ]
+  },
+  {
+   "name": "map_batu_01_047",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    0.7984,
+    -36.0918,
+    -30.0253
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    110.2452
+   ],
+   "scale": [
+    0.7572,
+    0.7572,
+    0.7572
+   ]
+  },
+  {
+   "name": "map_batu_01_048",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    32.8903,
+    20.1469,
+    -30.4112
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    196.966
+   ],
+   "scale": [
+    0.9521,
+    0.9521,
+    0.9521
+   ]
+  },
+  {
+   "name": "map_batu_01_049",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -22.2833,
+    -24.5443,
+    -29.9534
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    260.4168
+   ],
+   "scale": [
+    1.0148,
+    1.0148,
+    1.0148
+   ]
+  },
+  {
+   "name": "map_batu_01_050",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    39.9591,
+    11.8101,
+    -30.2088
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    104.5926
+   ],
+   "scale": [
+    1.2555,
+    1.2555,
+    1.2555
+   ]
+  },
+  {
+   "name": "map_batu_01_051",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    39.4792,
+    -30.5255,
+    -30.0886
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    246.4683
+   ],
+   "scale": [
+    1.2292,
+    1.2292,
+    1.2292
+   ]
+  },
+  {
+   "name": "map_batu_01_052",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    5.627,
+    -22.7761,
+    -29.7447
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    182.2045
+   ],
+   "scale": [
+    1.0626,
+    1.0626,
+    1.0626
+   ]
+  },
+  {
+   "name": "map_batu_01_053",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    20.9283,
+    -7.5392,
+    -30.2741
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    290.44
+   ],
+   "scale": [
+    1.2943,
+    1.2943,
+    1.2943
+   ]
+  },
+  {
+   "name": "map_batu_01_054",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    1.164,
+    -17.4516,
+    -29.913
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    145.9189
+   ],
+   "scale": [
+    1.0044,
+    1.0044,
+    1.0044
+   ]
+  },
+  {
+   "name": "map_batu_01_055",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    40.426,
+    -37.0976,
+    -30.0765
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    296.3661
+   ],
+   "scale": [
+    1.1935,
+    1.1935,
+    1.1935
+   ]
+  },
+  {
+   "name": "map_batu_01_056",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -16.2292,
+    -34.6683,
+    -30.0639
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    329.9435
+   ],
+   "scale": [
+    1.0078,
+    1.0078,
+    1.0078
+   ]
+  },
+  {
+   "name": "map_batu_01_057",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -6.7982,
+    18.2414,
+    -30.3222
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    106.9427
+   ],
+   "scale": [
+    1.4989,
+    1.4989,
+    1.4989
+   ]
+  },
+  {
+   "name": "map_batu_01_058",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    32.3285,
+    7.3978,
+    -29.7711
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    257.6099
+   ],
+   "scale": [
+    0.8692,
+    0.8692,
+    0.8692
+   ]
+  },
+  {
+   "name": "map_batu_01_059",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -5.4987,
+    -42.1763,
+    -30.3243
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    315.5639
+   ],
+   "scale": [
+    1.4868,
+    1.4868,
+    1.4868
+   ]
+  },
+  {
+   "name": "map_batu_01_060",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    15.7218,
+    -18.3214,
+    -30.14
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    49.4346
+   ],
+   "scale": [
+    1.4116,
+    1.4116,
+    1.4116
+   ]
+  },
+  {
+   "name": "map_batu_01_061",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    19.6182,
+    -40.2993,
+    -30.0553
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    148.0485
+   ],
+   "scale": [
+    1.0109,
+    1.0109,
+    1.0109
+   ]
+  },
+  {
+   "name": "map_batu_01_062",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    26.7281,
+    31.8146,
+    -30.1884
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    154.9374
+   ],
+   "scale": [
+    0.7115,
+    0.7115,
+    0.7115
+   ]
+  },
+  {
+   "name": "map_batu_01_063",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    22.4305,
+    -10.8416,
+    -30.198
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    312.6675
+   ],
+   "scale": [
+    1.0601,
+    1.0601,
+    1.0601
+   ]
+  },
+  {
+   "name": "map_batu_01_064",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    16.11,
+    12.6974,
+    -29.9693
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    40.6357
+   ],
+   "scale": [
+    1.156,
+    1.156,
+    1.156
+   ]
+  },
+  {
+   "name": "map_batu_01_065",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    35.9385,
+    36.106,
+    -30.105
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    330.6403
+   ],
+   "scale": [
+    1.2892,
+    1.2892,
+    1.2892
+   ]
+  },
+  {
+   "name": "map_batu_01_066",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -13.4462,
+    -41.8193,
+    -29.8097
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    130.7373
+   ],
+   "scale": [
+    0.7397,
+    0.7397,
+    0.7397
+   ]
+  },
+  {
+   "name": "map_batu_01_067",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -15.0173,
+    -43.756,
+    -29.9245
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    136.3381
+   ],
+   "scale": [
+    1.2722,
+    1.2722,
+    1.2722
+   ]
+  },
+  {
+   "name": "map_batu_01_068",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    35.0962,
+    33.4388,
+    -30.0369
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    339.1388
+   ],
+   "scale": [
+    0.7062,
+    0.7062,
+    0.7062
+   ]
+  },
+  {
+   "name": "map_batu_01_069",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -22.0863,
+    -15.6934,
+    -30.2592
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    171.111
+   ],
+   "scale": [
+    1.0827,
+    1.0827,
+    1.0827
+   ]
+  },
+  {
+   "name": "map_batu_01_070",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -8.9573,
+    -10.8611,
+    -29.7387
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    6.8568
+   ],
+   "scale": [
+    1.0616,
+    1.0616,
+    1.0616
+   ]
+  },
+  {
+   "name": "map_batu_01_071",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    41.2043,
+    4.9963,
+    -30.0602
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    239.8839
+   ],
+   "scale": [
+    0.8981,
+    0.8981,
+    0.8981
+   ]
+  },
+  {
+   "name": "map_batu_01_072",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -38.0012,
+    32.245,
+    -30.3397
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    89.007
+   ],
+   "scale": [
+    0.7149,
+    0.7149,
+    0.7149
+   ]
+  },
+  {
+   "name": "map_batu_02_122",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    16.8152,
+    -16.4627,
+    -30.2574
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    284.156
+   ],
+   "scale": [
+    0.5663,
+    0.5663,
+    0.5663
+   ]
+  },
+  {
+   "name": "map_batu_02_123",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -24.0666,
+    -37.3858,
+    -30.2967
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    40.111
+   ],
+   "scale": [
+    0.779,
+    0.779,
+    0.779
+   ]
+  },
+  {
+   "name": "map_batu_02_124",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    17.842,
+    -10.4257,
+    -30.1854
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    301.3402
+   ],
+   "scale": [
+    0.8399,
+    0.8399,
+    0.8399
+   ]
+  },
+  {
+   "name": "map_batu_02_125",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -28.9205,
+    39.5341,
+    -30.4855
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    129.1432
+   ],
+   "scale": [
+    0.7451,
+    0.7451,
+    0.7451
+   ]
+  },
+  {
+   "name": "map_batu_02_126",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    35.1033,
+    35.849,
+    -30.2739
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    64.3401
+   ],
+   "scale": [
+    0.5796,
+    0.5796,
+    0.5796
+   ]
+  },
+  {
+   "name": "map_batu_02_127",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    29.6864,
+    -13.1105,
+    -30.1477
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    33.6965
+   ],
+   "scale": [
+    0.8853,
+    0.8853,
+    0.8853
+   ]
+  },
+  {
+   "name": "map_batu_02_128",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -2.6695,
+    -17.1998,
+    -30.2668
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    167.0193
+   ],
+   "scale": [
+    0.6517,
+    0.6517,
+    0.6517
+   ]
+  },
+  {
+   "name": "map_batu_02_129",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -35.2693,
+    -38.1796,
+    -29.7419
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    37.3756
+   ],
+   "scale": [
+    0.5756,
+    0.5756,
+    0.5756
+   ]
+  },
+  {
+   "name": "map_batu_02_130",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -16.1648,
+    12.5545,
+    -30.582
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    62.3693
+   ],
+   "scale": [
+    0.8914,
+    0.8914,
+    0.8914
+   ]
+  },
+  {
+   "name": "map_batu_02_131",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    20.5229,
+    25.2735,
+    -30.2686
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    189.1209
+   ],
+   "scale": [
+    0.7961,
+    0.7961,
+    0.7961
+   ]
+  },
+  {
+   "name": "map_batu_02_132",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    11.8814,
+    -15.6245,
+    -30.0869
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    334.2869
+   ],
+   "scale": [
+    0.6329,
+    0.6329,
+    0.6329
+   ]
+  },
+  {
+   "name": "map_batu_02_133",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    14.7225,
+    -28.7394,
+    -30.0062
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    258.6396
+   ],
+   "scale": [
+    0.6361,
+    0.6361,
+    0.6361
+   ]
+  },
+  {
+   "name": "map_batu_02_134",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -19.2612,
+    -16.8256,
+    -30.2191
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    134.0766
+   ],
+   "scale": [
+    0.8986,
+    0.8986,
+    0.8986
+   ]
+  },
+  {
+   "name": "map_batu_02_135",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -11.4028,
+    3.2874,
+    -30.2887
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    121.1661
+   ],
+   "scale": [
+    0.7512,
+    0.7512,
+    0.7512
+   ]
+  },
+  {
+   "name": "map_batu_02_136",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -35.2848,
+    -14.2583,
+    -30.3344
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    258.21
+   ],
+   "scale": [
+    0.7943,
+    0.7943,
+    0.7943
+   ]
+  },
+  {
+   "name": "map_batu_02_137",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -24.117,
+    -4.6907,
+    -30.168
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    255.9732
+   ],
+   "scale": [
+    0.7924,
+    0.7924,
+    0.7924
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_001",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    41.2405,
+    27.3432,
+    -30.0671
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    171.4635
+   ],
+   "scale": [
+    0.6701,
+    0.6701,
+    0.6701
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_002",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    -0.2061,
+    -27.9538,
+    -30.1389
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    238.8674
+   ],
+   "scale": [
+    0.6302,
+    0.6302,
+    0.6302
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_003",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    -38.6037,
+    9.7383,
+    -30.1696
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    1.0535
+   ],
+   "scale": [
+    0.7411,
+    0.7411,
+    0.7411
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_004",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    -11.4683,
+    -21.0833,
+    -30.1868
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    216.7796
+   ],
+   "scale": [
+    1.0063,
+    1.0063,
+    1.0063
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_005",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    43.2766,
+    -16.268,
+    -29.924
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    355.0292
+   ],
+   "scale": [
+    0.9572,
+    0.9572,
+    0.9572
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_006",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    1.3844,
+    17.5294,
+    -30.1467
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    315.4396
+   ],
+   "scale": [
+    0.8548,
+    0.8548,
+    0.8548
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_007",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    18.4847,
+    25.5794,
+    -30.2609
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    83.9092
+   ],
+   "scale": [
+    1.1876,
+    1.1876,
+    1.1876
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_008",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    -33.0719,
+    6.06,
+    -30.3706
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    281.1833
+   ],
+   "scale": [
+    1.1073,
+    1.1073,
+    1.1073
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_009",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    -21.2164,
+    -15.7372,
+    -30.263
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    75.1947
+   ],
+   "scale": [
+    0.8396,
+    0.8396,
+    0.8396
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_010",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    21.1358,
+    35.2082,
+    -30.0228
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    42.6963
+   ],
+   "scale": [
+    0.8559,
+    0.8559,
+    0.8559
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_011",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    25.3948,
+    39.4039,
+    -29.8104
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    259.9447
+   ],
+   "scale": [
+    0.6964,
+    0.6964,
+    0.6964
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_012",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    0.5234,
+    -22.8162,
+    -30.0831
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    118.4438
+   ],
+   "scale": [
+    0.857,
+    0.857,
+    0.857
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_013",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    41.0119,
+    -9.3408,
+    -30.2775
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    3.8312
+   ],
+   "scale": [
+    1.0988,
+    1.0988,
+    1.0988
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_014",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    4.8425,
+    -19.1088,
+    -29.7407
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    342.5862
+   ],
+   "scale": [
+    0.6943,
+    0.6943,
+    0.6943
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_015",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    29.6354,
+    -42.434,
+    -30.1772
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    266.1628
+   ],
+   "scale": [
+    0.7039,
+    0.7039,
+    0.7039
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_016",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    25.3791,
+    9.4839,
+    -30.354
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    26.9763
+   ],
+   "scale": [
+    0.6051,
+    0.6051,
+    0.6051
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_017",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    -7.9824,
+    16.6169,
+    -30.3569
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    187.7156
+   ],
+   "scale": [
+    0.8836,
+    0.8836,
+    0.8836
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_018",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    -35.8909,
+    23.5503,
+    -29.7731
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    229.7558
+   ],
+   "scale": [
+    0.9088,
+    0.9088,
+    0.9088
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_019",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    -41.7181,
+    7.5026,
+    -30.1295
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    201.7167
+   ],
+   "scale": [
+    1.0879,
+    1.0879,
+    1.0879
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_020",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    8.2264,
+    8.9407,
+    -30.1307
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    232.7947
+   ],
+   "scale": [
+    0.983,
+    0.983,
+    0.983
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_021",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    22.8084,
+    21.5909,
+    -29.6717
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    179.2694
+   ],
+   "scale": [
+    1.0104,
+    1.0104,
+    1.0104
+   ]
+  },
+  {
+   "name": "map_rumput_laut_01_022",
+   "asset": "map_rumput_laut_01",
+   "folder": "Map Asset",
+   "pos": [
+    -29.2741,
+    -14.2928,
+    -29.9904
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    31.401
+   ],
+   "scale": [
+    1.0944,
+    1.0944,
+    1.0944
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_001",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    -21.8897,
+    2.8509,
+    -30.1841
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    112.6513
+   ],
+   "scale": [
+    0.9564,
+    0.9564,
+    0.9564
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_002",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    -41.4161,
+    4.3578,
+    -30.2674
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    51.5787
+   ],
+   "scale": [
+    1.167,
+    1.167,
+    1.167
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_003",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    -35.6377,
+    -4.867,
+    -30.1183
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    105.8145
+   ],
+   "scale": [
+    0.8932,
+    0.8932,
+    0.8932
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_004",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    1.2158,
+    -17.9339,
+    -29.9042
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    128.7479
+   ],
+   "scale": [
+    0.7662,
+    0.7662,
+    0.7662
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_005",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    -24.26,
+    43.1621,
+    -30.2617
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    123.3821
+   ],
+   "scale": [
+    1.1264,
+    1.1264,
+    1.1264
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_006",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    -38.4686,
+    -42.6585,
+    -30.1468
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    199.7941
+   ],
+   "scale": [
+    0.9587,
+    0.9587,
+    0.9587
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_007",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    -19.1866,
+    7.2291,
+    -30.0616
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    259.0602
+   ],
+   "scale": [
+    1.0191,
+    1.0191,
+    1.0191
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_008",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    -10.8503,
+    -11.5909,
+    -30.0199
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    255.9188
+   ],
+   "scale": [
+    0.9537,
+    0.9537,
+    0.9537
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_009",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    29.6075,
+    -6.6912,
+    -29.8811
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    35.7976
+   ],
+   "scale": [
+    0.9512,
+    0.9512,
+    0.9512
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_010",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    -30.6246,
+    -16.411,
+    -30.176
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    22.9281
+   ],
+   "scale": [
+    1.1987,
+    1.1987,
+    1.1987
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_011",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    0.1984,
+    23.3594,
+    -30.1568
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    93.1115
+   ],
+   "scale": [
+    1.1708,
+    1.1708,
+    1.1708
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_012",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    17.9566,
+    -43.3934,
+    -30.0551
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    6.6264
+   ],
+   "scale": [
+    0.8706,
+    0.8706,
+    0.8706
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_013",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    -16.1607,
+    13.1518,
+    -30.4604
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    298.8437
+   ],
+   "scale": [
+    0.8596,
+    0.8596,
+    0.8596
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_014",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    -34.3757,
+    7.0434,
+    -30.3962
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    44.5252
+   ],
+   "scale": [
+    1.0947,
+    1.0947,
+    1.0947
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_015",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    -28.5524,
+    -32.6229,
+    -29.7913
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    221.2142
+   ],
+   "scale": [
+    1.0362,
+    1.0362,
+    1.0362
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_016",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    7.3685,
+    -27.1762,
+    -30.1459
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    67.9192
+   ],
+   "scale": [
+    0.8759,
+    0.8759,
+    0.8759
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_017",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    29.8375,
+    40.4792,
+    -30.4479
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    175.5371
+   ],
+   "scale": [
+    1.143,
+    1.143,
+    1.143
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_018",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    14.8444,
+    -16.0667,
+    -30.1707
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    110.2418
+   ],
+   "scale": [
+    0.9818,
+    0.9818,
+    0.9818
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_019",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    24.994,
+    -12.8524,
+    -30.3666
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    207.2288
+   ],
+   "scale": [
+    0.9845,
+    0.9845,
+    0.9845
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_020",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    21.992,
+    -11.0609,
+    -30.1682
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    130.4658
+   ],
+   "scale": [
+    0.7721,
+    0.7721,
+    0.7721
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_021",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    35.8886,
+    36.4599,
+    -30.1089
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    263.881
+   ],
+   "scale": [
+    0.8513,
+    0.8513,
+    0.8513
+   ]
+  },
+  {
+   "name": "map_rumput_laut_02_022",
+   "asset": "map_rumput_laut_02",
+   "folder": "Map Asset",
+   "pos": [
+    -3.6208,
+    -36.8226,
+    -30.2698
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    5.2332
+   ],
+   "scale": [
+    1.003,
+    1.003,
+    1.003
+   ]
+  },
+  {
+   "name": "map_batu_01_073",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    6.9,
+    10.35,
+    -30.2499
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    162.7809
+   ],
+   "scale": [
+    1.5103,
+    1.5103,
+    1.5103
+   ]
+  },
+  {
+   "name": "map_batu_01_074",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -9.2,
+    -9.2,
+    -29.6278
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    189.0823
+   ],
+   "scale": [
+    1.2141,
+    1.2141,
+    1.2141
+   ]
+  },
+  {
+   "name": "map_batu_01_075",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    10.35,
+    -7.475,
+    -29.808
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    332.9145
+   ],
+   "scale": [
+    1.2156,
+    1.2156,
+    1.2156
+   ]
+  },
+  {
+   "name": "map_batu_01_076",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    -11.5,
+    5.75,
+    -30.1788
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    269.0425
+   ],
+   "scale": [
+    1.0954,
+    1.0954,
+    1.0954
+   ]
+  },
+  {
+   "name": "map_batu_03_001",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -45.1048,
+    47.6177,
+    -30.4928
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    177.9193
+   ],
+   "scale": [
+    2.3877,
+    1.5131,
+    3.2105
+   ]
+  },
+  {
+   "name": "map_batu_02_001",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -43.0548,
+    47.1187,
+    -30.3543
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    93.3674
+   ],
+   "scale": [
+    1.5937,
+    1.6987,
+    2.6584
+   ]
+  },
+  {
+   "name": "map_batu_03_002",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -40.7754,
+    47.5905,
+    -30.8214
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    2.2251
+   ],
+   "scale": [
+    2.2696,
+    1.5303,
+    3.9407
+   ]
+  },
+  {
+   "name": "map_batu_02_002",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -38.7254,
+    46.895,
+    -30.4027
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    5.4528
+   ],
+   "scale": [
+    1.8109,
+    1.4478,
+    3.3405
+   ]
+  },
+  {
+   "name": "map_batu_03_003",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -37.0029,
+    47.712,
+    -30.8626
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    185.1771
+   ],
+   "scale": [
+    2.3418,
+    1.6438,
+    3.9031
+   ]
+  },
+  {
+   "name": "map_batu_02_003",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -34.9529,
+    47.0571,
+    -30.6058
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    331.5955
+   ],
+   "scale": [
+    1.658,
+    1.6403,
+    2.6225
+   ]
+  },
+  {
+   "name": "map_batu_03_004",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -32.5558,
+    47.7515,
+    -30.8693
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -6.4407
+   ],
+   "scale": [
+    2.3485,
+    1.5516,
+    3.7376
+   ]
+  },
+  {
+   "name": "map_batu_02_004",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -30.5058,
+    47.0895,
+    -30.3011
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    307.8812
+   ],
+   "scale": [
+    1.6685,
+    1.65,
+    2.8036
+   ]
+  },
+  {
+   "name": "map_batu_03_005",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -28.6264,
+    47.563,
+    -31.0228
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    175.7182
+   ],
+   "scale": [
+    2.4046,
+    1.6858,
+    3.8851
+   ]
+  },
+  {
+   "name": "map_batu_02_005",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -26.5764,
+    47.1955,
+    -30.1127
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    241.6585
+   ],
+   "scale": [
+    1.5652,
+    1.6582,
+    3.3505
+   ]
+  },
+  {
+   "name": "map_batu_03_006",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -24.3881,
+    47.6276,
+    -30.5742
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    3.4211
+   ],
+   "scale": [
+    2.3899,
+    1.6976,
+    3.4137
+   ]
+  },
+  {
+   "name": "map_batu_02_006",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -22.3381,
+    46.7622,
+    -30.2889
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    173.5205
+   ],
+   "scale": [
+    1.7555,
+    1.5451,
+    2.4817
+   ]
+  },
+  {
+   "name": "map_batu_03_007",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -20.6334,
+    47.7588,
+    -30.6762
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    172.322
+   ],
+   "scale": [
+    2.4306,
+    1.6746,
+    3.2354
+   ]
+  },
+  {
+   "name": "map_batu_02_007",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -18.5834,
+    47.0073,
+    -30.406
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    16.1785
+   ],
+   "scale": [
+    1.7874,
+    1.4993,
+    3.2333
+   ]
+  },
+  {
+   "name": "map_batu_03_008",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -16.1777,
+    47.6022,
+    -30.8661
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    187.9761
+   ],
+   "scale": [
+    2.2022,
+    1.5216,
+    3.6285
+   ]
+  },
+  {
+   "name": "map_batu_02_008",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -14.1277,
+    47.1744,
+    -30.6345
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    349.7143
+   ],
+   "scale": [
+    1.6166,
+    1.479,
+    2.9656
+   ]
+  },
+  {
+   "name": "map_batu_03_009",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -12.088,
+    47.5359,
+    -30.8753
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -2.2369
+   ],
+   "scale": [
+    2.469,
+    1.5756,
+    3.5683
+   ]
+  },
+  {
+   "name": "map_batu_02_009",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -10.038,
+    46.96,
+    -30.3588
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    231.7999
+   ],
+   "scale": [
+    1.7383,
+    1.5678,
+    2.8682
+   ]
+  },
+  {
+   "name": "map_batu_03_010",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -8.0138,
+    47.6028,
+    -30.6672
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -1.1009
+   ],
+   "scale": [
+    2.4809,
+    1.5875,
+    3.4066
+   ]
+  },
+  {
+   "name": "map_batu_02_010",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -5.9638,
+    46.8515,
+    -30.1912
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    122.0069
+   ],
+   "scale": [
+    1.8154,
+    1.6962,
+    2.4408
+   ]
+  },
+  {
+   "name": "map_batu_03_011",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -4.1494,
+    47.6357,
+    -30.6007
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    174.1323
+   ],
+   "scale": [
+    2.3399,
+    1.6359,
+    3.4821
+   ]
+  },
+  {
+   "name": "map_batu_02_011",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -2.0994,
+    47.0535,
+    -30.4319
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    265.6923
+   ],
+   "scale": [
+    1.5089,
+    1.4182,
+    2.9464
+   ]
+  },
+  {
+   "name": "map_batu_03_012",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    0.1753,
+    47.5005,
+    -30.6731
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    179.301
+   ],
+   "scale": [
+    2.2532,
+    1.537,
+    3.8065
+   ]
+  },
+  {
+   "name": "map_batu_02_012",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    2.2253,
+    47.1219,
+    -30.4053
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    95.0894
+   ],
+   "scale": [
+    1.8149,
+    1.4315,
+    3.1383
+   ]
+  },
+  {
+   "name": "map_batu_03_013",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    4.2685,
+    47.6735,
+    -30.8818
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -5.8973
+   ],
+   "scale": [
+    2.3961,
+    1.5539,
+    3.4622
+   ]
+  },
+  {
+   "name": "map_batu_02_013",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    6.3185,
+    47.039,
+    -30.6372
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    233.834
+   ],
+   "scale": [
+    1.5388,
+    1.5802,
+    3.3288
+   ]
+  },
+  {
+   "name": "map_batu_03_014",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    8.24,
+    47.4898,
+    -30.8281
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    4.9562
+   ],
+   "scale": [
+    2.224,
+    1.6484,
+    3.3744
+   ]
+  },
+  {
+   "name": "map_batu_02_014",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    10.29,
+    46.9842,
+    -30.2586
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    97.416
+   ],
+   "scale": [
+    1.8148,
+    1.4102,
+    3.3406
+   ]
+  },
+  {
+   "name": "map_batu_03_015",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    12.1861,
+    47.7345,
+    -30.7749
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    181.1974
+   ],
+   "scale": [
+    2.302,
+    1.6656,
+    3.2684
+   ]
+  },
+  {
+   "name": "map_batu_02_015",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    14.2361,
+    47.0097,
+    -30.1196
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    212.2131
+   ],
+   "scale": [
+    1.6685,
+    1.5555,
+    3.19
+   ]
+  },
+  {
+   "name": "map_batu_03_016",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    16.3359,
+    47.6537,
+    -30.5995
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    176.6464
+   ],
+   "scale": [
+    2.2107,
+    1.5827,
+    3.3597
+   ]
+  },
+  {
+   "name": "map_batu_02_016",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    18.3859,
+    46.9387,
+    -30.4546
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    299.7142
+   ],
+   "scale": [
+    1.7491,
+    1.553,
+    2.7824
+   ]
+  },
+  {
+   "name": "map_batu_03_017",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    20.6343,
+    47.6869,
+    -30.6316
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    172.5171
+   ],
+   "scale": [
+    2.451,
+    1.6326,
+    3.6152
+   ]
+  },
+  {
+   "name": "map_batu_02_017",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    22.6843,
+    46.8445,
+    -30.3812
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    122.7847
+   ],
+   "scale": [
+    1.591,
+    1.4204,
+    2.8241
+   ]
+  },
+  {
+   "name": "map_batu_03_018",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    24.4448,
+    47.7241,
+    -30.9138
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -7.2788
+   ],
+   "scale": [
+    2.469,
+    1.6799,
+    3.6616
+   ]
+  },
+  {
+   "name": "map_batu_02_018",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    26.4948,
+    46.7066,
+    -30.5779
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    268.3074
+   ],
+   "scale": [
+    1.5687,
+    1.49,
+    2.9281
+   ]
+  },
+  {
+   "name": "map_batu_03_019",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    28.63,
+    47.5655,
+    -30.8355
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    7.0247
+   ],
+   "scale": [
+    2.3024,
+    1.5505,
+    3.8893
+   ]
+  },
+  {
+   "name": "map_batu_02_019",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    30.68,
+    46.9386,
+    -30.1923
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    281.637
+   ],
+   "scale": [
+    1.6407,
+    1.4592,
+    2.7485
+   ]
+  },
+  {
+   "name": "map_batu_03_020",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    32.8367,
+    47.4685,
+    -30.7754
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    4.6668
+   ],
+   "scale": [
+    2.447,
+    1.5015,
+    3.7029
+   ]
+  },
+  {
+   "name": "map_batu_02_020",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    34.8867,
+    47.1313,
+    -30.2185
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    17.9755
+   ],
+   "scale": [
+    1.6086,
+    1.4806,
+    2.7382
+   ]
+  },
+  {
+   "name": "map_batu_03_021",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    36.7692,
+    47.5892,
+    -30.6166
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    4.424
+   ],
+   "scale": [
+    2.4571,
+    1.655,
+    3.2369
+   ]
+  },
+  {
+   "name": "map_batu_02_021",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    38.8192,
+    46.7249,
+    -30.3955
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    173.8127
+   ],
+   "scale": [
+    1.5132,
+    1.6138,
+    2.7216
+   ]
+  },
+  {
+   "name": "map_batu_03_022",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    40.886,
+    47.4628,
+    -30.6285
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    173.1484
+   ],
+   "scale": [
+    2.3941,
+    1.6173,
+    3.4887
+   ]
+  },
+  {
+   "name": "map_batu_02_022",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    42.936,
+    46.7955,
+    -30.4315
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    118.3595
+   ],
+   "scale": [
+    1.5495,
+    1.5667,
+    3.0025
+   ]
+  },
+  {
+   "name": "map_batu_03_023",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    44.9321,
+    47.432,
+    -30.8512
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    174.8569
+   ],
+   "scale": [
+    2.3382,
+    1.6301,
+    3.6331
+   ]
+  },
+  {
+   "name": "map_batu_03_024",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    46.0,
+    46.0,
+    -30.8941
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "scale": [
+    2.4,
+    2.2,
+    3.8
+   ]
+  },
+  {
+   "name": "map_batu_03_025",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.4174,
+    -44.9453,
+    -30.9615
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    96.1846
+   ],
+   "scale": [
+    2.3117,
+    1.5992,
+    3.7623
+   ]
+  },
+  {
+   "name": "map_batu_02_023",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.9103,
+    -42.8953,
+    -30.5639
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    249.8844
+   ],
+   "scale": [
+    1.6843,
+    1.4735,
+    2.7502
+   ]
+  },
+  {
+   "name": "map_batu_03_026",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.4286,
+    -40.8319,
+    -30.806
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    268.7982
+   ],
+   "scale": [
+    2.2391,
+    1.5056,
+    3.4605
+   ]
+  },
+  {
+   "name": "map_batu_02_024",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -47.1844,
+    -38.7819,
+    -30.7236
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    201.2671
+   ],
+   "scale": [
+    1.8481,
+    1.4364,
+    2.9668
+   ]
+  },
+  {
+   "name": "map_batu_03_027",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.6926,
+    -36.6444,
+    -30.8827
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    275.5967
+   ],
+   "scale": [
+    2.4003,
+    1.6467,
+    3.6511
+   ]
+  },
+  {
+   "name": "map_batu_02_025",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.7516,
+    -34.5944,
+    -30.207
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    211.5932
+   ],
+   "scale": [
+    1.502,
+    1.4431,
+    3.084
+   ]
+  },
+  {
+   "name": "map_batu_03_028",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.4367,
+    -32.9123,
+    -30.8167
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    263.5888
+   ],
+   "scale": [
+    2.2537,
+    1.5047,
+    3.8732
+   ]
+  },
+  {
+   "name": "map_batu_02_026",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.7606,
+    -30.8623,
+    -30.2266
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    303.8196
+   ],
+   "scale": [
+    1.7694,
+    1.6509,
+    3.3334
+   ]
+  },
+  {
+   "name": "map_batu_03_029",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.7195,
+    -28.6084,
+    -30.9385
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    82.5803
+   ],
+   "scale": [
+    2.232,
+    1.6498,
+    3.9476
+   ]
+  },
+  {
+   "name": "map_batu_02_027",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.7306,
+    -26.5584,
+    -30.4146
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    116.7289
+   ],
+   "scale": [
+    1.7256,
+    1.6484,
+    2.339
+   ]
+  },
+  {
+   "name": "map_batu_03_030",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.5,
+    -24.6781,
+    -30.862
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    271.8557
+   ],
+   "scale": [
+    2.2759,
+    1.6199,
+    3.951
+   ]
+  },
+  {
+   "name": "map_batu_02_028",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.9783,
+    -22.6281,
+    -30.6204
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    347.8732
+   ],
+   "scale": [
+    1.6501,
+    1.4706,
+    3.3013
+   ]
+  },
+  {
+   "name": "map_batu_03_031",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.7868,
+    -20.3226,
+    -30.8897
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    268.6443
+   ],
+   "scale": [
+    2.2469,
+    1.5802,
+    3.91
+   ]
+  },
+  {
+   "name": "map_batu_02_029",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.7813,
+    -18.2726,
+    -30.6698
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    179.265
+   ],
+   "scale": [
+    1.6934,
+    1.6096,
+    3.331
+   ]
+  },
+  {
+   "name": "map_batu_03_032",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.7432,
+    -16.3354,
+    -30.9093
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    84.1806
+   ],
+   "scale": [
+    2.244,
+    1.6031,
+    3.9478
+   ]
+  },
+  {
+   "name": "map_batu_02_030",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -47.1257,
+    -14.2854,
+    -30.1513
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    193.6924
+   ],
+   "scale": [
+    1.8118,
+    1.6014,
+    3.1974
+   ]
+  },
+  {
+   "name": "map_batu_03_033",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.6338,
+    -12.2419,
+    -30.4342
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    97.7401
+   ],
+   "scale": [
+    2.2922,
+    1.5536,
+    3.8433
+   ]
+  },
+  {
+   "name": "map_batu_02_031",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.8003,
+    -10.1919,
+    -30.1288
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    205.16
+   ],
+   "scale": [
+    1.5955,
+    1.5448,
+    3.2093
+   ]
+  },
+  {
+   "name": "map_batu_03_034",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.679,
+    -8.2226,
+    -30.929
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    93.2238
+   ],
+   "scale": [
+    2.3404,
+    1.6669,
+    3.8573
+   ]
+  },
+  {
+   "name": "map_batu_02_032",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.9786,
+    -6.1726,
+    -30.4102
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    173.2678
+   ],
+   "scale": [
+    1.7883,
+    1.657,
+    2.5604
+   ]
+  },
+  {
+   "name": "map_batu_03_035",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.7841,
+    -4.0066,
+    -31.0677
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    89.4783
+   ],
+   "scale": [
+    2.4673,
+    1.6296,
+    3.8219
+   ]
+  },
+  {
+   "name": "map_batu_02_033",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.7346,
+    -1.9566,
+    -30.5902
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    78.2539
+   ],
+   "scale": [
+    1.6017,
+    1.6671,
+    3.0861
+   ]
+  },
+  {
+   "name": "map_batu_03_036",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.6488,
+    -0.155,
+    -30.9633
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    92.8023
+   ],
+   "scale": [
+    2.4699,
+    1.551,
+    3.8921
+   ]
+  },
+  {
+   "name": "map_batu_02_034",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.8567,
+    1.895,
+    -30.5847
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    152.3863
+   ],
+   "scale": [
+    1.7916,
+    1.4258,
+    2.1297
+   ]
+  },
+  {
+   "name": "map_batu_03_037",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.5167,
+    4.2136,
+    -30.9768
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    267.7066
+   ],
+   "scale": [
+    2.2021,
+    1.567,
+    3.549
+   ]
+  },
+  {
+   "name": "map_batu_02_035",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.943,
+    6.2636,
+    -30.0734
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    75.6347
+   ],
+   "scale": [
+    1.734,
+    1.6866,
+    2.5473
+   ]
+  },
+  {
+   "name": "map_batu_03_038",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.4477,
+    8.1877,
+    -30.6003
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    266.3962
+   ],
+   "scale": [
+    2.2338,
+    1.6774,
+    3.927
+   ]
+  },
+  {
+   "name": "map_batu_02_036",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.7485,
+    10.2377,
+    -30.1959
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    338.8635
+   ],
+   "scale": [
+    1.6497,
+    1.6317,
+    3.0603
+   ]
+  },
+  {
+   "name": "map_batu_03_039",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.6704,
+    12.1782,
+    -30.5727
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    272.4653
+   ],
+   "scale": [
+    2.2321,
+    1.6889,
+    3.4708
+   ]
+  },
+  {
+   "name": "map_batu_02_037",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.983,
+    14.2282,
+    -30.3911
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    189.245
+   ],
+   "scale": [
+    1.7668,
+    1.5526,
+    2.0833
+   ]
+  },
+  {
+   "name": "map_batu_03_040",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.6912,
+    16.2678,
+    -31.0708
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    93.8762
+   ],
+   "scale": [
+    2.2537,
+    1.678,
+    3.7243
+   ]
+  },
+  {
+   "name": "map_batu_02_038",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.7616,
+    18.3178,
+    -30.5856
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    335.4639
+   ],
+   "scale": [
+    1.5566,
+    1.4995,
+    3.0087
+   ]
+  },
+  {
+   "name": "map_batu_03_041",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.622,
+    20.479,
+    -30.9515
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    272.3598
+   ],
+   "scale": [
+    2.3447,
+    1.6564,
+    3.7644
+   ]
+  },
+  {
+   "name": "map_batu_02_039",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.7537,
+    22.529,
+    -30.6004
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    65.2453
+   ],
+   "scale": [
+    1.7215,
+    1.5728,
+    2.5486
+   ]
+  },
+  {
+   "name": "map_batu_03_042",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.5083,
+    24.3699,
+    -30.7304
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    82.8556
+   ],
+   "scale": [
+    2.2126,
+    1.6009,
+    3.3978
+   ]
+  },
+  {
+   "name": "map_batu_02_040",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -47.0844,
+    26.4199,
+    -30.0307
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    127.4794
+   ],
+   "scale": [
+    1.6331,
+    1.521,
+    2.7581
+   ]
+  },
+  {
+   "name": "map_batu_03_043",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.5411,
+    28.7287,
+    -30.5165
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    95.5501
+   ],
+   "scale": [
+    2.2455,
+    1.618,
+    3.7452
+   ]
+  },
+  {
+   "name": "map_batu_02_041",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.9822,
+    30.7787,
+    -30.1346
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    327.5807
+   ],
+   "scale": [
+    1.5448,
+    1.6095,
+    2.7939
+   ]
+  },
+  {
+   "name": "map_batu_03_044",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.5565,
+    32.7781,
+    -30.8556
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    97.7346
+   ],
+   "scale": [
+    2.3776,
+    1.5293,
+    3.5187
+   ]
+  },
+  {
+   "name": "map_batu_02_042",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.7968,
+    34.8281,
+    -30.4788
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    189.9364
+   ],
+   "scale": [
+    1.7273,
+    1.4606,
+    2.3502
+   ]
+  },
+  {
+   "name": "map_batu_03_045",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.412,
+    36.9127,
+    -30.858
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    274.8505
+   ],
+   "scale": [
+    2.4848,
+    1.5766,
+    3.6421
+   ]
+  },
+  {
+   "name": "map_batu_02_043",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.9915,
+    38.9627,
+    -30.5541
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    228.1111
+   ],
+   "scale": [
+    1.8908,
+    1.606,
+    2.4192
+   ]
+  },
+  {
+   "name": "map_batu_03_046",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.5936,
+    41.034,
+    -30.9686
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    91.6218
+   ],
+   "scale": [
+    2.2322,
+    1.6512,
+    3.387
+   ]
+  },
+  {
+   "name": "map_batu_02_044",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -46.7865,
+    43.084,
+    -30.5789
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    225.0072
+   ],
+   "scale": [
+    1.5796,
+    1.6346,
+    2.2966
+   ]
+  },
+  {
+   "name": "map_batu_03_047",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -47.7704,
+    45.1051,
+    -30.7281
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    97.1477
+   ],
+   "scale": [
+    2.3698,
+    1.6918,
+    3.9136
+   ]
+  },
+  {
+   "name": "map_batu_03_048",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -46.0,
+    46.0,
+    -30.7628
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "scale": [
+    2.4,
+    2.2,
+    3.8
+   ]
+  },
+  {
+   "name": "map_batu_03_049",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    45.1458,
+    -47.717,
+    -31.0727
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    181.9724
+   ],
+   "scale": [
+    2.2077,
+    1.6237,
+    3.6048
+   ]
+  },
+  {
+   "name": "map_batu_02_045",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    43.0958,
+    -46.9493,
+    -30.7117
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    6.804
+   ],
+   "scale": [
+    1.6359,
+    1.4985,
+    2.4813
+   ]
+  },
+  {
+   "name": "map_batu_03_050",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    40.8326,
+    -47.4322,
+    -30.955
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    185.4255
+   ],
+   "scale": [
+    2.4148,
+    1.6479,
+    3.4749
+   ]
+  },
+  {
+   "name": "map_batu_02_046",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    38.7826,
+    -47.1033,
+    -30.4404
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    335.4264
+   ],
+   "scale": [
+    1.8446,
+    1.5311,
+    3.0596
+   ]
+  },
+  {
+   "name": "map_batu_03_051",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    36.826,
+    -47.4437,
+    -30.6184
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    172.6832
+   ],
+   "scale": [
+    2.4536,
+    1.6412,
+    3.5132
+   ]
+  },
+  {
+   "name": "map_batu_02_047",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    34.776,
+    -46.9366,
+    -30.2957
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    24.4745
+   ],
+   "scale": [
+    1.8407,
+    1.4625,
+    2.6846
+   ]
+  },
+  {
+   "name": "map_batu_03_052",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    32.9206,
+    -47.583,
+    -30.6729
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    363.0606
+   ],
+   "scale": [
+    2.2542,
+    1.6799,
+    3.7758
+   ]
+  },
+  {
+   "name": "map_batu_02_048",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    30.8706,
+    -46.8835,
+    -30.2656
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    133.5503
+   ],
+   "scale": [
+    1.7117,
+    1.5789,
+    2.3134
+   ]
+  },
+  {
+   "name": "map_batu_03_053",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    28.8389,
+    -47.4836,
+    -31.0888
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    184.5309
+   ],
+   "scale": [
+    2.4566,
+    1.6068,
+    3.3273
+   ]
+  },
+  {
+   "name": "map_batu_02_049",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    26.7889,
+    -46.7111,
+    -30.6347
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    210.4303
+   ],
+   "scale": [
+    1.7015,
+    1.591,
+    2.195
+   ]
+  },
+  {
+   "name": "map_batu_03_054",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    24.5065,
+    -47.5771,
+    -30.9558
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    174.9568
+   ],
+   "scale": [
+    2.3209,
+    1.5636,
+    3.2263
+   ]
+  },
+  {
+   "name": "map_batu_02_050",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    22.4565,
+    -47.057,
+    -30.6212
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    86.1271
+   ],
+   "scale": [
+    1.5157,
+    1.548,
+    3.2725
+   ]
+  },
+  {
+   "name": "map_batu_03_055",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    20.3068,
+    -47.4966,
+    -30.8146
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    178.2254
+   ],
+   "scale": [
+    2.2494,
+    1.6245,
+    3.4771
+   ]
+  },
+  {
+   "name": "map_batu_02_051",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    18.2568,
+    -46.762,
+    -30.2218
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    18.6808
+   ],
+   "scale": [
+    1.7911,
+    1.4825,
+    3.103
+   ]
+  },
+  {
+   "name": "map_batu_03_056",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    16.3838,
+    -47.7732,
+    -30.6194
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    176.8088
+   ],
+   "scale": [
+    2.3683,
+    1.506,
+    3.4696
+   ]
+  },
+  {
+   "name": "map_batu_02_052",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    14.3338,
+    -47.1964,
+    -30.2716
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    114.1359
+   ],
+   "scale": [
+    1.5227,
+    1.5306,
+    2.1251
+   ]
+  },
+  {
+   "name": "map_batu_03_057",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    12.2329,
+    -47.4419,
+    -30.5068
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    182.8933
+   ],
+   "scale": [
+    2.2511,
+    1.5073,
+    3.2432
+   ]
+  },
+  {
+   "name": "map_batu_02_053",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    10.1829,
+    -47.0272,
+    -30.1806
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    324.1083
+   ],
+   "scale": [
+    1.5803,
+    1.6922,
+    2.6676
+   ]
+  },
+  {
+   "name": "map_batu_03_058",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    8.0686,
+    -47.7669,
+    -31.1023
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    187.0414
+   ],
+   "scale": [
+    2.3147,
+    1.6503,
+    3.7052
+   ]
+  },
+  {
+   "name": "map_batu_02_054",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    6.0186,
+    -46.8972,
+    -30.5158
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    341.0326
+   ],
+   "scale": [
+    1.5736,
+    1.5239,
+    2.7105
+   ]
+  },
+  {
+   "name": "map_batu_03_059",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    4.0811,
+    -47.6146,
+    -30.9127
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    364.4534
+   ],
+   "scale": [
+    2.2524,
+    1.648,
+    3.7872
+   ]
+  },
+  {
+   "name": "map_batu_02_055",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    2.0311,
+    -47.1178,
+    -30.5736
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    199.2012
+   ],
+   "scale": [
+    1.8694,
+    1.5088,
+    2.5806
+   ]
+  },
+  {
+   "name": "map_batu_03_060",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    0.1182,
+    -47.7118,
+    -31.0327
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    359.6898
+   ],
+   "scale": [
+    2.4463,
+    1.6014,
+    3.8022
+   ]
+  },
+  {
+   "name": "map_batu_02_056",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -1.9318,
+    -47.1575,
+    -30.2316
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    250.8949
+   ],
+   "scale": [
+    1.8798,
+    1.4128,
+    2.2403
+   ]
+  },
+  {
+   "name": "map_batu_03_061",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -4.1807,
+    -47.7291,
+    -30.6358
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    173.4719
+   ],
+   "scale": [
+    2.296,
+    1.6201,
+    3.8411
+   ]
+  },
+  {
+   "name": "map_batu_02_057",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -6.2307,
+    -46.7282,
+    -30.2734
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    220.3905
+   ],
+   "scale": [
+    1.5193,
+    1.5399,
+    3.2163
+   ]
+  },
+  {
+   "name": "map_batu_03_062",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -8.2286,
+    -47.7988,
+    -30.5867
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    172.0267
+   ],
+   "scale": [
+    2.3198,
+    1.6911,
+    3.284
+   ]
+  },
+  {
+   "name": "map_batu_02_058",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -10.2786,
+    -46.9844,
+    -30.2927
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    39.6475
+   ],
+   "scale": [
+    1.5324,
+    1.5947,
+    2.337
+   ]
+  },
+  {
+   "name": "map_batu_03_063",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -12.0795,
+    -47.4611,
+    -31.1052
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    182.3129
+   ],
+   "scale": [
+    2.2336,
+    1.5575,
+    3.367
+   ]
+  },
+  {
+   "name": "map_batu_02_059",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -14.1295,
+    -47.1254,
+    -30.7469
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    185.604
+   ],
+   "scale": [
+    1.702,
+    1.6722,
+    2.4465
+   ]
+  },
+  {
+   "name": "map_batu_03_064",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -16.5032,
+    -47.7129,
+    -30.9838
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    179.4798
+   ],
+   "scale": [
+    2.2124,
+    1.6613,
+    3.6785
+   ]
+  },
+  {
+   "name": "map_batu_02_060",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -18.5532,
+    -47.1294,
+    -30.5518
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    36.5055
+   ],
+   "scale": [
+    1.8773,
+    1.4765,
+    2.1527
+   ]
+  },
+  {
+   "name": "map_batu_03_065",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -20.3997,
+    -47.7302,
+    -30.8238
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    182.8904
+   ],
+   "scale": [
+    2.3925,
+    1.6523,
+    3.8974
+   ]
+  },
+  {
+   "name": "map_batu_02_061",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -22.4497,
+    -46.873,
+    -30.2532
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    217.1184
+   ],
+   "scale": [
+    1.6782,
+    1.4333,
+    3.1695
+   ]
+  },
+  {
+   "name": "map_batu_03_066",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -24.5678,
+    -47.7259,
+    -30.5282
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    175.2958
+   ],
+   "scale": [
+    2.3393,
+    1.6456,
+    3.2618
+   ]
+  },
+  {
+   "name": "map_batu_02_062",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -26.6178,
+    -46.8731,
+    -30.3152
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    174.4349
+   ],
+   "scale": [
+    1.5286,
+    1.5658,
+    3.0294
+   ]
+  },
+  {
+   "name": "map_batu_03_067",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -28.5891,
+    -47.6594,
+    -30.5831
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    181.6939
+   ],
+   "scale": [
+    2.275,
+    1.6676,
+    3.25
+   ]
+  },
+  {
+   "name": "map_batu_02_063",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -30.6391,
+    -46.8181,
+    -30.2311
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    158.0427
+   ],
+   "scale": [
+    1.6004,
+    1.497,
+    3.0494
+   ]
+  },
+  {
+   "name": "map_batu_03_068",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -32.5928,
+    -47.4875,
+    -30.8031
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    366.0079
+   ],
+   "scale": [
+    2.4794,
+    1.6071,
+    3.535
+   ]
+  },
+  {
+   "name": "map_batu_02_064",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -34.6428,
+    -47.174,
+    -30.6256
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    325.1132
+   ],
+   "scale": [
+    1.8798,
+    1.5453,
+    3.0828
+   ]
+  },
+  {
+   "name": "map_batu_03_069",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -36.7628,
+    -47.7989,
+    -31.024
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    366.7249
+   ],
+   "scale": [
+    2.4872,
+    1.5036,
+    3.9139
+   ]
+  },
+  {
+   "name": "map_batu_02_065",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -38.8128,
+    -46.7141,
+    -30.4469
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    54.2468
+   ],
+   "scale": [
+    1.7014,
+    1.4184,
+    2.6609
+   ]
+  },
+  {
+   "name": "map_batu_03_070",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -40.7679,
+    -47.4829,
+    -30.789
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    179.8681
+   ],
+   "scale": [
+    2.3034,
+    1.6484,
+    3.7974
+   ]
+  },
+  {
+   "name": "map_batu_02_066",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -42.8179,
+    -46.8436,
+    -30.1039
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    37.2102
+   ],
+   "scale": [
+    1.6197,
+    1.5233,
+    2.1086
+   ]
+  },
+  {
+   "name": "map_batu_03_071",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -44.8413,
+    -47.7051,
+    -30.6215
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    363.2068
+   ],
+   "scale": [
+    2.4939,
+    1.6752,
+    3.4981
+   ]
+  },
+  {
+   "name": "map_batu_03_072",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -46.0,
+    -46.0,
+    -30.829
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "scale": [
+    2.4,
+    2.2,
+    3.8
+   ]
+  },
+  {
+   "name": "map_batu_03_073",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.5248,
+    45.1355,
+    -30.8931
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    269.4104
+   ],
+   "scale": [
+    2.3079,
+    1.6705,
+    3.4281
+   ]
+  },
+  {
+   "name": "map_batu_02_067",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    46.9316,
+    43.0855,
+    -30.4791
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    319.2521
+   ],
+   "scale": [
+    1.8229,
+    1.4892,
+    2.3396
+   ]
+  },
+  {
+   "name": "map_batu_03_074",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.404,
+    40.7873,
+    -30.9038
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    264.1037
+   ],
+   "scale": [
+    2.3608,
+    1.5331,
+    3.2402
+   ]
+  },
+  {
+   "name": "map_batu_02_068",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    46.802,
+    38.7373,
+    -30.098
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    277.199
+   ],
+   "scale": [
+    1.6863,
+    1.6938,
+    3.0998
+   ]
+  },
+  {
+   "name": "map_batu_03_075",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.414,
+    36.6283,
+    -30.6032
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    264.9606
+   ],
+   "scale": [
+    2.283,
+    1.6809,
+    3.8684
+   ]
+  },
+  {
+   "name": "map_batu_02_069",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    47.0017,
+    34.5783,
+    -30.391
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    292.0413
+   ],
+   "scale": [
+    1.68,
+    1.4785,
+    2.9408
+   ]
+  },
+  {
+   "name": "map_batu_03_076",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.6892,
+    32.7306,
+    -30.734
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    267.4325
+   ],
+   "scale": [
+    2.3289,
+    1.6255,
+    3.7402
+   ]
+  },
+  {
+   "name": "map_batu_02_070",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    47.1563,
+    30.6806,
+    -30.4469
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    291.0835
+   ],
+   "scale": [
+    1.5989,
+    1.4407,
+    3.0616
+   ]
+  },
+  {
+   "name": "map_batu_03_077",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.6035,
+    28.5242,
+    -30.7138
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    275.2959
+   ],
+   "scale": [
+    2.2839,
+    1.5337,
+    3.2136
+   ]
+  },
+  {
+   "name": "map_batu_02_071",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    47.0215,
+    26.4742,
+    -30.5452
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    322.9108
+   ],
+   "scale": [
+    1.8625,
+    1.5402,
+    2.9317
+   ]
+  },
+  {
+   "name": "map_batu_03_078",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.7256,
+    24.3786,
+    -30.8578
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    451.6424
+   ],
+   "scale": [
+    2.3113,
+    1.6264,
+    3.435
+   ]
+  },
+  {
+   "name": "map_batu_02_072",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    46.7369,
+    22.3286,
+    -30.4138
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    50.2441
+   ],
+   "scale": [
+    1.8329,
+    1.4305,
+    3.0838
+   ]
+  },
+  {
+   "name": "map_batu_03_079",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.5114,
+    20.4824,
+    -30.743
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    446.0892
+   ],
+   "scale": [
+    2.4878,
+    1.5311,
+    3.4519
+   ]
+  },
+  {
+   "name": "map_batu_02_073",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    46.961,
+    18.4324,
+    -30.1578
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    148.2755
+   ],
+   "scale": [
+    1.8404,
+    1.6483,
+    3.3039
+   ]
+  },
+  {
+   "name": "map_batu_03_080",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.4122,
+    16.325,
+    -30.5369
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    271.1921
+   ],
+   "scale": [
+    2.3463,
+    1.556,
+    3.7675
+   ]
+  },
+  {
+   "name": "map_batu_02_074",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    47.1558,
+    14.275,
+    -30.443
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    36.8847
+   ],
+   "scale": [
+    1.7675,
+    1.5114,
+    2.7207
+   ]
+  },
+  {
+   "name": "map_batu_03_081",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.7841,
+    12.1217,
+    -30.7036
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    272.2969
+   ],
+   "scale": [
+    2.2934,
+    1.5692,
+    3.7231
+   ]
+  },
+  {
+   "name": "map_batu_02_075",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    47.1708,
+    10.0717,
+    -30.5144
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    142.7675
+   ],
+   "scale": [
+    1.5197,
+    1.4643,
+    2.053
+   ]
+  },
+  {
+   "name": "map_batu_03_082",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.6442,
+    8.2633,
+    -30.8111
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    270.8828
+   ],
+   "scale": [
+    2.2395,
+    1.55,
+    3.9841
+   ]
+  },
+  {
+   "name": "map_batu_02_076",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    46.7396,
+    6.2133,
+    -30.6017
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    82.7107
+   ],
+   "scale": [
+    1.58,
+    1.4239,
+    2.7367
+   ]
+  },
+  {
+   "name": "map_batu_03_083",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.7353,
+    4.0028,
+    -30.927
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    272.0979
+   ],
+   "scale": [
+    2.4826,
+    1.6949,
+    3.7536
+   ]
+  },
+  {
+   "name": "map_batu_02_077",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    46.9156,
+    1.9528,
+    -30.5043
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    354.2324
+   ],
+   "scale": [
+    1.6847,
+    1.4868,
+    2.7834
+   ]
+  },
+  {
+   "name": "map_batu_03_084",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.5946,
+    0.1401,
+    -30.9808
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    264.6887
+   ],
+   "scale": [
+    2.4716,
+    1.5356,
+    3.9943
+   ]
+  },
+  {
+   "name": "map_batu_02_078",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    47.0373,
+    -1.9099,
+    -30.2235
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    232.8951
+   ],
+   "scale": [
+    1.5569,
+    1.4164,
+    3.0633
+   ]
+  },
+  {
+   "name": "map_batu_03_085",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.4758,
+    -3.9505,
+    -30.5611
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    275.1631
+   ],
+   "scale": [
+    2.2146,
+    1.6922,
+    3.6278
+   ]
+  },
+  {
+   "name": "map_batu_02_079",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    46.8912,
+    -6.0005,
+    -30.4835
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    38.5418
+   ],
+   "scale": [
+    1.6559,
+    1.6963,
+    2.3931
+   ]
+  },
+  {
+   "name": "map_batu_03_086",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.4581,
+    -8.0225,
+    -30.9722
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    444.0305
+   ],
+   "scale": [
+    2.4814,
+    1.6207,
+    3.9476
+   ]
+  },
+  {
+   "name": "map_batu_02_080",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    46.7037,
+    -10.0725,
+    -30.575
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    133.5219
+   ],
+   "scale": [
+    1.557,
+    1.5435,
+    2.09
+   ]
+  },
+  {
+   "name": "map_batu_03_087",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.758,
+    -12.2784,
+    -30.9462
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    443.6609
+   ],
+   "scale": [
+    2.3418,
+    1.6479,
+    3.6247
+   ]
+  },
+  {
+   "name": "map_batu_02_081",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    47.127,
+    -14.3284,
+    -30.5934
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    159.279
+   ],
+   "scale": [
+    1.663,
+    1.5614,
+    2.4275
+   ]
+  },
+  {
+   "name": "map_batu_03_088",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.5825,
+    -16.2096,
+    -30.841
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    448.1428
+   ],
+   "scale": [
+    2.4798,
+    1.6697,
+    3.3436
+   ]
+  },
+  {
+   "name": "map_batu_02_082",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    47.1817,
+    -18.2596,
+    -30.4712
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    302.4153
+   ],
+   "scale": [
+    1.5672,
+    1.4798,
+    2.2833
+   ]
+  },
+  {
+   "name": "map_batu_03_089",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.7913,
+    -20.2612,
+    -30.9602
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    268.5487
+   ],
+   "scale": [
+    2.2344,
+    1.5028,
+    3.8958
+   ]
+  },
+  {
+   "name": "map_batu_02_083",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    47.097,
+    -22.3112,
+    -30.2569
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    356.9617
+   ],
+   "scale": [
+    1.7742,
+    1.5576,
+    3.0725
+   ]
+  },
+  {
+   "name": "map_batu_03_090",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.6162,
+    -24.367,
+    -30.5191
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    269.059
+   ],
+   "scale": [
+    2.3771,
+    1.5437,
+    3.565
+   ]
+  },
+  {
+   "name": "map_batu_02_084",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    46.9818,
+    -26.417,
+    -30.5288
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    229.2191
+   ],
+   "scale": [
+    1.7364,
+    1.6108,
+    3.0794
+   ]
+  },
+  {
+   "name": "map_batu_03_091",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.5376,
+    -28.7093,
+    -30.8599
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    453.047
+   ],
+   "scale": [
+    2.286,
+    1.6953,
+    3.4158
+   ]
+  },
+  {
+   "name": "map_batu_02_085",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    46.7616,
+    -30.7593,
+    -30.6041
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.2905
+   ],
+   "scale": [
+    1.7929,
+    1.5023,
+    2.9034
+   ]
+  },
+  {
+   "name": "map_batu_03_092",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.7868,
+    -32.623,
+    -30.8993
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    449.2465
+   ],
+   "scale": [
+    2.3004,
+    1.6577,
+    3.3407
+   ]
+  },
+  {
+   "name": "map_batu_02_086",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    47.0102,
+    -34.673,
+    -30.5057
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    187.6095
+   ],
+   "scale": [
+    1.8978,
+    1.4155,
+    2.5844
+   ]
+  },
+  {
+   "name": "map_batu_03_093",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.6442,
+    -36.8199,
+    -30.9039
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    266.6593
+   ],
+   "scale": [
+    2.4563,
+    1.5768,
+    3.985
+   ]
+  },
+  {
+   "name": "map_batu_02_087",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    46.8833,
+    -38.8699,
+    -30.382
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    77.2741
+   ],
+   "scale": [
+    1.7195,
+    1.6652,
+    2.6035
+   ]
+  },
+  {
+   "name": "map_batu_03_094",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.6846,
+    -41.037,
+    -30.6166
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    447.7843
+   ],
+   "scale": [
+    2.3116,
+    1.5742,
+    3.5514
+   ]
+  },
+  {
+   "name": "map_batu_02_088",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    47.1539,
+    -43.087,
+    -30.185
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    246.7264
+   ],
+   "scale": [
+    1.5417,
+    1.5485,
+    2.4527
+   ]
+  },
+  {
+   "name": "map_batu_03_095",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    47.4257,
+    -44.78,
+    -30.5568
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    262.0034
+   ],
+   "scale": [
+    2.2627,
+    1.587,
+    3.3575
+   ]
+  },
+  {
+   "name": "map_batu_03_096",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    46.0,
+    -46.0,
+    -31.0059
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    225.0
+   ],
+   "scale": [
+    2.4,
+    2.2,
+    3.8
+   ]
+  },
+  {
+   "name": "struct_kapal_kargo",
+   "asset": "struct_kapal_kargo",
+   "folder": "Structure Asset",
+   "pos": [
+    -6.0,
+    35.3,
+    -30.2
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_batu_02_121",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    29.0,
+    -26.5,
+    -30.3778
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    20.0
+   ],
+   "scale": [
+    3.0,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "name": "map_batu_01_001",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    32.6,
+    -24.3,
+    -30.3446
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    70.0
+   ],
+   "scale": [
+    2.6,
+    2.6,
+    2.2
+   ]
+  },
+  {
+   "name": "map_batu_01_002",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "pos": [
+    25.6,
+    -29.1,
+    -30.5301
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    150.0
+   ],
+   "scale": [
+    2.4,
+    2.4,
+    1.8
+   ]
+  },
+  {
+   "name": "jangkar_raksasa",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    28.6,
+    -26.0,
+    -25.7397
+   ],
+   "rot_deg": [
+    9.0,
+    -14.0,
+    -38.0
+   ],
+   "scale": [
+    7.0,
+    7.0,
+    7.0
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_01",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    30.9944,
+    -26.35,
+    -26.043
+   ],
+   "rot_deg": [
+    -18.3542,
+    5.2512,
+    42.7275
+   ],
+   "scale": [
+    2.9148,
+    2.9148,
+    2.9148
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_02",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    26.477,
+    -23.1423,
+    -23.7434
+   ],
+   "rot_deg": [
+    76.0407,
+    -1.8149,
+    175.9788
+   ],
+   "scale": [
+    2.4624,
+    2.4624,
+    2.4624
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_03",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    30.6034,
+    -32.4891,
+    -29.3086
+   ],
+   "rot_deg": [
+    -82.077,
+    -9.6426,
+    165.5027
+   ],
+   "scale": [
+    3.1905,
+    3.1905,
+    3.1905
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_04",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    30.3888,
+    -25.0608,
+    -24.3097
+   ],
+   "rot_deg": [
+    -94.3911,
+    -13.0683,
+    199.0375
+   ],
+   "scale": [
+    2.9089,
+    2.9089,
+    2.9089
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_05",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    24.8814,
+    -27.3228,
+    -29.1023
+   ],
+   "rot_deg": [
+    -10.6805,
+    -14.7935,
+    13.6073
+   ],
+   "scale": [
+    2.6211,
+    2.6211,
+    2.6211
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_06",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    33.2749,
+    -30.9906,
+    -29.4356
+   ],
+   "rot_deg": [
+    -87.7391,
+    -7.8447,
+    255.845
+   ],
+   "scale": [
+    3.2883,
+    3.2883,
+    3.2883
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_07",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    28.9999,
+    -24.5,
+    -22.3603
+   ],
+   "rot_deg": [
+    95.0078,
+    -5.4344,
+    205.48
+   ],
+   "scale": [
+    3.1835,
+    3.1835,
+    3.1835
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_08",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    26.7369,
+    -30.0382,
+    -29.4805
+   ],
+   "rot_deg": [
+    -87.7769,
+    -10.5304,
+    154.3174
+   ],
+   "scale": [
+    3.3828,
+    3.3828,
+    3.3828
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_09",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    35.1775,
+    -25.9725,
+    -28.5538
+   ],
+   "rot_deg": [
+    29.4655,
+    10.2407,
+    335.4126
+   ],
+   "scale": [
+    3.378,
+    3.378,
+    3.378
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_10",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    27.1019,
+    -25.8698,
+    -21.8765
+   ],
+   "rot_deg": [
+    -92.2651,
+    -4.0502,
+    2.8878
+   ],
+   "scale": [
+    3.7484,
+    3.7484,
+    3.7484
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_11",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    31.4294,
+    -29.9261,
+    -28.938
+   ],
+   "rot_deg": [
+    -83.1644,
+    -3.112,
+    315.9416
+   ],
+   "scale": [
+    3.4635,
+    3.4635,
+    3.4635
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_12",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    30.1797,
+    -20.4133,
+    -29.6767
+   ],
+   "rot_deg": [
+    -102.8091,
+    -7.037,
+    132.6931
+   ],
+   "scale": [
+    3.0011,
+    3.0011,
+    3.0011
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_13",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    27.3814,
+    -27.6748,
+    -20.3124
+   ],
+   "rot_deg": [
+    26.5435,
+    7.2013,
+    334.3312
+   ],
+   "scale": [
+    3.3744,
+    3.3744,
+    3.3744
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_14",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    33.0099,
+    -27.7494,
+    -26.0701
+   ],
+   "rot_deg": [
+    96.9589,
+    9.4471,
+    133.1643
+   ],
+   "scale": [
+    2.8975,
+    2.8975,
+    2.8975
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_15",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    25.092,
+    -21.6868,
+    -23.515
+   ],
+   "rot_deg": [
+    86.1758,
+    7.093,
+    88.133
+   ],
+   "scale": [
+    2.62,
+    2.62,
+    2.62
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_16",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    28.4656,
+    -28.4273,
+    -19.5915
+   ],
+   "rot_deg": [
+    91.9653,
+    -0.7754,
+    346.3613
+   ],
+   "scale": [
+    3.6385,
+    3.6385,
+    3.6385
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_17",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    32.065,
+    -23.6284,
+    -21.5889
+   ],
+   "rot_deg": [
+    25.9975,
+    11.5099,
+    59.4626
+   ],
+   "scale": [
+    3.5583,
+    3.5583,
+    3.5583
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_18",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    22.8785,
+    -27.4835,
+    -27.4417
+   ],
+   "rot_deg": [
+    -82.7301,
+    -3.2386,
+    74.2979
+   ],
+   "scale": [
+    3.314,
+    3.314,
+    3.314
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_19",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    30.1538,
+    -28.1336,
+    -19.643
+   ],
+   "rot_deg": [
+    -80.8783,
+    -4.3051,
+    109.0784
+   ],
+   "scale": [
+    3.6662,
+    3.6662,
+    3.6662
+   ]
+  },
+  {
+   "name": "jangkar_tumpuk_20",
+   "asset": "junk_jangkar",
+   "folder": "Trash Asset",
+   "pos": [
+    28.3956,
+    -22.3437,
+    -22.3425
+   ],
+   "rot_deg": [
+    -85.9291,
+    8.207,
+    55.394
+   ],
+   "scale": [
+    2.8817,
+    2.8817,
+    2.8817
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_001",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    13.5,
+    12.5,
+    -29.9229
+   ],
+   "rot_deg": [
+    0.0,
+    12.0,
+    35.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_002",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    -15.0,
+    14.0,
+    -30.239
+   ],
+   "rot_deg": [
+    0.0,
+    28.0,
+    -50.0
+   ],
+   "scale": [
+    1.15,
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_003",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    -17.5,
+    -12.0,
+    -29.9262
+   ],
+   "rot_deg": [
+    0.0,
+    -16.0,
+    65.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_004",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    4.0,
+    -19.0,
+    -29.7403
+   ],
+   "rot_deg": [
+    0.0,
+    8.0,
+    105.0
+   ],
+   "scale": [
+    1.3,
+    1.3,
+    1.3
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_005",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    -31.5,
+    -5.5,
+    -28.8203
+   ],
+   "rot_deg": [
+    0.0,
+    68.0,
+    12.0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_006",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    -31.0,
+    -20.5,
+    -29.912
+   ],
+   "rot_deg": [
+    4.0,
+    0.0,
+    -25.0
+   ],
+   "scale": [
+    1.6,
+    1.6,
+    1.6
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_007",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    -41.0,
+    5.0,
+    -29.8304
+   ],
+   "rot_deg": [
+    0.0,
+    35.0,
+    80.0
+   ],
+   "scale": [
+    2.2,
+    2.2,
+    2.2
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_008",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    -41.0,
+    -34.0,
+    -30.1533
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "scale": [
+    2.8,
+    2.8,
+    2.8
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_009",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    -21.5,
+    -27.0,
+    -28.1693
+   ],
+   "rot_deg": [
+    0.0,
+    -74.0,
+    5.0
+   ],
+   "scale": [
+    1.9,
+    1.9,
+    1.9
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_010",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    3.0,
+    -42.0,
+    -29.7862
+   ],
+   "rot_deg": [
+    0.0,
+    20.0,
+    100.0
+   ],
+   "scale": [
+    2.4,
+    2.4,
+    2.4
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_011",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    -18.0,
+    -39.0,
+    -28.3667
+   ],
+   "rot_deg": [
+    0.0,
+    -62.0,
+    -30.0
+   ],
+   "scale": [
+    2.1,
+    2.1,
+    2.1
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_012",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    3.0,
+    -27.5,
+    -30.3493
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_013",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    39.0,
+    11.0,
+    -29.1143
+   ],
+   "rot_deg": [
+    0.0,
+    55.0,
+    150.0
+   ],
+   "scale": [
+    2.2,
+    2.2,
+    2.2
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_014",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    28.5,
+    -1.5,
+    -29.83
+   ],
+   "rot_deg": [
+    -9.0,
+    0.0,
+    20.0
+   ],
+   "scale": [
+    1.4,
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_015",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    42.5,
+    -8.0,
+    -29.596
+   ],
+   "rot_deg": [
+    0.0,
+    -32.0,
+    -70.0
+   ],
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_016",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    36.5,
+    31.5,
+    -30.1543
+   ],
+   "rot_deg": [
+    0.0,
+    6.0,
+    -40.0
+   ],
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_017",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    20.0,
+    42.0,
+    -28.6616
+   ],
+   "rot_deg": [
+    0.0,
+    76.0,
+    100.0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_018",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    41.0,
+    21.0,
+    -29.799
+   ],
+   "rot_deg": [
+    0.0,
+    15.0,
+    70.0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_019",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    -37.5,
+    31.0,
+    -30.3343
+   ],
+   "rot_deg": [
+    0.0,
+    24.0,
+    28.0
+   ],
+   "scale": [
+    2.3,
+    2.3,
+    2.3
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_020",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    -38.0,
+    41.0,
+    -29.1101
+   ],
+   "rot_deg": [
+    0.0,
+    -45.0,
+    95.0
+   ],
+   "scale": [
+    1.7,
+    1.7,
+    1.7
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_021",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    41.5,
+    -37.0,
+    -29.2895
+   ],
+   "rot_deg": [
+    0.0,
+    40.0,
+    25.0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "name": "struct_perahu_karam_022",
+   "asset": "struct_perahu_karam",
+   "folder": "Structure Asset",
+   "pos": [
+    -12.0,
+    23.5,
+    -30.102
+   ],
+   "rot_deg": [
+    0.0,
+    14.0,
+    80.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "map_batu_03_097",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -45.4716,
+    15.2332,
+    -30.5311
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -8.5624
+   ],
+   "scale": [
+    0.9592,
+    1.0524,
+    1.7209
+   ]
+  },
+  {
+   "name": "map_batu_03_098",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -42.287,
+    14.5059,
+    -30.123
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -5.9608
+   ],
+   "scale": [
+    1.1283,
+    0.8787,
+    1.125
+   ]
+  },
+  {
+   "name": "map_batu_03_099",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -39.1933,
+    14.3861,
+    -30.542
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -19.3934
+   ],
+   "scale": [
+    1.1148,
+    0.9508,
+    1.7164
+   ]
+  },
+  {
+   "name": "map_batu_02_089",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -36.1172,
+    13.9902,
+    -30.5652
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    170.1591
+   ],
+   "scale": [
+    1.156,
+    1.0815,
+    2.1629
+   ]
+  },
+  {
+   "name": "map_batu_03_100",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -35.9139,
+    14.4497,
+    -30.4941
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    41.6717
+   ],
+   "scale": [
+    1.0421,
+    1.061,
+    1.7899
+   ]
+  },
+  {
+   "name": "map_batu_02_090",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -34.769,
+    16.3772,
+    -30.1565
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    115.6044
+   ],
+   "scale": [
+    1.44,
+    1.1298,
+    2.4952
+   ]
+  },
+  {
+   "name": "map_batu_02_091",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -32.5353,
+    17.5942,
+    -30.1282
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    231.9031
+   ],
+   "scale": [
+    1.4526,
+    1.0904,
+    1.7872
+   ]
+  },
+  {
+   "name": "map_batu_03_101",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -30.8516,
+    20.458,
+    -30.5924
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    50.9158
+   ],
+   "scale": [
+    1.1209,
+    0.9781,
+    1.2155
+   ]
+  },
+  {
+   "name": "map_batu_02_092",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -23.671,
+    8.68,
+    -30.2807
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    296.7525
+   ],
+   "scale": [
+    1.4673,
+    1.1584,
+    1.8126
+   ]
+  },
+  {
+   "name": "map_batu_03_102",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -26.3774,
+    7.7939,
+    -30.1121
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -141.5393
+   ],
+   "scale": [
+    0.9528,
+    1.0058,
+    1.5237
+   ]
+  },
+  {
+   "name": "map_batu_03_103",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -28.8022,
+    5.6847,
+    -30.33
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -130.0583
+   ],
+   "scale": [
+    1.0254,
+    1.0528,
+    1.4732
+   ]
+  },
+  {
+   "name": "map_batu_02_093",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -31.0529,
+    4.2213,
+    -30.3346
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    226.668
+   ],
+   "scale": [
+    1.2974,
+    1.3415,
+    1.6205
+   ]
+  },
+  {
+   "name": "map_batu_02_094",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -31.3964,
+    3.9568,
+    -30.3654
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.4484
+   ],
+   "scale": [
+    1.4369,
+    1.1262,
+    2.3057
+   ]
+  },
+  {
+   "name": "map_batu_02_095",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -32.8397,
+    1.0802,
+    -30.3094
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    245.1201
+   ],
+   "scale": [
+    1.3917,
+    1.0947,
+    1.8403
+   ]
+  },
+  {
+   "name": "map_batu_03_104",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -34.6099,
+    -1.5484,
+    -30.0303
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -139.8913
+   ],
+   "scale": [
+    1.1397,
+    1.0563,
+    1.1869
+   ]
+  },
+  {
+   "name": "map_batu_03_105",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -36.1962,
+    -4.3271,
+    -30.5649
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -122.6863
+   ],
+   "scale": [
+    0.9127,
+    1.0838,
+    1.3283
+   ]
+  },
+  {
+   "name": "map_batu_03_106",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -37.2677,
+    -11.816,
+    -30.3798
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -74.7522
+   ],
+   "scale": [
+    0.9774,
+    0.862,
+    1.2716
+   ]
+  },
+  {
+   "name": "map_batu_03_107",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -36.6256,
+    -14.9214,
+    -30.2832
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -80.405
+   ],
+   "scale": [
+    0.8554,
+    0.8618,
+    1.4677
+   ]
+  },
+  {
+   "name": "map_batu_03_108",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -36.0804,
+    -17.0051,
+    -30.0073
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -78.6646
+   ],
+   "scale": [
+    0.9956,
+    0.9422,
+    1.5572
+   ]
+  },
+  {
+   "name": "map_batu_03_109",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -35.7419,
+    -17.3852,
+    -29.882
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -129.8885
+   ],
+   "scale": [
+    0.8933,
+    0.9125,
+    1.3141
+   ]
+  },
+  {
+   "name": "map_batu_03_110",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -38.6868,
+    -18.8687,
+    -30.1968
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -158.3848
+   ],
+   "scale": [
+    1.1266,
+    0.9312,
+    1.0377
+   ]
+  },
+  {
+   "name": "map_batu_03_111",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -40.8194,
+    -20.1986,
+    -30.3167
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -136.3822
+   ],
+   "scale": [
+    1.1426,
+    1.0075,
+    1.5257
+   ]
+  },
+  {
+   "name": "map_batu_03_112",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -42.822,
+    -22.2115,
+    -30.3779
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -148.056
+   ],
+   "scale": [
+    1.1271,
+    1.0279,
+    1.8314
+   ]
+  },
+  {
+   "name": "map_batu_02_096",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -19.077,
+    -4.9413,
+    -30.2587
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    152.1962
+   ],
+   "scale": [
+    1.248,
+    1.0726,
+    1.7544
+   ]
+  },
+  {
+   "name": "map_batu_02_097",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -21.6443,
+    -6.3326,
+    -30.0372
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    116.6558
+   ],
+   "scale": [
+    1.1648,
+    1.3661,
+    1.9831
+   ]
+  },
+  {
+   "name": "map_batu_02_098",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -23.6255,
+    -8.3679,
+    -30.2265
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    199.0135
+   ],
+   "scale": [
+    1.2463,
+    1.2895,
+    2.1278
+   ]
+  },
+  {
+   "name": "map_batu_02_099",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -25.7982,
+    -10.3342,
+    -30.1458
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    42.8959
+   ],
+   "scale": [
+    1.3208,
+    1.0469,
+    1.8646
+   ]
+  },
+  {
+   "name": "map_batu_03_113",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -25.9431,
+    -10.1844,
+    -30.1716
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -98.9502
+   ],
+   "scale": [
+    1.0552,
+    0.8807,
+    1.2348
+   ]
+  },
+  {
+   "name": "map_batu_03_114",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -26.7883,
+    -13.8899,
+    -30.119
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -112.2313
+   ],
+   "scale": [
+    0.9608,
+    1.0386,
+    1.2382
+   ]
+  },
+  {
+   "name": "map_batu_02_100",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -26.7198,
+    -16.5527,
+    -30.3465
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    88.9041
+   ],
+   "scale": [
+    1.2033,
+    1.1391,
+    1.8119
+   ]
+  },
+  {
+   "name": "map_batu_03_115",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -28.393,
+    -24.6315,
+    -30.3854
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -151.6638
+   ],
+   "scale": [
+    1.1453,
+    0.9169,
+    1.1034
+   ]
+  },
+  {
+   "name": "map_batu_03_116",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -30.1715,
+    -27.8581,
+    -30.1451
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -135.3646
+   ],
+   "scale": [
+    1.1486,
+    0.8466,
+    1.8099
+   ]
+  },
+  {
+   "name": "map_batu_03_117",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -33.0589,
+    -30.0719,
+    -30.6177
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -132.032
+   ],
+   "scale": [
+    1.1434,
+    0.9505,
+    1.2658
+   ]
+  },
+  {
+   "name": "map_batu_03_118",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -33.2277,
+    -29.599,
+    -30.5028
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -97.4311
+   ],
+   "scale": [
+    0.9794,
+    0.8005,
+    1.7118
+   ]
+  },
+  {
+   "name": "map_batu_03_119",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -32.7022,
+    -33.1045,
+    -30.4946
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -70.7598
+   ],
+   "scale": [
+    1.0433,
+    0.89,
+    1.5654
+   ]
+  },
+  {
+   "name": "map_batu_03_120",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -31.603,
+    -36.2012,
+    -30.5114
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -93.9707
+   ],
+   "scale": [
+    0.9152,
+    1.1343,
+    1.0664
+   ]
+  },
+  {
+   "name": "map_batu_03_121",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -31.0723,
+    -40.2113,
+    -30.6007
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -85.2179
+   ],
+   "scale": [
+    1.0945,
+    1.0558,
+    1.2332
+   ]
+  },
+  {
+   "name": "map_batu_02_101",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -10.4132,
+    -27.4201,
+    -30.1316
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    34.3306
+   ],
+   "scale": [
+    1.3791,
+    1.2516,
+    2.0223
+   ]
+  },
+  {
+   "name": "map_batu_02_102",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -7.792,
+    -28.9471,
+    -29.9215
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    159.3729
+   ],
+   "scale": [
+    1.1704,
+    1.3307,
+    1.484
+   ]
+  },
+  {
+   "name": "map_batu_03_122",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -5.8176,
+    -31.0847,
+    -30.2024
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -51.5368
+   ],
+   "scale": [
+    1.0679,
+    1.092,
+    1.3256
+   ]
+  },
+  {
+   "name": "map_batu_03_123",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -4.4557,
+    -33.2886,
+    -30.4126
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -43.5755
+   ],
+   "scale": [
+    1.1307,
+    1.0525,
+    1.5645
+   ]
+  },
+  {
+   "name": "map_batu_03_124",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -4.0589,
+    -33.2634,
+    -30.2956
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -127.9699
+   ],
+   "scale": [
+    0.8973,
+    0.9373,
+    1.3559
+   ]
+  },
+  {
+   "name": "map_batu_02_103",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -5.0188,
+    -36.3853,
+    -30.361
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    87.7553
+   ],
+   "scale": [
+    1.1386,
+    1.1624,
+    2.1061
+   ]
+  },
+  {
+   "name": "map_batu_03_125",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -7.2767,
+    -39.0459,
+    -30.6562
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -110.9607
+   ],
+   "scale": [
+    1.1458,
+    0.9335,
+    1.8083
+   ]
+  },
+  {
+   "name": "map_batu_03_126",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    -4.2909,
+    -32.9138,
+    -30.339
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    12.0001
+   ],
+   "scale": [
+    0.9033,
+    0.9582,
+    1.4774
+   ]
+  },
+  {
+   "name": "map_batu_02_104",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    -1.5492,
+    -32.5608,
+    -30.2698
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    53.2827
+   ],
+   "scale": [
+    1.3078,
+    1.1234,
+    2.0263
+   ]
+  },
+  {
+   "name": "map_batu_03_127",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    1.0593,
+    -32.9739,
+    -30.3964
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -17.0749
+   ],
+   "scale": [
+    0.8705,
+    1.0809,
+    1.6664
+   ]
+  },
+  {
+   "name": "map_batu_03_128",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    4.27,
+    -33.4797,
+    -30.6172
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    4.8599
+   ],
+   "scale": [
+    0.8675,
+    0.9779,
+    1.432
+   ]
+  },
+  {
+   "name": "map_batu_03_129",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    9.5134,
+    -29.1556,
+    -29.9581
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -63.2942
+   ],
+   "scale": [
+    0.9974,
+    1.0726,
+    1.7216
+   ]
+  },
+  {
+   "name": "map_batu_03_130",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    10.4757,
+    -31.6035,
+    -30.0468
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -69.9765
+   ],
+   "scale": [
+    0.8841,
+    1.0383,
+    1.2137
+   ]
+  },
+  {
+   "name": "map_batu_02_105",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    10.9919,
+    -34.4419,
+    -30.1734
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    260.1325
+   ],
+   "scale": [
+    1.1556,
+    1.0658,
+    2.5543
+   ]
+  },
+  {
+   "name": "map_batu_03_131",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    11.8009,
+    -36.6456,
+    -30.5135
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -76.1277
+   ],
+   "scale": [
+    0.9587,
+    0.9749,
+    1.0772
+   ]
+  },
+  {
+   "name": "map_batu_02_106",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    12.1668,
+    -37.1672,
+    -30.4552
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    156.2206
+   ],
+   "scale": [
+    1.2373,
+    1.3752,
+    1.7875
+   ]
+  },
+  {
+   "name": "map_batu_02_107",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    14.3145,
+    -39.1982,
+    -30.3739
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    269.1958
+   ],
+   "scale": [
+    1.1822,
+    1.039,
+    1.7141
+   ]
+  },
+  {
+   "name": "map_batu_02_108",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    16.6456,
+    -41.7459,
+    -30.2585
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    259.1104
+   ],
+   "scale": [
+    1.34,
+    1.2653,
+    2.5976
+   ]
+  },
+  {
+   "name": "map_batu_03_132",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    18.5486,
+    -44.0979,
+    -30.2237
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -52.232
+   ],
+   "scale": [
+    1.0462,
+    1.1197,
+    1.407
+   ]
+  },
+  {
+   "name": "map_batu_03_133",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    18.9314,
+    15.9214,
+    -30.2536
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -25.4706
+   ],
+   "scale": [
+    1.0957,
+    0.9276,
+    1.7349
+   ]
+  },
+  {
+   "name": "map_batu_03_134",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    21.561,
+    15.4041,
+    -30.3613
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -19.5181
+   ],
+   "scale": [
+    0.8914,
+    1.1077,
+    1.6891
+   ]
+  },
+  {
+   "name": "map_batu_02_109",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    23.8643,
+    13.9133,
+    -30.5953
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    217.5923
+   ],
+   "scale": [
+    1.2604,
+    1.1912,
+    2.0034
+   ]
+  },
+  {
+   "name": "map_batu_03_135",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    27.0585,
+    13.1128,
+    -30.3118
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -38.2248
+   ],
+   "scale": [
+    1.018,
+    0.8565,
+    1.0197
+   ]
+  },
+  {
+   "name": "map_batu_02_110",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    27.0664,
+    13.1837,
+    -30.4593
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    35.0597
+   ],
+   "scale": [
+    1.4266,
+    1.1584,
+    2.0153
+   ]
+  },
+  {
+   "name": "map_batu_03_136",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    27.9492,
+    10.2709,
+    -30.2192
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -43.5092
+   ],
+   "scale": [
+    1.0148,
+    0.845,
+    1.3799
+   ]
+  },
+  {
+   "name": "map_batu_02_111",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    30.1586,
+    7.991,
+    -30.1931
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    225.5976
+   ],
+   "scale": [
+    1.2991,
+    1.2505,
+    2.0168
+   ]
+  },
+  {
+   "name": "map_batu_03_137",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    30.529,
+    6.0499,
+    -30.1414
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -66.5355
+   ],
+   "scale": [
+    1.0157,
+    0.875,
+    1.1092
+   ]
+  },
+  {
+   "name": "map_batu_03_138",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    34.6988,
+    1.7068,
+    -30.4696
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    7.8422
+   ],
+   "scale": [
+    1.1116,
+    0.9169,
+    1.6652
+   ]
+  },
+  {
+   "name": "map_batu_02_112",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    37.5919,
+    1.7252,
+    -30.2958
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    299.9063
+   ],
+   "scale": [
+    1.183,
+    1.2918,
+    1.402
+   ]
+  },
+  {
+   "name": "map_batu_03_139",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    41.1445,
+    1.6495,
+    -30.1835
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -20.5281
+   ],
+   "scale": [
+    0.9334,
+    1.0049,
+    1.7121
+   ]
+  },
+  {
+   "name": "map_batu_03_140",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    43.8439,
+    0.7907,
+    -30.0395
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -17.6898
+   ],
+   "scale": [
+    0.91,
+    1.0189,
+    1.7031
+   ]
+  },
+  {
+   "name": "map_batu_03_141",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    18.9543,
+    -3.2489,
+    -30.2817
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -49.196
+   ],
+   "scale": [
+    1.0235,
+    1.0899,
+    1.4733
+   ]
+  },
+  {
+   "name": "map_batu_03_142",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    20.9511,
+    -5.2959,
+    -30.5198
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -61.4539
+   ],
+   "scale": [
+    0.9765,
+    1.0706,
+    1.6439
+   ]
+  },
+  {
+   "name": "map_batu_03_143",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    23.295,
+    -6.7214,
+    -30.6223
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -35.1092
+   ],
+   "scale": [
+    1.0324,
+    0.8428,
+    1.1559
+   ]
+  },
+  {
+   "name": "map_batu_03_144",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    24.8202,
+    -8.8994,
+    -30.6365
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -63.0986
+   ],
+   "scale": [
+    1.0838,
+    1.0126,
+    1.0613
+   ]
+  },
+  {
+   "name": "map_batu_03_145",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    25.3919,
+    -8.944,
+    -30.6966
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -18.2508
+   ],
+   "scale": [
+    1.0622,
+    1.1494,
+    1.1516
+   ]
+  },
+  {
+   "name": "map_batu_03_146",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    28.0008,
+    -9.7172,
+    -30.2825
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -1.7805
+   ],
+   "scale": [
+    0.9334,
+    1.0966,
+    1.178
+   ]
+  },
+  {
+   "name": "map_batu_02_113",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    31.9608,
+    -11.0268,
+    -29.9559
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    263.4071
+   ],
+   "scale": [
+    1.4736,
+    1.132,
+    2.0772
+   ]
+  },
+  {
+   "name": "map_batu_03_147",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    37.0354,
+    -14.4897,
+    -30.5133
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -39.8085
+   ],
+   "scale": [
+    0.9201,
+    0.986,
+    1.5937
+   ]
+  },
+  {
+   "name": "map_batu_02_114",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    39.3401,
+    -15.4298,
+    -30.3915
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    112.9973
+   ],
+   "scale": [
+    1.2451,
+    1.0018,
+    1.6655
+   ]
+  },
+  {
+   "name": "map_batu_03_148",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    42.1665,
+    -17.8186,
+    -30.0364
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -12.6579
+   ],
+   "scale": [
+    0.8995,
+    1.0243,
+    1.4518
+   ]
+  },
+  {
+   "name": "map_batu_03_149",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    44.8485,
+    -19.0153,
+    -30.1206
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -33.5995
+   ],
+   "scale": [
+    0.9803,
+    1.0282,
+    1.667
+   ]
+  },
+  {
+   "name": "map_batu_02_115",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    18.609,
+    30.2634,
+    -30.2094
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    72.5645
+   ],
+   "scale": [
+    1.1417,
+    1.0333,
+    1.7993
+   ]
+  },
+  {
+   "name": "map_batu_03_150",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    21.9662,
+    29.8827,
+    -30.6159
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -7.9441
+   ],
+   "scale": [
+    1.1168,
+    1.0532,
+    1.2936
+   ]
+  },
+  {
+   "name": "map_batu_03_151",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    24.2784,
+    31.146,
+    -30.7777
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -0.0073
+   ],
+   "scale": [
+    1.1364,
+    1.101,
+    1.6319
+   ]
+  },
+  {
+   "name": "map_batu_02_116",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    27.1459,
+    30.5152,
+    -30.4916
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    156.6126
+   ],
+   "scale": [
+    1.3805,
+    1.1395,
+    2.0233
+   ]
+  },
+  {
+   "name": "map_batu_03_152",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    26.9102,
+    30.9717,
+    -30.6023
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    106.5806
+   ],
+   "scale": [
+    0.9409,
+    1.0203,
+    1.0702
+   ]
+  },
+  {
+   "name": "map_batu_03_153",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    27.2585,
+    34.5448,
+    -30.3138
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    102.2607
+   ],
+   "scale": [
+    0.9224,
+    1.1176,
+    1.482
+   ]
+  },
+  {
+   "name": "map_batu_02_117",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    26.7918,
+    37.8448,
+    -30.0223
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    61.8151
+   ],
+   "scale": [
+    1.2491,
+    1.0737,
+    1.8639
+   ]
+  },
+  {
+   "name": "map_batu_02_118",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    32.8032,
+    42.9556,
+    -30.4997
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    183.6836
+   ],
+   "scale": [
+    1.4283,
+    1.3686,
+    2.1511
+   ]
+  },
+  {
+   "name": "map_batu_03_154",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    35.2576,
+    41.9842,
+    -30.4938
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -42.2556
+   ],
+   "scale": [
+    1.0422,
+    0.9854,
+    1.7427
+   ]
+  },
+  {
+   "name": "map_batu_03_155",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "pos": [
+    38.2518,
+    40.8894,
+    -30.3185
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -14.6674
+   ],
+   "scale": [
+    1.0831,
+    1.0597,
+    1.7626
+   ]
+  },
+  {
+   "name": "map_batu_02_119",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    41.7485,
+    38.8373,
+    -30.2675
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    292.6902
+   ],
+   "scale": [
+    1.4131,
+    1.1583,
+    1.5973
+   ]
+  },
+  {
+   "name": "map_batu_02_120",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "pos": [
+    44.3544,
+    38.2146,
+    -30.0019
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    326.572
+   ],
+   "scale": [
+    1.2048,
+    1.3966,
+    2.5241
+   ]
+  },
+  {
+   "name": "struct_feri",
+   "asset": "struct_feri",
+   "folder": "Structure Asset",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "struct_area_kargo",
+   "asset": "struct_area_kargo",
+   "folder": "Structure Asset",
+   "pos": [
+    0.0,
+    5.2,
+    0.8
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "struct_rak_feri_A",
+   "asset": "struct_rak_feri",
+   "folder": "Structure Asset",
+   "pos": [
+    1.53,
+    -2.55,
+    0.8
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "struct_rak_feri_B",
+   "asset": "struct_rak_feri",
+   "folder": "Structure Asset",
+   "pos": [
+    -1.53,
+    -2.55,
+    0.8
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "spawn_player_001",
+   "type": "player",
+   "zone": "safe",
+   "pos": [
+    0.0,
+    0.0,
+    0.8
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_001",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    8.1229,
+    39.7686,
+    -29.5539
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_002",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    2.607,
+    39.1888,
+    -29.5539
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_003",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    -1.2146,
+    32.9116,
+    -29.5539
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_004",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    -23.8496,
+    40.5219,
+    -29.3957
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_005",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    -16.3426,
+    39.9638,
+    -29.399
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_006",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    -20.4086,
+    34.3988,
+    -28.6835
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_007",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    24.2,
+    -23.0,
+    -29.5077
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_008",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    31.5,
+    36.0,
+    -29.9957
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_009",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    34.5,
+    -32.0,
+    -29.6053
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_010",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    24.0,
+    -33.5,
+    -29.8573
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_011",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    -33.0,
+    -11.0,
+    -29.9055
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_012",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    -40.0,
+    -28.0,
+    -29.8325
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_013",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    -39.0,
+    9.0,
+    -29.7449
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_014",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    -22.0,
+    -33.0,
+    -29.8124
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_015",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    1.0,
+    -38.0,
+    -29.589
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_016",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    15.7935,
+    -40.8109,
+    -29.6726
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_017",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    37.0,
+    5.0,
+    -29.9039
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_018",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    39.0,
+    -12.0,
+    -29.7435
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_019",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    -33.0,
+    37.0,
+    -29.4513
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_020",
+   "type": "junk",
+   "zone": "near",
+   "pos": [
+    12.5,
+    10.0,
+    -29.4729
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_021",
+   "type": "junk",
+   "zone": "near",
+   "pos": [
+    -13.0,
+    11.0,
+    -29.7553
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_022",
+   "type": "junk",
+   "zone": "near",
+   "pos": [
+    -17.0,
+    2.0,
+    -29.3039
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_023",
+   "type": "junk",
+   "zone": "near",
+   "pos": [
+    -15.5,
+    -9.0,
+    -30.1895
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_024",
+   "type": "junk",
+   "zone": "near",
+   "pos": [
+    -7.0,
+    -18.0,
+    -29.9772
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_025",
+   "type": "junk",
+   "zone": "near",
+   "pos": [
+    5.5,
+    -16.0,
+    -29.5406
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_026",
+   "type": "junk",
+   "zone": "near",
+   "pos": [
+    15.0,
+    -9.0,
+    -29.6392
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_027",
+   "type": "junk",
+   "zone": "near",
+   "pos": [
+    18.0,
+    3.0,
+    -29.8676
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_028",
+   "type": "junk",
+   "zone": "near",
+   "pos": [
+    8.0,
+    20.0,
+    -29.8294
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_029",
+   "type": "junk",
+   "zone": "near",
+   "pos": [
+    -6.0,
+    19.0,
+    -29.9486
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_junk_030",
+   "type": "junk",
+   "zone": "far",
+   "pos": [
+    20.0,
+    -17.0,
+    -29.7973
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_tabung_001",
+   "type": "tabung",
+   "zone": "far",
+   "pos": [
+    -24.1492,
+    34.8248,
+    -28.6956
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_tabung_002",
+   "type": "tabung",
+   "zone": "near",
+   "pos": [
+    -14.0,
+    -17.0,
+    -29.5567
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_tabung_003",
+   "type": "tabung",
+   "zone": "far",
+   "pos": [
+    -34.0,
+    -25.0,
+    -29.7055
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_tabung_004",
+   "type": "tabung",
+   "zone": "far",
+   "pos": [
+    38.0,
+    26.0,
+    -29.8772
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_enemy_001",
+   "type": "enemy",
+   "zone": "far",
+   "pos": [
+    -32.5,
+    -13.5,
+    -28.0396
+   ],
+   "enemy": "enemy_anglerfish",
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_enemy_002",
+   "type": "enemy",
+   "zone": "far",
+   "pos": [
+    32.0,
+    22.0,
+    -27.9606
+   ],
+   "enemy": "enemy_anglerfish",
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_enemy_003",
+   "type": "enemy",
+   "zone": "far",
+   "pos": [
+    1.0,
+    26.5,
+    -26.62
+   ],
+   "enemy": "enemy_hiu",
+   "guard_of": null,
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_enemy_004",
+   "type": "enemy",
+   "zone": "far",
+   "pos": [
+    23.3172,
+    -21.7873,
+    -29.6531
+   ],
+   "enemy": "enemy_kepiting_jangkar",
+   "guard_of": "spawn_junk_007",
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_enemy_005",
+   "type": "enemy",
+   "zone": "far",
+   "pos": [
+    30.6172,
+    37.2127,
+    -30.0046
+   ],
+   "enemy": "enemy_kepiting_jangkar",
+   "guard_of": "spawn_junk_008",
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "spawn_fragment_3",
+   "type": "fragment",
+   "zone": "far",
+   "pos": [
+    8.812,
+    34.275,
+    -29.554
+   ],
+   "enemy": null,
+   "guard_of": null,
+   "rot_z_deg": 0.0,
+   "guard_spawn": null
+  }
+ ],
+ "hazards": [
+  {
+   "id": "lorong_01",
+   "type": "lorong",
+   "pos": [
+    3.3116,
+    36.2753,
+    -28.5092
+   ],
+   "radius": 6.6
+  },
+  {
+   "id": "lorong_02",
+   "type": "lorong",
+   "pos": [
+    -16.8065,
+    36.935,
+    -27.9785
+   ],
+   "radius": 8.6
+  },
+  {
+   "id": "lorong_03",
+   "type": "lorong",
+   "pos": [
+    -31.5,
+    -9.0,
+    -27.8391
+   ],
+   "radius": 9
+  },
+  {
+   "id": "lorong_04",
+   "type": "lorong",
+   "pos": [
+    -30.0,
+    -28.0,
+    -27.6274
+   ],
+   "radius": 7
+  },
+  {
+   "id": "lorong_05",
+   "type": "lorong",
+   "pos": [
+    3.0,
+    -38.0,
+    -27.5539
+   ],
+   "radius": 8
+  },
+  {
+   "id": "lorong_06",
+   "type": "lorong",
+   "pos": [
+    33.0,
+    -5.0,
+    -28.1492
+   ],
+   "radius": 8
+  },
+  {
+   "id": "lorong_07",
+   "type": "lorong",
+   "pos": [
+    34.0,
+    28.0,
+    -27.8079
+   ],
+   "radius": 7
+  }
+ ],
+ "terrain": [],
+ "paths": []
+}

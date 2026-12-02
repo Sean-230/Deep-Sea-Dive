@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9149ef9b0f224d1db888b155c3e2a74, type: 3}
+  m_Name: enemy_pari_oli
+  m_EditorClassIdentifier: Assembly-CSharp::DeepSeaDive.Game.EnemyData
+  prefab: {fileID: 8702410511782144977, guid: 6ba0fea902520424cab9fc0ad056a95b, type: 3}
+  hp: 70
+  damage: 20
+  detectRange: 0
+  giveUpRange: 0
+  chaseSpeed: 0
+  patrolSpeed: 3.3
+  alertSeconds: 1
+  attackRange: 2.15
+  attackInterval: 6
+  healAfter: 10
+  radius: 1.25
+  stunSeconds: 30
+  alertSound: 
+  id: enemy_pari_oli
+  swimClip: renang
+  alertClip: renang
+  attackClip: sembur
+  stunClip: pingsan
+  chaseClip: 
+  chases: 0
+  floor: 0
+  immune: 0
+  patrolRadius: 15
+  leash: 999
+  lungeSpeed: 0
+  lungeRange: 4
+  strikeRange: 4

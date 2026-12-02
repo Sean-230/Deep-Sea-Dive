@@ -743,7 +743,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.8784314, g: 0.65882355, b: 0.18039216, a: 1}
+  m_fontColor: {r: 0.8862745, g: 0.6627451, b: 0.23137255, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1025,8 +1025,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 11eb1b54d4ed24a1c82d6e30b0523546, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 4d81fa615037f401282cf4e4d10ea441, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1053,8 +1053,8 @@ MonoBehaviour:
   badge: {fileID: 9210437064532914848}
   meter: {fileID: 8873489335371372283}
   count: {fileID: 3910486102260999828}
-  normal: {fileID: 21300000, guid: 11eb1b54d4ed24a1c82d6e30b0523546, type: 3}
-  active: {fileID: 21300000, guid: f471f03ac4ab54ef2a901b0434342676, type: 3}
+  normal: {fileID: 21300000, guid: 4d81fa615037f401282cf4e4d10ea441, type: 3}
+  active: {fileID: 21300000, guid: e5496a8f69dce47a880894391d02c3bc, type: 3}
 --- !u!1 &1392956974390848189
 GameObject:
   m_ObjectHideFlags: 0
@@ -1326,7 +1326,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.49803922, g: 0.8156863, b: 0.8784314, a: 1}
+  m_Color: {r: 0.8862745, g: 0.6627451, b: 0.23137255, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1700,8 +1700,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 11eb1b54d4ed24a1c82d6e30b0523546, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 4d81fa615037f401282cf4e4d10ea441, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1728,8 +1728,8 @@ MonoBehaviour:
   badge: {fileID: 1392956974390848189}
   meter: {fileID: 7719396934746931615}
   count: {fileID: 4294719908361369768}
-  normal: {fileID: 21300000, guid: 11eb1b54d4ed24a1c82d6e30b0523546, type: 3}
-  active: {fileID: 21300000, guid: f471f03ac4ab54ef2a901b0434342676, type: 3}
+  normal: {fileID: 21300000, guid: 4d81fa615037f401282cf4e4d10ea441, type: 3}
+  active: {fileID: 21300000, guid: e5496a8f69dce47a880894391d02c3bc, type: 3}
 --- !u!1 &2180478781673072557
 GameObject:
   m_ObjectHideFlags: 0
@@ -2019,6 +2019,81 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &2452754115255227442
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6969995252265793125}
+  - component: {fileID: 3775217715059105272}
+  - component: {fileID: 3781894105707458898}
+  m_Layer: 5
+  m_Name: HurtFlash
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6969995252265793125
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2452754115255227442}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7321995729575541485}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3775217715059105272
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2452754115255227442}
+  m_CullTransparentMesh: 1
+--- !u!114 &3781894105707458898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2452754115255227442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.8, g: 0.08, b: 0.06, a: 0}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &2634783593533971464
 GameObject:
   m_ObjectHideFlags: 0
@@ -2077,7 +2152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8392157, g: 0.2901961, b: 0.23529412, a: 1}
+  m_Color: {r: 0.8509804, g: 0.34117648, b: 0.24705882, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2428,7 +2503,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.49803922, g: 0.8156863, b: 0.8784314, a: 1}
+  m_Color: {r: 0.8862745, g: 0.6627451, b: 0.23137255, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2578,7 +2653,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.49803922, g: 0.8156863, b: 0.8784314, a: 1}
+  m_Color: {r: 0.8862745, g: 0.6627451, b: 0.23137255, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2663,7 +2738,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 7fe0ac32e71094416bc509af6080a387, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b61c50d98bd624eeda2ba91c267f1f57, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2932,8 +3007,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 11eb1b54d4ed24a1c82d6e30b0523546, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 4d81fa615037f401282cf4e4d10ea441, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -2960,8 +3035,8 @@ MonoBehaviour:
   badge: {fileID: 483319394055714756}
   meter: {fileID: 8056584551893751476}
   count: {fileID: 2597825797611520287}
-  normal: {fileID: 21300000, guid: 11eb1b54d4ed24a1c82d6e30b0523546, type: 3}
-  active: {fileID: 21300000, guid: f471f03ac4ab54ef2a901b0434342676, type: 3}
+  normal: {fileID: 21300000, guid: 4d81fa615037f401282cf4e4d10ea441, type: 3}
+  active: {fileID: 21300000, guid: e5496a8f69dce47a880894391d02c3bc, type: 3}
 --- !u!1 &4904951548522201666
 GameObject:
   m_ObjectHideFlags: 0
@@ -3724,7 +3799,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.49803922, g: 0.8156863, b: 0.8784314, a: 1}
+  m_Color: {r: 0.9098039, g: 0.93333334, b: 0.9411765, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3874,7 +3949,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.49803922, g: 0.8156863, b: 0.8784314, a: 1}
+  m_Color: {r: 0.8862745, g: 0.6627451, b: 0.23137255, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4292,8 +4367,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 11eb1b54d4ed24a1c82d6e30b0523546, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 4d81fa615037f401282cf4e4d10ea441, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -4320,8 +4395,8 @@ MonoBehaviour:
   badge: {fileID: 838189181905660796}
   meter: {fileID: 8732170366748668315}
   count: {fileID: 7746734499328571195}
-  normal: {fileID: 21300000, guid: 11eb1b54d4ed24a1c82d6e30b0523546, type: 3}
-  active: {fileID: 21300000, guid: f471f03ac4ab54ef2a901b0434342676, type: 3}
+  normal: {fileID: 21300000, guid: 4d81fa615037f401282cf4e4d10ea441, type: 3}
+  active: {fileID: 21300000, guid: e5496a8f69dce47a880894391d02c3bc, type: 3}
 --- !u!1 &6824803118663226226
 GameObject:
   m_ObjectHideFlags: 0
@@ -4604,8 +4679,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 11eb1b54d4ed24a1c82d6e30b0523546, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 4d81fa615037f401282cf4e4d10ea441, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -4632,8 +4707,8 @@ MonoBehaviour:
   badge: {fileID: 1141250114762910522}
   meter: {fileID: 2054323838587628269}
   count: {fileID: 6578616603661393938}
-  normal: {fileID: 21300000, guid: 11eb1b54d4ed24a1c82d6e30b0523546, type: 3}
-  active: {fileID: 21300000, guid: f471f03ac4ab54ef2a901b0434342676, type: 3}
+  normal: {fileID: 21300000, guid: 4d81fa615037f401282cf4e4d10ea441, type: 3}
+  active: {fileID: 21300000, guid: e5496a8f69dce47a880894391d02c3bc, type: 3}
 --- !u!1 &7117438665865895052
 GameObject:
   m_ObjectHideFlags: 0
@@ -4913,6 +4988,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3410276311913332571}
+  - {fileID: 6969995252265793125}
   - {fileID: 6008510946840054761}
   - {fileID: 2179451354989978763}
   - {fileID: 6037465285553711949}
@@ -4972,6 +5048,7 @@ MonoBehaviour:
   hpFill: {fileID: 1829486211014945918}
   grappleFill: {fileID: 1803217948264751971}
   oil: {fileID: 810912018011633979}
+  hurtFlash: {fileID: 3781894105707458898}
   warning: {fileID: 3492583789079188096}
   crack1: {fileID: 7358284313377363613}
   crack2: {fileID: 4659499589639356131}
@@ -4993,6 +5070,12 @@ MonoBehaviour:
   - {fileID: 5577892220210832341}
   - {fileID: 7676334962947644258}
   radar: {fileID: 3864879687941815787}
+  diveOnly:
+  - {fileID: 6697092537855074480}
+  - {fileID: 2634783593533971464}
+  - {fileID: 6646972074832695220}
+  - {fileID: 5839734539830303926}
+  crosshair: {fileID: 220131522828058322}
 --- !u!1 &7541847761235409313
 GameObject:
   m_ObjectHideFlags: 0
@@ -5239,7 +5322,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.49803922, g: 0.8156863, b: 0.8784314, a: 1}
+  m_Color: {r: 0.8862745, g: 0.6627451, b: 0.23137255, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5314,7 +5397,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.49803922, g: 0.8156863, b: 0.8784314, a: 1}
+  m_Color: {r: 0.8862745, g: 0.6627451, b: 0.23137255, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6607,8 +6690,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 11eb1b54d4ed24a1c82d6e30b0523546, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 4d81fa615037f401282cf4e4d10ea441, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -6635,8 +6718,8 @@ MonoBehaviour:
   badge: {fileID: 6901605393894889045}
   meter: {fileID: 2434198739744830282}
   count: {fileID: 5880130663715270337}
-  normal: {fileID: 21300000, guid: 11eb1b54d4ed24a1c82d6e30b0523546, type: 3}
-  active: {fileID: 21300000, guid: f471f03ac4ab54ef2a901b0434342676, type: 3}
+  normal: {fileID: 21300000, guid: 4d81fa615037f401282cf4e4d10ea441, type: 3}
+  active: {fileID: 21300000, guid: e5496a8f69dce47a880894391d02c3bc, type: 3}
 --- !u!1 &8833986467534633789
 GameObject:
   m_ObjectHideFlags: 0
@@ -6695,7 +6778,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.49803922, g: 0.8156863, b: 0.8784314, a: 1}
+  m_Color: {r: 0.8862745, g: 0.6627451, b: 0.23137255, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6932,8 +7015,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 11eb1b54d4ed24a1c82d6e30b0523546, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 4d81fa615037f401282cf4e4d10ea441, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -6960,8 +7043,8 @@ MonoBehaviour:
   badge: {fileID: 7976821230074259983}
   meter: {fileID: 389041922948507794}
   count: {fileID: 6657806475695326389}
-  normal: {fileID: 21300000, guid: 11eb1b54d4ed24a1c82d6e30b0523546, type: 3}
-  active: {fileID: 21300000, guid: f471f03ac4ab54ef2a901b0434342676, type: 3}
+  normal: {fileID: 21300000, guid: 4d81fa615037f401282cf4e4d10ea441, type: 3}
+  active: {fileID: 21300000, guid: e5496a8f69dce47a880894391d02c3bc, type: 3}
 --- !u!1 &9019606398931679197
 GameObject:
   m_ObjectHideFlags: 0

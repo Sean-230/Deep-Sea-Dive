@@ -26,6 +26,6 @@ namespace DeepSeaDive.UI
             blip.anchoredPosition = Vector2.ClampMagnitude(turned * (radius / Range), radius);
         }
 
-        void Update() => sweep.Rotate(0, 0, -90 * Time.unscaledDeltaTime);
+        void Update() => sweep.Rotate(0, 0, -90 * Time.deltaTime);
     }
 }

@@ -1,0 +1,6976 @@
+{
+ "map": "Base_Pulau",
+ "units": "meter, Blender Z up",
+ "walk_level": 0.8,
+ "water_level": 0.0,
+ "objects": [
+  {
+   "name": "struct_pulau",
+   "asset": "struct_pulau",
+   "folder": "Base Asset",
+   "object": "struct_pulau",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Dasar"
+  },
+  {
+   "name": "struct_pulau.001",
+   "asset": "struct_pulau",
+   "folder": "Base Asset",
+   "object": "struct_jalan",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Dasar"
+  },
+  {
+   "name": "struct_dermaga",
+   "asset": "struct_dermaga",
+   "folder": "Base Asset",
+   "object": "struct_dermaga",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Dermaga"
+  },
+  {
+   "name": "struct_feri",
+   "asset": "struct_feri",
+   "folder": "Structure Asset",
+   "object": "struct_feri",
+   "pos": [
+    10.5,
+    -1.0,
+    0.0
+   ],
+   "rot_deg": [
+    0,
+    0,
+    90
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Dermaga"
+  },
+  {
+   "name": "struct_pos_peta",
+   "asset": "struct_pos_peta",
+   "folder": "Base Asset",
+   "object": "struct_pos_peta",
+   "pos": [
+    -20.313,
+    8.887,
+    0.8
+   ],
+   "rot_deg": [
+    0,
+    0,
+    64.54
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "terminal_Peta",
+   "asset": "struct_terminal",
+   "folder": "Structure Asset",
+   "object": "struct_terminal",
+   "pos": [
+    -17.434,
+    9.233,
+    0.82
+   ],
+   "rot_deg": [
+    0,
+    0,
+    64.54
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "struct_toko",
+   "asset": "struct_toko",
+   "folder": "Base Asset",
+   "object": "struct_toko",
+   "pos": [
+    -8.5,
+    18.0,
+    0.8
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "terminal_Shop",
+   "asset": "struct_terminal",
+   "folder": "Structure Asset",
+   "object": "struct_terminal",
+   "pos": [
+    -6.95,
+    15.35,
+    0.82
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "struct_gudang",
+   "asset": "struct_gudang",
+   "folder": "Base Asset",
+   "object": "struct_gudang",
+   "pos": [
+    -20.5,
+    -10.5,
+    0.8
+   ],
+   "rot_deg": [
+    0,
+    0,
+    95.6
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "terminal_Jual",
+   "asset": "struct_terminal",
+   "folder": "Structure Asset",
+   "object": "struct_terminal",
+   "pos": [
+    -17.815,
+    -8.679,
+    0.82
+   ],
+   "rot_deg": [
+    0,
+    0,
+    95.6
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "struct_bengkel",
+   "asset": "struct_bengkel",
+   "folder": "Base Asset",
+   "object": "struct_bengkel",
+   "pos": [
+    -9.0,
+    -25.45,
+    0.8
+   ],
+   "rot_deg": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "terminal_Upgrade",
+   "asset": "struct_terminal",
+   "folder": "Structure Asset",
+   "object": "struct_terminal",
+   "pos": [
+    -10.55,
+    -22.6,
+    0.82
+   ],
+   "rot_deg": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "struct_lab",
+   "asset": "struct_lab",
+   "folder": "Base Asset",
+   "object": "struct_lab",
+   "pos": [
+    9.146,
+    24.082,
+    0.8
+   ],
+   "rot_deg": [
+    0,
+    0,
+    -14.04
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "struct_barak",
+   "asset": "struct_barak",
+   "folder": "Base Asset",
+   "object": "struct_barak",
+   "pos": [
+    10.5,
+    -29.0,
+    0.8
+   ],
+   "rot_deg": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "struct_meja_analisis",
+   "asset": "struct_meja_analisis",
+   "folder": "Structure Asset",
+   "object": "struct_meja_analisis",
+   "pos": [
+    7.642,
+    25.076,
+    0.82
+   ],
+   "rot_deg": [
+    0,
+    0,
+    -14.04
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "struct_upgrade_rak",
+   "asset": "struct_upgrade_rak",
+   "folder": "Base Asset",
+   "object": "struct_upgrade_rak",
+   "pos": [
+    -28.5,
+    -10.5,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    93.4
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Upgrade"
+  },
+  {
+   "name": "struct_upgrade_kompresor",
+   "asset": "struct_upgrade_kompresor",
+   "folder": "Base Asset",
+   "object": "struct_upgrade_kompresor",
+   "pos": [
+    -19.0,
+    -26.5,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    139.46
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Upgrade"
+  },
+  {
+   "name": "struct_upgrade_klinik",
+   "asset": "struct_upgrade_klinik",
+   "folder": "Base Asset",
+   "object": "struct_upgrade_klinik",
+   "pos": [
+    1.5,
+    -31.5,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    172.84
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Upgrade"
+  },
+  {
+   "name": "struct_rak_feri",
+   "asset": "struct_rak_feri",
+   "folder": "Structure Asset",
+   "object": "struct_rak_feri",
+   "pos": [
+    -13.5,
+    4.5,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    -88.93
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Upgrade"
+  },
+  {
+   "name": "struct_menara_radio",
+   "asset": "struct_menara_radio",
+   "folder": "Base Asset",
+   "object": "struct_menara_radio",
+   "pos": [
+    -27.0,
+    21.0,
+    9.25
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "struct_mercusuar",
+   "asset": "struct_mercusuar",
+   "folder": "Base Asset",
+   "object": "struct_mercusuar",
+   "pos": [
+    44.5,
+    -33.0,
+    1.25
+   ],
+   "rot_deg": [
+    0,
+    0,
+    -92.66
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "struct_peledak",
+   "asset": "struct_peledak",
+   "folder": "Base Asset",
+   "object": "struct_peledak",
+   "pos": [
+    6.5,
+    37.5,
+    3.388
+   ],
+   "rot_deg": [
+    0,
+    0,
+    59.38
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "struct_peledak.001",
+   "asset": "struct_peledak",
+   "folder": "Base Asset",
+   "object": "struct_peledak",
+   "pos": [
+    -47.0,
+    -6.5,
+    2.593
+   ],
+   "rot_deg": [
+    0,
+    0,
+    248.32
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "struct_peledak.002",
+   "asset": "struct_peledak",
+   "folder": "Base Asset",
+   "object": "struct_peledak",
+   "pos": [
+    31.0,
+    -34.0,
+    0.625
+   ],
+   "rot_deg": [
+    0,
+    0,
+    228.6
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "struct_peledak.003",
+   "asset": "struct_peledak",
+   "folder": "Base Asset",
+   "object": "struct_peledak",
+   "pos": [
+    -12.2,
+    -7.6,
+    0.789
+   ],
+   "rot_deg": [
+    0,
+    0,
+    172.48
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Bangunan"
+  },
+  {
+   "name": "struct_lapangan_tembak",
+   "asset": "struct_lapangan_tembak",
+   "folder": "Base Asset",
+   "object": "struct_lapangan_tembak",
+   "pos": [
+    10.95,
+    -5.5,
+    0.8
+   ],
+   "rot_deg": [
+    0,
+    0,
+    -90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "mg_target_0",
+   "asset": "mg_target",
+   "folder": "Base Asset",
+   "object": "mg_target",
+   "pos": [
+    18,
+    -7.0,
+    0.02
+   ],
+   "rot_deg": [
+    0,
+    0,
+    -100.62
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "mg_target_1",
+   "asset": "mg_target",
+   "folder": "Base Asset",
+   "object": "mg_target",
+   "pos": [
+    21,
+    -10.0,
+    0.02
+   ],
+   "rot_deg": [
+    0,
+    0,
+    -112.25
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "mg_target_2",
+   "asset": "mg_target",
+   "folder": "Base Asset",
+   "object": "mg_target",
+   "pos": [
+    24,
+    -6.6,
+    0.02
+   ],
+   "rot_deg": [
+    0,
+    0,
+    -94.49
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "mg_target_3",
+   "asset": "mg_target",
+   "folder": "Base Asset",
+   "object": "mg_target",
+   "pos": [
+    27,
+    -11.0,
+    0.02
+   ],
+   "rot_deg": [
+    0,
+    0,
+    -107.93
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "mg_target_4",
+   "asset": "mg_target",
+   "folder": "Base Asset",
+   "object": "mg_target",
+   "pos": [
+    19.5,
+    -12.2,
+    0.02
+   ],
+   "rot_deg": [
+    0,
+    0,
+    -125.19
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "struct_pancing_magnet",
+   "asset": "struct_pancing_magnet",
+   "folder": "Base Asset",
+   "object": "struct_pancing_magnet",
+   "pos": [
+    -4.75,
+    -2.02,
+    0.8
+   ],
+   "rot_deg": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "struct_meja_pilah",
+   "asset": "struct_meja_pilah",
+   "folder": "Base Asset",
+   "object": "struct_meja_pilah",
+   "pos": [
+    -17.449,
+    -12.411,
+    0.83
+   ],
+   "rot_deg": [
+    0,
+    0,
+    95.6
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "struct_bedeng_kebun",
+   "asset": "struct_bedeng_kebun",
+   "folder": "Base Asset",
+   "object": "struct_bedeng_kebun",
+   "pos": [
+    -2.5,
+    -25.8,
+    0.817
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "struct_bedeng_kebun.001",
+   "asset": "struct_bedeng_kebun",
+   "folder": "Base Asset",
+   "object": "struct_bedeng_kebun",
+   "pos": [
+    -0.5,
+    -25.8,
+    0.841
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "struct_bedeng_kebun.002",
+   "asset": "struct_bedeng_kebun",
+   "folder": "Base Asset",
+   "object": "struct_bedeng_kebun",
+   "pos": [
+    1.5,
+    -25.8,
+    0.815
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "struct_bedeng_kebun.003",
+   "asset": "struct_bedeng_kebun",
+   "folder": "Base Asset",
+   "object": "struct_bedeng_kebun",
+   "pos": [
+    -2.5,
+    -27.8,
+    0.837
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "struct_bedeng_kebun.004",
+   "asset": "struct_bedeng_kebun",
+   "folder": "Base Asset",
+   "object": "struct_bedeng_kebun",
+   "pos": [
+    -0.5,
+    -27.8,
+    0.899
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "struct_bedeng_kebun.005",
+   "asset": "struct_bedeng_kebun",
+   "folder": "Base Asset",
+   "object": "struct_bedeng_kebun",
+   "pos": [
+    1.5,
+    -27.8,
+    0.851
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "struct_pagar",
+   "asset": "struct_pagar",
+   "folder": "Base Asset",
+   "object": "struct_pagar",
+   "pos": [
+    -2.5,
+    -29.0,
+    0.853
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_pagar.001",
+   "asset": "struct_pagar",
+   "folder": "Base Asset",
+   "object": "struct_pagar",
+   "pos": [
+    -0.5,
+    -29.0,
+    0.853
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_pagar.002",
+   "asset": "struct_pagar",
+   "folder": "Base Asset",
+   "object": "struct_pagar",
+   "pos": [
+    1.5,
+    -29.0,
+    0.792
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_pagar.003",
+   "asset": "struct_pagar",
+   "folder": "Base Asset",
+   "object": "struct_pagar",
+   "pos": [
+    2.75,
+    -27.95,
+    0.795
+   ],
+   "rot_deg": [
+    0,
+    0,
+    90
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_pagar.004",
+   "asset": "struct_pagar",
+   "folder": "Base Asset",
+   "object": "struct_pagar",
+   "pos": [
+    2.75,
+    -25.95,
+    0.791
+   ],
+   "rot_deg": [
+    0,
+    0,
+    90
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_bak_semai",
+   "asset": "struct_bak_semai",
+   "folder": "Base Asset",
+   "object": "struct_bak_semai",
+   "pos": [
+    -7.4,
+    9.3,
+    1.234
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "struct_bak_semai.001",
+   "asset": "struct_bak_semai",
+   "folder": "Base Asset",
+   "object": "struct_bak_semai",
+   "pos": [
+    -5.6,
+    9.3,
+    1.142
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "struct_bak_semai.002",
+   "asset": "struct_bak_semai",
+   "folder": "Base Asset",
+   "object": "struct_bak_semai",
+   "pos": [
+    -3.8,
+    9.5,
+    1.095
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "struct_bak_semai.003",
+   "asset": "struct_bak_semai",
+   "folder": "Base Asset",
+   "object": "struct_bak_semai",
+   "pos": [
+    -2.0,
+    10.4,
+    0.773
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "MiniGame"
+  },
+  {
+   "name": "struct_api_unggun",
+   "asset": "struct_api_unggun",
+   "folder": "Base Asset",
+   "object": "struct_api_unggun",
+   "pos": [
+    17.5,
+    -28.5,
+    0.793
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_bangku",
+   "asset": "struct_bangku",
+   "folder": "Base Asset",
+   "object": "struct_bangku",
+   "pos": [
+    17.5,
+    -26.7,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_jemuran",
+   "asset": "struct_jemuran",
+   "folder": "Base Asset",
+   "object": "struct_jemuran",
+   "pos": [
+    13.5,
+    -33.4,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_peti",
+   "asset": "struct_peti",
+   "folder": "Base Asset",
+   "object": "struct_peti",
+   "pos": [
+    -4.4,
+    17.4,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    77.77
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_peti.001",
+   "asset": "struct_peti",
+   "folder": "Base Asset",
+   "object": "struct_peti",
+   "pos": [
+    -23.88,
+    -8.822,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    285.35
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_peti.002",
+   "asset": "struct_peti",
+   "folder": "Base Asset",
+   "object": "struct_peti",
+   "pos": [
+    15.4,
+    -28.6,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    290.83
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_bangku.001",
+   "asset": "struct_bangku",
+   "folder": "Base Asset",
+   "object": "struct_bangku",
+   "pos": [
+    -17.9,
+    -3.4,
+    0.79
+   ],
+   "rot_deg": [
+    0,
+    0,
+    107.65
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_bangku.002",
+   "asset": "struct_bangku",
+   "folder": "Base Asset",
+   "object": "struct_bangku",
+   "pos": [
+    -11.0,
+    2.9,
+    0.768
+   ],
+   "rot_deg": [
+    0,
+    0,
+    -27.03
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_bangku.003",
+   "asset": "struct_bangku",
+   "folder": "Base Asset",
+   "object": "struct_bangku",
+   "pos": [
+    40.0,
+    -30.0,
+    1.397
+   ],
+   "rot_deg": [
+    0,
+    0,
+    56.31
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_lampu_jalan",
+   "asset": "struct_lampu_jalan",
+   "folder": "Base Asset",
+   "object": "struct_lampu_jalan",
+   "pos": [
+    -13.818,
+    3.403,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_lampu_jalan.001",
+   "asset": "struct_lampu_jalan",
+   "folder": "Base Asset",
+   "object": "struct_lampu_jalan",
+   "pos": [
+    -13.474,
+    9.742,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_lampu_jalan.002",
+   "asset": "struct_lampu_jalan",
+   "folder": "Base Asset",
+   "object": "struct_lampu_jalan",
+   "pos": [
+    -3.229,
+    15.254,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_lampu_jalan.003",
+   "asset": "struct_lampu_jalan",
+   "folder": "Base Asset",
+   "object": "struct_lampu_jalan",
+   "pos": [
+    3.459,
+    17.992,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_lampu_jalan.004",
+   "asset": "struct_lampu_jalan",
+   "folder": "Base Asset",
+   "object": "struct_lampu_jalan",
+   "pos": [
+    -13.873,
+    -7.277,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_lampu_jalan.005",
+   "asset": "struct_lampu_jalan",
+   "folder": "Base Asset",
+   "object": "struct_lampu_jalan",
+   "pos": [
+    -12.884,
+    -14.703,
+    0.782
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_lampu_jalan.006",
+   "asset": "struct_lampu_jalan",
+   "folder": "Base Asset",
+   "object": "struct_lampu_jalan",
+   "pos": [
+    -8.395,
+    -18.607,
+    0.781
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_lampu_jalan.007",
+   "asset": "struct_lampu_jalan",
+   "folder": "Base Asset",
+   "object": "struct_lampu_jalan",
+   "pos": [
+    -0.13,
+    -20.855,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_lampu_jalan.008",
+   "asset": "struct_lampu_jalan",
+   "folder": "Base Asset",
+   "object": "struct_lampu_jalan",
+   "pos": [
+    7.322,
+    -21.286,
+    0.78
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_lampu_jalan.009",
+   "asset": "struct_lampu_jalan",
+   "folder": "Base Asset",
+   "object": "struct_lampu_jalan",
+   "pos": [
+    15.762,
+    -22.22,
+    0.769
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_lampu_jalan.010",
+   "asset": "struct_lampu_jalan",
+   "folder": "Base Asset",
+   "object": "struct_lampu_jalan",
+   "pos": [
+    22.066,
+    -28.838,
+    0.89
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_lampu_jalan.011",
+   "asset": "struct_lampu_jalan",
+   "folder": "Base Asset",
+   "object": "struct_lampu_jalan",
+   "pos": [
+    30.874,
+    -29.517,
+    0.86
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "struct_lampu_jalan.012",
+   "asset": "struct_lampu_jalan",
+   "folder": "Base Asset",
+   "object": "struct_lampu_jalan",
+   "pos": [
+    38.213,
+    -34.186,
+    1.245
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "collection": "Hiasan"
+  },
+  {
+   "name": "veg_palem",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    28.958,
+    10.077,
+    0.991
+   ],
+   "rot_deg": [
+    0,
+    0,
+    262.71
+   ],
+   "scale": [
+    0.887,
+    0.887,
+    0.887
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.001",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    22.937,
+    7.004,
+    0.404
+   ],
+   "rot_deg": [
+    0,
+    0,
+    16.63
+   ],
+   "scale": [
+    1.063,
+    1.063,
+    1.063
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.002",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    11.143,
+    14.028,
+    0.571
+   ],
+   "rot_deg": [
+    0,
+    0,
+    169.6
+   ],
+   "scale": [
+    1.09,
+    1.09,
+    1.09
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.003",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    -4.008,
+    7.641,
+    0.734
+   ],
+   "rot_deg": [
+    0,
+    0,
+    130.98
+   ],
+   "scale": [
+    0.91,
+    0.91,
+    0.91
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.004",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    -10.871,
+    -8.825,
+    0.839
+   ],
+   "rot_deg": [
+    0,
+    0,
+    262.27
+   ],
+   "scale": [
+    0.885,
+    0.885,
+    0.885
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.005",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    -9.723,
+    5.503,
+    0.944
+   ],
+   "rot_deg": [
+    0,
+    0,
+    89.47
+   ],
+   "scale": [
+    0.927,
+    0.927,
+    0.927
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.006",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    -7.293,
+    -11.342,
+    0.709
+   ],
+   "rot_deg": [
+    0,
+    0,
+    163.8
+   ],
+   "scale": [
+    1.126,
+    1.126,
+    1.126
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.007",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    22.474,
+    -19.393,
+    0.545
+   ],
+   "rot_deg": [
+    0,
+    0,
+    78.84
+   ],
+   "scale": [
+    1.041,
+    1.041,
+    1.041
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.008",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    17.519,
+    11.26,
+    0.616
+   ],
+   "rot_deg": [
+    0,
+    0,
+    263.81
+   ],
+   "scale": [
+    0.98,
+    0.98,
+    0.98
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.009",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    14.284,
+    11.858,
+    0.264
+   ],
+   "rot_deg": [
+    0,
+    0,
+    162.69
+   ],
+   "scale": [
+    1.145,
+    1.145,
+    1.145
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.010",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    -5.251,
+    -14.169,
+    0.792
+   ],
+   "rot_deg": [
+    0,
+    0,
+    52.96
+   ],
+   "scale": [
+    0.955,
+    0.955,
+    0.955
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.011",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    14.618,
+    15.159,
+    0.952
+   ],
+   "rot_deg": [
+    0,
+    0,
+    216.12
+   ],
+   "scale": [
+    0.859,
+    0.859,
+    0.859
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.012",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    5.372,
+    -19.754,
+    0.726
+   ],
+   "rot_deg": [
+    0,
+    0,
+    135.14
+   ],
+   "scale": [
+    0.89,
+    0.89,
+    0.89
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.013",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    0.567,
+    -15.217,
+    0.738
+   ],
+   "rot_deg": [
+    0,
+    0,
+    99.92
+   ],
+   "scale": [
+    0.957,
+    0.957,
+    0.957
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.014",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    -1.783,
+    -12.396,
+    0.501
+   ],
+   "rot_deg": [
+    0,
+    0,
+    33.1
+   ],
+   "scale": [
+    1.064,
+    1.064,
+    1.064
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.015",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    3.861,
+    -16.058,
+    0.325
+   ],
+   "rot_deg": [
+    0,
+    0,
+    119.16
+   ],
+   "scale": [
+    0.956,
+    0.956,
+    0.956
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.016",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    6.827,
+    13.685,
+    0.41
+   ],
+   "rot_deg": [
+    0,
+    0,
+    308.96
+   ],
+   "scale": [
+    0.99,
+    0.99,
+    0.99
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.017",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    24.494,
+    -22.089,
+    1.047
+   ],
+   "rot_deg": [
+    0,
+    0,
+    275.15
+   ],
+   "scale": [
+    1.07,
+    1.07,
+    1.07
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.018",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    21.748,
+    10.167,
+    0.785
+   ],
+   "rot_deg": [
+    0,
+    0,
+    238.56
+   ],
+   "scale": [
+    1.023,
+    1.023,
+    1.023
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.019",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    27.468,
+    -20.063,
+    0.722
+   ],
+   "rot_deg": [
+    0,
+    0,
+    296.23
+   ],
+   "scale": [
+    0.938,
+    0.938,
+    0.938
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.020",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    26.261,
+    7.039,
+    0.491
+   ],
+   "rot_deg": [
+    0,
+    0,
+    184.82
+   ],
+   "scale": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.021",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    19.972,
+    -21.743,
+    0.768
+   ],
+   "rot_deg": [
+    0,
+    0,
+    166.86
+   ],
+   "scale": [
+    1.112,
+    1.112,
+    1.112
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.022",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    16.535,
+    -20.82,
+    0.56
+   ],
+   "rot_deg": [
+    0,
+    0,
+    299.2
+   ],
+   "scale": [
+    0.865,
+    0.865,
+    0.865
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_palem.023",
+   "asset": "veg_palem",
+   "folder": "Base Asset",
+   "object": "veg_palem",
+   "pos": [
+    1.724,
+    -18.828,
+    0.762
+   ],
+   "rot_deg": [
+    0,
+    0,
+    27.5
+   ],
+   "scale": [
+    1.017,
+    1.017,
+    1.017
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    0.068,
+    18.232,
+    0.837
+   ],
+   "rot_deg": [
+    0,
+    0,
+    101.01
+   ],
+   "scale": [
+    0.763,
+    0.763,
+    0.763
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -0.757,
+    21.973,
+    1.423
+   ],
+   "rot_deg": [
+    0,
+    0,
+    312.21
+   ],
+   "scale": [
+    0.818,
+    0.818,
+    0.818
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.001",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -37.765,
+    -20.564,
+    4.777
+   ],
+   "rot_deg": [
+    0,
+    0,
+    201.26
+   ],
+   "scale": [
+    0.962,
+    0.962,
+    0.962
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.002",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -37.786,
+    16.279,
+    5.92
+   ],
+   "rot_deg": [
+    0,
+    0,
+    301.55
+   ],
+   "scale": [
+    0.986,
+    0.986,
+    0.986
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.003",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    24.83,
+    19.663,
+    1.759
+   ],
+   "rot_deg": [
+    0,
+    0,
+    232.23
+   ],
+   "scale": [
+    0.754,
+    0.754,
+    0.754
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.001",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -34.476,
+    -12.935,
+    3.971
+   ],
+   "rot_deg": [
+    0,
+    0,
+    66.39
+   ],
+   "scale": [
+    0.812,
+    0.812,
+    0.812
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.002",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -3.484,
+    -18.085,
+    0.762
+   ],
+   "rot_deg": [
+    0,
+    0,
+    171.9
+   ],
+   "scale": [
+    1.121,
+    1.121,
+    1.121
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.003",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    13.435,
+    32.776,
+    3.855
+   ],
+   "rot_deg": [
+    0,
+    0,
+    288.73
+   ],
+   "scale": [
+    1.063,
+    1.063,
+    1.063
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.004",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -40.645,
+    -10.297,
+    3.241
+   ],
+   "rot_deg": [
+    0,
+    0,
+    88.47
+   ],
+   "scale": [
+    1.118,
+    1.118,
+    1.118
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.005",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -25.96,
+    1.282,
+    4.049
+   ],
+   "rot_deg": [
+    0,
+    0,
+    204.54
+   ],
+   "scale": [
+    0.885,
+    0.885,
+    0.885
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.004",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -35.908,
+    29.309,
+    6.237
+   ],
+   "rot_deg": [
+    0,
+    0,
+    266.74
+   ],
+   "scale": [
+    1.055,
+    1.055,
+    1.055
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.006",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    28.496,
+    19.017,
+    1.894
+   ],
+   "rot_deg": [
+    0,
+    0,
+    218.74
+   ],
+   "scale": [
+    0.871,
+    0.871,
+    0.871
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.007",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -38.942,
+    -5.285,
+    3.06
+   ],
+   "rot_deg": [
+    0,
+    0,
+    111.1
+   ],
+   "scale": [
+    1.014,
+    1.014,
+    1.014
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.005",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    3.068,
+    38.708,
+    2.872
+   ],
+   "rot_deg": [
+    0,
+    0,
+    168.54
+   ],
+   "scale": [
+    0.972,
+    0.972,
+    0.972
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.008",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    29.029,
+    22.666,
+    2.346
+   ],
+   "rot_deg": [
+    0,
+    0,
+    251.73
+   ],
+   "scale": [
+    0.946,
+    0.946,
+    0.946
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.006",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -39.845,
+    -26.853,
+    4.13
+   ],
+   "rot_deg": [
+    0,
+    0,
+    44.08
+   ],
+   "scale": [
+    1.233,
+    1.233,
+    1.233
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.009",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -2.694,
+    20.817,
+    0.794
+   ],
+   "rot_deg": [
+    0,
+    0,
+    7.28
+   ],
+   "scale": [
+    0.773,
+    0.773,
+    0.773
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.007",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -25.094,
+    -30.841,
+    3.115
+   ],
+   "rot_deg": [
+    0,
+    0,
+    231.65
+   ],
+   "scale": [
+    1.009,
+    1.009,
+    1.009
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.008",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -21.799,
+    25.451,
+    8.109
+   ],
+   "rot_deg": [
+    0,
+    0,
+    192.76
+   ],
+   "scale": [
+    1.016,
+    1.016,
+    1.016
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.010",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    4.305,
+    32.585,
+    2.984
+   ],
+   "rot_deg": [
+    0,
+    0,
+    67.28
+   ],
+   "scale": [
+    1.195,
+    1.195,
+    1.195
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.011",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -23.937,
+    30.544,
+    7.071
+   ],
+   "rot_deg": [
+    0,
+    0,
+    336.47
+   ],
+   "scale": [
+    0.874,
+    0.874,
+    0.874
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.012",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -21.908,
+    20.949,
+    8.733
+   ],
+   "rot_deg": [
+    0,
+    0,
+    220.61
+   ],
+   "scale": [
+    1.122,
+    1.122,
+    1.122
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.009",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -9.316,
+    -14.948,
+    0.826
+   ],
+   "rot_deg": [
+    0,
+    0,
+    121.49
+   ],
+   "scale": [
+    0.76,
+    0.76,
+    0.76
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.013",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -27.039,
+    -20.096,
+    4.499
+   ],
+   "rot_deg": [
+    0,
+    0,
+    132.88
+   ],
+   "scale": [
+    1.22,
+    1.22,
+    1.22
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.010",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -6.638,
+    -37.166,
+    2.269
+   ],
+   "rot_deg": [
+    0,
+    0,
+    343.34
+   ],
+   "scale": [
+    0.793,
+    0.793,
+    0.793
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.011",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    4.052,
+    -39.865,
+    2.26
+   ],
+   "rot_deg": [
+    0,
+    0,
+    52.67
+   ],
+   "scale": [
+    1.114,
+    1.114,
+    1.114
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.014",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    19.466,
+    15.576,
+    0.972
+   ],
+   "rot_deg": [
+    0,
+    0,
+    216.36
+   ],
+   "scale": [
+    1.068,
+    1.068,
+    1.068
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.015",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -16.484,
+    -28.634,
+    0.888
+   ],
+   "rot_deg": [
+    0,
+    0,
+    28.12
+   ],
+   "scale": [
+    0.982,
+    0.982,
+    0.982
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.016",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -24.876,
+    -25.122,
+    3.82
+   ],
+   "rot_deg": [
+    0,
+    0,
+    134.8
+   ],
+   "scale": [
+    1.06,
+    1.06,
+    1.06
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.012",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -33.463,
+    5.072,
+    4.709
+   ],
+   "rot_deg": [
+    0,
+    0,
+    156.03
+   ],
+   "scale": [
+    1.179,
+    1.179,
+    1.179
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.017",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -21.684,
+    32.425,
+    6.172
+   ],
+   "rot_deg": [
+    0,
+    0,
+    236.36
+   ],
+   "scale": [
+    1.157,
+    1.157,
+    1.157
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.018",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -43.796,
+    23.464,
+    4.655
+   ],
+   "rot_deg": [
+    0,
+    0,
+    199.98
+   ],
+   "scale": [
+    1.136,
+    1.136,
+    1.136
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.019",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -19.559,
+    42.606,
+    3.2
+   ],
+   "rot_deg": [
+    0,
+    0,
+    22.07
+   ],
+   "scale": [
+    0.969,
+    0.969,
+    0.969
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.020",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -39.377,
+    -15.96,
+    4.09
+   ],
+   "rot_deg": [
+    0,
+    0,
+    101.4
+   ],
+   "scale": [
+    1.162,
+    1.162,
+    1.162
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.021",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    27.343,
+    -23.118,
+    1.442
+   ],
+   "rot_deg": [
+    0,
+    0,
+    180.48
+   ],
+   "scale": [
+    1.084,
+    1.084,
+    1.084
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.013",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -42.774,
+    20.126,
+    5.085
+   ],
+   "rot_deg": [
+    0,
+    0,
+    72.03
+   ],
+   "scale": [
+    1.225,
+    1.225,
+    1.225
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.022",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -29.681,
+    3.248,
+    4.511
+   ],
+   "rot_deg": [
+    0,
+    0,
+    328.54
+   ],
+   "scale": [
+    0.776,
+    0.776,
+    0.776
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.023",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -18.392,
+    27.705,
+    6.745
+   ],
+   "rot_deg": [
+    0,
+    0,
+    243.89
+   ],
+   "scale": [
+    1.25,
+    1.25,
+    1.25
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.024",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    7.183,
+    34.106,
+    3.628
+   ],
+   "rot_deg": [
+    0,
+    0,
+    129.32
+   ],
+   "scale": [
+    1.003,
+    1.003,
+    1.003
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.025",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -17.939,
+    -22.175,
+    1.59
+   ],
+   "rot_deg": [
+    0,
+    0,
+    127.64
+   ],
+   "scale": [
+    0.86,
+    0.86,
+    0.86
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.026",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -43.644,
+    -14.817,
+    3.024
+   ],
+   "rot_deg": [
+    0,
+    0,
+    343.15
+   ],
+   "scale": [
+    0.962,
+    0.962,
+    0.962
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.027",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -2.132,
+    -15.612,
+    0.773
+   ],
+   "rot_deg": [
+    0,
+    0,
+    317.42
+   ],
+   "scale": [
+    1.144,
+    1.144,
+    1.144
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.028",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -29.452,
+    -28.45,
+    4.336
+   ],
+   "rot_deg": [
+    0,
+    0,
+    185.7
+   ],
+   "scale": [
+    0.854,
+    0.854,
+    0.854
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.014",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    31.653,
+    22.783,
+    2.333
+   ],
+   "rot_deg": [
+    0,
+    0,
+    67.78
+   ],
+   "scale": [
+    1.216,
+    1.216,
+    1.216
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.029",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -8.77,
+    -34.593,
+    1.891
+   ],
+   "rot_deg": [
+    0,
+    0,
+    162.62
+   ],
+   "scale": [
+    0.981,
+    0.981,
+    0.981
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.015",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -17.836,
+    -19.31,
+    1.64
+   ],
+   "rot_deg": [
+    0,
+    0,
+    65.44
+   ],
+   "scale": [
+    0.804,
+    0.804,
+    0.804
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.016",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -2.964,
+    -30.669,
+    0.95
+   ],
+   "rot_deg": [
+    0,
+    0,
+    110.63
+   ],
+   "scale": [
+    0.843,
+    0.843,
+    0.843
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.017",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    16.931,
+    15.77,
+    1.005
+   ],
+   "rot_deg": [
+    0,
+    0,
+    126.09
+   ],
+   "scale": [
+    1.201,
+    1.201,
+    1.201
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.030",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -35.112,
+    3.278,
+    4.109
+   ],
+   "rot_deg": [
+    0,
+    0,
+    243.1
+   ],
+   "scale": [
+    0.991,
+    0.991,
+    0.991
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.031",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -35.566,
+    -1.407,
+    3.38
+   ],
+   "rot_deg": [
+    0,
+    0,
+    158.73
+   ],
+   "scale": [
+    0.988,
+    0.988,
+    0.988
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.032",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -36.023,
+    -15.869,
+    4.484
+   ],
+   "rot_deg": [
+    0,
+    0,
+    8.07
+   ],
+   "scale": [
+    1.14,
+    1.14,
+    1.14
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.033",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    11.709,
+    36.597,
+    3.998
+   ],
+   "rot_deg": [
+    0,
+    0,
+    71.87
+   ],
+   "scale": [
+    0.877,
+    0.877,
+    0.877
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.034",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -1.975,
+    35.623,
+    2.805
+   ],
+   "rot_deg": [
+    0,
+    0,
+    11.09
+   ],
+   "scale": [
+    1.102,
+    1.102,
+    1.102
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.035",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -30.03,
+    6.065,
+    5.3
+   ],
+   "rot_deg": [
+    0,
+    0,
+    88.26
+   ],
+   "scale": [
+    0.917,
+    0.917,
+    0.917
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.018",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -50.208,
+    -2.974,
+    2.428
+   ],
+   "rot_deg": [
+    0,
+    0,
+    337.1
+   ],
+   "scale": [
+    1.247,
+    1.247,
+    1.247
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.036",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    14.929,
+    17.447,
+    0.851
+   ],
+   "rot_deg": [
+    0,
+    0,
+    108.24
+   ],
+   "scale": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.037",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -18.963,
+    23.082,
+    7.643
+   ],
+   "rot_deg": [
+    0,
+    0,
+    226.27
+   ],
+   "scale": [
+    0.916,
+    0.916,
+    0.916
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.019",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -30.456,
+    -18.866,
+    4.943
+   ],
+   "rot_deg": [
+    0,
+    0,
+    219.37
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.038",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -39.456,
+    14.361,
+    5.5
+   ],
+   "rot_deg": [
+    0,
+    0,
+    151.92
+   ],
+   "scale": [
+    1.046,
+    1.046,
+    1.046
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.020",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    1.942,
+    36.249,
+    3.005
+   ],
+   "rot_deg": [
+    0,
+    0,
+    63.79
+   ],
+   "scale": [
+    1.047,
+    1.047,
+    1.047
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.039",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -15.824,
+    26.563,
+    6.215
+   ],
+   "rot_deg": [
+    0,
+    0,
+    242.43
+   ],
+   "scale": [
+    0.872,
+    0.872,
+    0.872
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.021",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -5.973,
+    -17.319,
+    0.763
+   ],
+   "rot_deg": [
+    0,
+    0,
+    60.74
+   ],
+   "scale": [
+    1.122,
+    1.122,
+    1.122
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.040",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -22.078,
+    -17.252,
+    0.79
+   ],
+   "rot_deg": [
+    0,
+    0,
+    43.19
+   ],
+   "scale": [
+    0.974,
+    0.974,
+    0.974
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.041",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -11.727,
+    -32.262,
+    0.891
+   ],
+   "rot_deg": [
+    0,
+    0,
+    11.63
+   ],
+   "scale": [
+    1.035,
+    1.035,
+    1.035
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.022",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -5.666,
+    -31.247,
+    0.814
+   ],
+   "rot_deg": [
+    0,
+    0,
+    104.4
+   ],
+   "scale": [
+    1.021,
+    1.021,
+    1.021
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.042",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -22.683,
+    34.776,
+    5.524
+   ],
+   "rot_deg": [
+    0,
+    0,
+    219.65
+   ],
+   "scale": [
+    1.054,
+    1.054,
+    1.054
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.043",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -26.78,
+    3.837,
+    4.473
+   ],
+   "rot_deg": [
+    0,
+    0,
+    132.04
+   ],
+   "scale": [
+    0.96,
+    0.96,
+    0.96
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.044",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -36.081,
+    0.933,
+    3.617
+   ],
+   "rot_deg": [
+    0,
+    0,
+    87.89
+   ],
+   "scale": [
+    1.074,
+    1.074,
+    1.074
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.045",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    1.557,
+    24.052,
+    0.799
+   ],
+   "rot_deg": [
+    0,
+    0,
+    270.39
+   ],
+   "scale": [
+    0.959,
+    0.959,
+    0.959
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.023",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -22.946,
+    -22.601,
+    3.382
+   ],
+   "rot_deg": [
+    0,
+    0,
+    337.68
+   ],
+   "scale": [
+    0.918,
+    0.918,
+    0.918
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.046",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -43.788,
+    -12.025,
+    3.043
+   ],
+   "rot_deg": [
+    0,
+    0,
+    181.47
+   ],
+   "scale": [
+    1.195,
+    1.195,
+    1.195
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.047",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -5.295,
+    -39.619,
+    2.26
+   ],
+   "rot_deg": [
+    0,
+    0,
+    171.71
+   ],
+   "scale": [
+    1.238,
+    1.238,
+    1.238
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.048",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -8.816,
+    31.569,
+    3.736
+   ],
+   "rot_deg": [
+    0,
+    0,
+    213.84
+   ],
+   "scale": [
+    0.784,
+    0.784,
+    0.784
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.024",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -30.647,
+    -31.343,
+    3.877
+   ],
+   "rot_deg": [
+    0,
+    0,
+    229.06
+   ],
+   "scale": [
+    1.099,
+    1.099,
+    1.099
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.049",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -12.68,
+    34.915,
+    3.917
+   ],
+   "rot_deg": [
+    0,
+    0,
+    267.04
+   ],
+   "scale": [
+    1.079,
+    1.079,
+    1.079
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.050",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    32.266,
+    -25.786,
+    2.104
+   ],
+   "rot_deg": [
+    0,
+    0,
+    249.86
+   ],
+   "scale": [
+    0.838,
+    0.838,
+    0.838
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.051",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    21.266,
+    22.9,
+    2.362
+   ],
+   "rot_deg": [
+    0,
+    0,
+    12.87
+   ],
+   "scale": [
+    0.898,
+    0.898,
+    0.898
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.052",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -38.236,
+    -24.266,
+    4.651
+   ],
+   "rot_deg": [
+    0,
+    0,
+    29.93
+   ],
+   "scale": [
+    1.126,
+    1.126,
+    1.126
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.025",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    25.107,
+    -24.597,
+    1.0
+   ],
+   "rot_deg": [
+    0,
+    0,
+    344.92
+   ],
+   "scale": [
+    0.958,
+    0.958,
+    0.958
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.026",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    20.547,
+    18.296,
+    1.338
+   ],
+   "rot_deg": [
+    0,
+    0,
+    277.54
+   ],
+   "scale": [
+    1.215,
+    1.215,
+    1.215
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.027",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -25.228,
+    27.989,
+    7.991
+   ],
+   "rot_deg": [
+    0,
+    0,
+    255.84
+   ],
+   "scale": [
+    1.029,
+    1.029,
+    1.029
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.053",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -27.351,
+    -29.537,
+    3.882
+   ],
+   "rot_deg": [
+    0,
+    0,
+    348.5
+   ],
+   "scale": [
+    1.159,
+    1.159,
+    1.159
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.054",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -1.759,
+    26.095,
+    2.797
+   ],
+   "rot_deg": [
+    0,
+    0,
+    70.08
+   ],
+   "scale": [
+    0.832,
+    0.832,
+    0.832
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.028",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -3.095,
+    33.046,
+    3.05
+   ],
+   "rot_deg": [
+    0,
+    0,
+    20.55
+   ],
+   "scale": [
+    1.03,
+    1.03,
+    1.03
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.029",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    24.693,
+    15.557,
+    1.128
+   ],
+   "rot_deg": [
+    0,
+    0,
+    74.15
+   ],
+   "scale": [
+    1.108,
+    1.108,
+    1.108
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.055",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    2.472,
+    20.074,
+    0.771
+   ],
+   "rot_deg": [
+    0,
+    0,
+    102.03
+   ],
+   "scale": [
+    0.778,
+    0.778,
+    0.778
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.056",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    4.951,
+    35.707,
+    3.348
+   ],
+   "rot_deg": [
+    0,
+    0,
+    169.22
+   ],
+   "scale": [
+    1.128,
+    1.128,
+    1.128
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.057",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -27.563,
+    -24.122,
+    4.631
+   ],
+   "rot_deg": [
+    0,
+    0,
+    3.31
+   ],
+   "scale": [
+    1.135,
+    1.135,
+    1.135
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.058",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -44.425,
+    -9.655,
+    2.842
+   ],
+   "rot_deg": [
+    0,
+    0,
+    146.97
+   ],
+   "scale": [
+    0.774,
+    0.774,
+    0.774
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.059",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -38.904,
+    23.771,
+    6.304
+   ],
+   "rot_deg": [
+    0,
+    0,
+    189.64
+   ],
+   "scale": [
+    1.026,
+    1.026,
+    1.026
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.030",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    14.505,
+    35.676,
+    3.673
+   ],
+   "rot_deg": [
+    0,
+    0,
+    163.42
+   ],
+   "scale": [
+    0.763,
+    0.763,
+    0.763
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.060",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    18.12,
+    19.913,
+    1.377
+   ],
+   "rot_deg": [
+    0,
+    0,
+    185.88
+   ],
+   "scale": [
+    1.061,
+    1.061,
+    1.061
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.061",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -23.791,
+    37.551,
+    4.643
+   ],
+   "rot_deg": [
+    0,
+    0,
+    44.86
+   ],
+   "scale": [
+    0.888,
+    0.888,
+    0.888
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.031",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -33.27,
+    9.199,
+    5.914
+   ],
+   "rot_deg": [
+    0,
+    0,
+    155.66
+   ],
+   "scale": [
+    0.829,
+    0.829,
+    0.829
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.062",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    15.86,
+    31.622,
+    3.519
+   ],
+   "rot_deg": [
+    0,
+    0,
+    73.69
+   ],
+   "scale": [
+    1.055,
+    1.055,
+    1.055
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.032",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -19.852,
+    29.397,
+    6.719
+   ],
+   "rot_deg": [
+    0,
+    0,
+    326.51
+   ],
+   "scale": [
+    0.968,
+    0.968,
+    0.968
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.063",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -38.571,
+    19.334,
+    6.487
+   ],
+   "rot_deg": [
+    0,
+    0,
+    81.52
+   ],
+   "scale": [
+    1.135,
+    1.135,
+    1.135
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.064",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -35.522,
+    -22.417,
+    5.107
+   ],
+   "rot_deg": [
+    0,
+    0,
+    92.69
+   ],
+   "scale": [
+    0.964,
+    0.964,
+    0.964
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.065",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -5.532,
+    27.393,
+    3.429
+   ],
+   "rot_deg": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": [
+    0.841,
+    0.841,
+    0.841
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.033",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -39.667,
+    21.315,
+    6.138
+   ],
+   "rot_deg": [
+    0,
+    0,
+    79.97
+   ],
+   "scale": [
+    0.893,
+    0.893,
+    0.893
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.066",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -39.771,
+    6.937,
+    3.979
+   ],
+   "rot_deg": [
+    0,
+    0,
+    276.63
+   ],
+   "scale": [
+    0.82,
+    0.82,
+    0.82
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.067",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -36.07,
+    12.048,
+    5.833
+   ],
+   "rot_deg": [
+    0,
+    0,
+    333.04
+   ],
+   "scale": [
+    0.974,
+    0.974,
+    0.974
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.034",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -26.917,
+    -26.297,
+    4.302
+   ],
+   "rot_deg": [
+    0,
+    0,
+    203.12
+   ],
+   "scale": [
+    1.012,
+    1.012,
+    1.012
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.068",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -12.922,
+    7.985,
+    0.761
+   ],
+   "rot_deg": [
+    0,
+    0,
+    147.37
+   ],
+   "scale": [
+    0.913,
+    0.913,
+    0.913
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.069",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -34.046,
+    -18.493,
+    4.992
+   ],
+   "rot_deg": [
+    0,
+    0,
+    204.12
+   ],
+   "scale": [
+    0.762,
+    0.762,
+    0.762
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.070",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -37.781,
+    -8.254,
+    3.275
+   ],
+   "rot_deg": [
+    0,
+    0,
+    119.27
+   ],
+   "scale": [
+    1.175,
+    1.175,
+    1.175
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.071",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    9.348,
+    40.255,
+    3.274
+   ],
+   "rot_deg": [
+    0,
+    0,
+    255.95
+   ],
+   "scale": [
+    1.182,
+    1.182,
+    1.182
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.072",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    34.305,
+    26.545,
+    2.313
+   ],
+   "rot_deg": [
+    0,
+    0,
+    320.32
+   ],
+   "scale": [
+    1.195,
+    1.195,
+    1.195
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.073",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -32.943,
+    -32.406,
+    3.535
+   ],
+   "rot_deg": [
+    0,
+    0,
+    99.48
+   ],
+   "scale": [
+    1.209,
+    1.209,
+    1.209
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.074",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -38.244,
+    1.886,
+    3.546
+   ],
+   "rot_deg": [
+    0,
+    0,
+    56.61
+   ],
+   "scale": [
+    1.244,
+    1.244,
+    1.244
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.075",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    21.376,
+    20.363,
+    1.768
+   ],
+   "rot_deg": [
+    0,
+    0,
+    182.36
+   ],
+   "scale": [
+    0.896,
+    0.896,
+    0.896
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.076",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -0.931,
+    28.788,
+    2.964
+   ],
+   "rot_deg": [
+    0,
+    0,
+    296.93
+   ],
+   "scale": [
+    0.756,
+    0.756,
+    0.756
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.077",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -8.395,
+    -32.181,
+    0.766
+   ],
+   "rot_deg": [
+    0,
+    0,
+    331.08
+   ],
+   "scale": [
+    1.113,
+    1.113,
+    1.113
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.078",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -33.761,
+    -26.85,
+    4.776
+   ],
+   "rot_deg": [
+    0,
+    0,
+    268.83
+   ],
+   "scale": [
+    0.808,
+    0.808,
+    0.808
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.079",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -37.446,
+    5.368,
+    4.251
+   ],
+   "rot_deg": [
+    0,
+    0,
+    201.8
+   ],
+   "scale": [
+    1.165,
+    1.165,
+    1.165
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.080",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -16.263,
+    -24.386,
+    0.765
+   ],
+   "rot_deg": [
+    0,
+    0,
+    132.94
+   ],
+   "scale": [
+    1.048,
+    1.048,
+    1.048
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.081",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -6.839,
+    34.808,
+    3.098
+   ],
+   "rot_deg": [
+    0,
+    0,
+    265.72
+   ],
+   "scale": [
+    0.875,
+    0.875,
+    0.875
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.082",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    23.509,
+    -34.644,
+    2.257
+   ],
+   "rot_deg": [
+    0,
+    0,
+    254.7
+   ],
+   "scale": [
+    0.842,
+    0.842,
+    0.842
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.083",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -28.754,
+    26.333,
+    8.65
+   ],
+   "rot_deg": [
+    0,
+    0,
+    278.93
+   ],
+   "scale": [
+    1.009,
+    1.009,
+    1.009
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.084",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -14.541,
+    32.558,
+    4.73
+   ],
+   "rot_deg": [
+    0,
+    0,
+    121.98
+   ],
+   "scale": [
+    1.059,
+    1.059,
+    1.059
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.085",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    27.155,
+    14.684,
+    1.216
+   ],
+   "rot_deg": [
+    0,
+    0,
+    93.05
+   ],
+   "scale": [
+    0.939,
+    0.939,
+    0.939
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.035",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -11.618,
+    -13.144,
+    0.792
+   ],
+   "rot_deg": [
+    0,
+    0,
+    188.99
+   ],
+   "scale": [
+    1.012,
+    1.012,
+    1.012
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.086",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -14.117,
+    14.862,
+    0.817
+   ],
+   "rot_deg": [
+    0,
+    0,
+    105.6
+   ],
+   "scale": [
+    0.966,
+    0.966,
+    0.966
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.087",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -2.091,
+    -39.205,
+    2.261
+   ],
+   "rot_deg": [
+    0,
+    0,
+    268.75
+   ],
+   "scale": [
+    0.869,
+    0.869,
+    0.869
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.088",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    35.938,
+    -28.361,
+    1.399
+   ],
+   "rot_deg": [
+    0,
+    0,
+    217.55
+   ],
+   "scale": [
+    0.862,
+    0.862,
+    0.862
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.036",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -39.215,
+    3.98,
+    3.751
+   ],
+   "rot_deg": [
+    0,
+    0,
+    158.9
+   ],
+   "scale": [
+    1.177,
+    1.177,
+    1.177
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.089",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -18.329,
+    20.632,
+    7.529
+   ],
+   "rot_deg": [
+    0,
+    0,
+    323.73
+   ],
+   "scale": [
+    0.754,
+    0.754,
+    0.754
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.037",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -24.245,
+    24.792,
+    8.916
+   ],
+   "rot_deg": [
+    0,
+    0,
+    163.32
+   ],
+   "scale": [
+    0.78,
+    0.78,
+    0.78
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.038",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    12.576,
+    16.178,
+    0.824
+   ],
+   "rot_deg": [
+    0,
+    0,
+    254.25
+   ],
+   "scale": [
+    0.881,
+    0.881,
+    0.881
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.039",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -26.288,
+    -14.765,
+    0.865
+   ],
+   "rot_deg": [
+    0,
+    0,
+    124.64
+   ],
+   "scale": [
+    0.975,
+    0.975,
+    0.975
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.040",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -36.106,
+    -11.238,
+    3.73
+   ],
+   "rot_deg": [
+    0,
+    0,
+    341.21
+   ],
+   "scale": [
+    1.067,
+    1.067,
+    1.067
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.041",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    6.33,
+    -36.171,
+    0.859
+   ],
+   "rot_deg": [
+    0,
+    0,
+    339.8
+   ],
+   "scale": [
+    1.108,
+    1.108,
+    1.108
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.090",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -51.143,
+    -5.302,
+    2.395
+   ],
+   "rot_deg": [
+    0,
+    0,
+    195.25
+   ],
+   "scale": [
+    1.159,
+    1.159,
+    1.159
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.042",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -24.457,
+    -28.429,
+    3.422
+   ],
+   "rot_deg": [
+    0,
+    0,
+    216.66
+   ],
+   "scale": [
+    0.777,
+    0.777,
+    0.777
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.091",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -30.63,
+    27.522,
+    8.139
+   ],
+   "rot_deg": [
+    0,
+    0,
+    256.6
+   ],
+   "scale": [
+    0.801,
+    0.801,
+    0.801
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.043",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    2.327,
+    26.955,
+    0.895
+   ],
+   "rot_deg": [
+    0,
+    0,
+    265.39
+   ],
+   "scale": [
+    0.992,
+    0.992,
+    0.992
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.092",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -47.867,
+    -3.491,
+    2.532
+   ],
+   "rot_deg": [
+    0,
+    0,
+    103.44
+   ],
+   "scale": [
+    0.973,
+    0.973,
+    0.973
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.093",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -15.112,
+    38.302,
+    3.678
+   ],
+   "rot_deg": [
+    0,
+    0,
+    152.17
+   ],
+   "scale": [
+    0.819,
+    0.819,
+    0.819
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.094",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    4.41,
+    -34.352,
+    0.81
+   ],
+   "rot_deg": [
+    0,
+    0,
+    169.18
+   ],
+   "scale": [
+    0.773,
+    0.773,
+    0.773
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.095",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -24.726,
+    32.735,
+    6.257
+   ],
+   "rot_deg": [
+    0,
+    0,
+    179.43
+   ],
+   "scale": [
+    1.248,
+    1.248,
+    1.248
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.096",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    30.066,
+    -24.496,
+    1.888
+   ],
+   "rot_deg": [
+    0,
+    0,
+    224.13
+   ],
+   "scale": [
+    0.938,
+    0.938,
+    0.938
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.044",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -21.065,
+    3.462,
+    0.761
+   ],
+   "rot_deg": [
+    0,
+    0,
+    229.31
+   ],
+   "scale": [
+    0.891,
+    0.891,
+    0.891
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.097",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -4.481,
+    -33.532,
+    1.823
+   ],
+   "rot_deg": [
+    0,
+    0,
+    30.93
+   ],
+   "scale": [
+    0.851,
+    0.851,
+    0.851
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.045",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -29.33,
+    -25.751,
+    4.733
+   ],
+   "rot_deg": [
+    0,
+    0,
+    303.07
+   ],
+   "scale": [
+    1.047,
+    1.047,
+    1.047
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.098",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -40.243,
+    17.618,
+    5.801
+   ],
+   "rot_deg": [
+    0,
+    0,
+    299.02
+   ],
+   "scale": [
+    0.906,
+    0.906,
+    0.906
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.099",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    24.876,
+    24.236,
+    2.446
+   ],
+   "rot_deg": [
+    0,
+    0,
+    157.4
+   ],
+   "scale": [
+    1.206,
+    1.206,
+    1.206
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.100",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -15.695,
+    -22.032,
+    0.847
+   ],
+   "rot_deg": [
+    0,
+    0,
+    119.79
+   ],
+   "scale": [
+    1.032,
+    1.032,
+    1.032
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.046",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    -22.348,
+    1.005,
+    2.634
+   ],
+   "rot_deg": [
+    0,
+    0,
+    48.9
+   ],
+   "scale": [
+    1.217,
+    1.217,
+    1.217
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_01.101",
+   "asset": "veg_pohon_01",
+   "folder": "Base Asset",
+   "object": "veg_pohon_01",
+   "pos": [
+    -19.99,
+    35.67,
+    4.947
+   ],
+   "rot_deg": [
+    0,
+    0,
+    267.95
+   ],
+   "scale": [
+    1.234,
+    1.234,
+    1.234
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "veg_pohon_02.047",
+   "asset": "veg_pohon_02",
+   "folder": "Base Asset",
+   "object": "veg_pohon_02",
+   "pos": [
+    26.337,
+    17.826,
+    1.558
+   ],
+   "rot_deg": [
+    0,
+    0,
+    255.24
+   ],
+   "scale": [
+    0.982,
+    0.982,
+    0.982
+   ],
+   "collection": "Tanaman"
+  },
+  {
+   "name": "map_batu_03",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    -49.404,
+    -40.075,
+    -1.732
+   ],
+   "rot_deg": [
+    0,
+    0,
+    190.37
+   ],
+   "scale": [
+    0.58,
+    0.58,
+    0.58
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    41.518,
+    28.618,
+    -1.228
+   ],
+   "rot_deg": [
+    0,
+    0,
+    83.62
+   ],
+   "scale": [
+    0.476,
+    0.476,
+    0.476
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    52.458,
+    -30.636,
+    -0.868
+   ],
+   "rot_deg": [
+    0,
+    0,
+    246.25
+   ],
+   "scale": [
+    0.56,
+    0.56,
+    0.56
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.001",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    -48.961,
+    12.607,
+    -1.34
+   ],
+   "rot_deg": [
+    0,
+    0,
+    226.53
+   ],
+   "scale": [
+    0.594,
+    0.594,
+    0.594
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.001",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    -57.602,
+    -6.735,
+    -1.023
+   ],
+   "rot_deg": [
+    0,
+    0,
+    183.89
+   ],
+   "scale": [
+    0.813,
+    0.813,
+    0.813
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.002",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    32.168,
+    31.157,
+    -0.71
+   ],
+   "rot_deg": [
+    0,
+    0,
+    253.75
+   ],
+   "scale": [
+    0.698,
+    0.698,
+    0.698
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.003",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    -31.658,
+    -40.69,
+    -1.469
+   ],
+   "rot_deg": [
+    0,
+    0,
+    195.01
+   ],
+   "scale": [
+    0.515,
+    0.515,
+    0.515
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.004",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    -37.423,
+    -38.137,
+    -0.999
+   ],
+   "rot_deg": [
+    0,
+    0,
+    88.87
+   ],
+   "scale": [
+    0.549,
+    0.549,
+    0.549
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.002",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    19.584,
+    -48.939,
+    -1.668
+   ],
+   "rot_deg": [
+    0,
+    0,
+    38.96
+   ],
+   "scale": [
+    0.648,
+    0.648,
+    0.648
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.003",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    -9.595,
+    -44.733,
+    -1.131
+   ],
+   "rot_deg": [
+    0,
+    0,
+    309.42
+   ],
+   "scale": [
+    0.729,
+    0.729,
+    0.729
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.004",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    -51.853,
+    17.676,
+    -0.977
+   ],
+   "rot_deg": [
+    0,
+    0,
+    109.7
+   ],
+   "scale": [
+    0.835,
+    0.835,
+    0.835
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.005",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    49.491,
+    -39.953,
+    -1.23
+   ],
+   "rot_deg": [
+    0,
+    0,
+    237.56
+   ],
+   "scale": [
+    0.934,
+    0.934,
+    0.934
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.001",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    -53.887,
+    -32.259,
+    -1.332
+   ],
+   "rot_deg": [
+    0,
+    0,
+    228.69
+   ],
+   "scale": [
+    0.917,
+    0.917,
+    0.917
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.005",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    -61.768,
+    24.0,
+    -0.738
+   ],
+   "rot_deg": [
+    0,
+    0,
+    163.37
+   ],
+   "scale": [
+    0.547,
+    0.547,
+    0.547
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.006",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    34.275,
+    -37.188,
+    -1.154
+   ],
+   "rot_deg": [
+    0,
+    0,
+    23.87
+   ],
+   "scale": [
+    0.459,
+    0.459,
+    0.459
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.002",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    -55.398,
+    19.181,
+    -1.029
+   ],
+   "rot_deg": [
+    0,
+    0,
+    287.85
+   ],
+   "scale": [
+    0.816,
+    0.816,
+    0.816
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.007",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    -34.648,
+    36.197,
+    -0.861
+   ],
+   "rot_deg": [
+    0,
+    0,
+    329.82
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.008",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    -26.013,
+    -39.359,
+    -1.365
+   ],
+   "rot_deg": [
+    0,
+    0,
+    31.84
+   ],
+   "scale": [
+    0.703,
+    0.703,
+    0.703
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.009",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    52.314,
+    -12.774,
+    -1.618
+   ],
+   "rot_deg": [
+    0,
+    0,
+    39.83
+   ],
+   "scale": [
+    0.791,
+    0.791,
+    0.791
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.003",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    -58.537,
+    -4.267,
+    -1.163
+   ],
+   "rot_deg": [
+    0,
+    0,
+    150.56
+   ],
+   "scale": [
+    0.933,
+    0.933,
+    0.933
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.006",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    -26.495,
+    47.896,
+    -1.626
+   ],
+   "rot_deg": [
+    0,
+    0,
+    314.13
+   ],
+   "scale": [
+    0.89,
+    0.89,
+    0.89
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.010",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    43.261,
+    38.677,
+    -1.216
+   ],
+   "rot_deg": [
+    0,
+    0,
+    305.32
+   ],
+   "scale": [
+    0.474,
+    0.474,
+    0.474
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.004",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    -41.755,
+    35.322,
+    -0.551
+   ],
+   "rot_deg": [
+    0,
+    0,
+    330.67
+   ],
+   "scale": [
+    0.652,
+    0.652,
+    0.652
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.011",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    -22.506,
+    47.22,
+    -0.6
+   ],
+   "rot_deg": [
+    0,
+    0,
+    203.44
+   ],
+   "scale": [
+    0.949,
+    0.949,
+    0.949
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.007",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    2.444,
+    -48.919,
+    -1.552
+   ],
+   "rot_deg": [
+    0,
+    0,
+    283.46
+   ],
+   "scale": [
+    0.821,
+    0.821,
+    0.821
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.012",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    39.155,
+    19.12,
+    -1.209
+   ],
+   "rot_deg": [
+    0,
+    0,
+    268.9
+   ],
+   "scale": [
+    0.865,
+    0.865,
+    0.865
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.005",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    6.445,
+    -47.64,
+    -1.431
+   ],
+   "rot_deg": [
+    0,
+    0,
+    241.77
+   ],
+   "scale": [
+    0.507,
+    0.507,
+    0.507
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.006",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    -6.721,
+    42.225,
+    -1.244
+   ],
+   "rot_deg": [
+    0,
+    0,
+    209.94
+   ],
+   "scale": [
+    0.842,
+    0.842,
+    0.842
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.007",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    4.229,
+    47.015,
+    -0.661
+   ],
+   "rot_deg": [
+    0,
+    0,
+    36.51
+   ],
+   "scale": [
+    0.841,
+    0.841,
+    0.841
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.008",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    -53.311,
+    30.742,
+    -1.628
+   ],
+   "rot_deg": [
+    0,
+    0,
+    215.1
+   ],
+   "scale": [
+    0.563,
+    0.563,
+    0.563
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.008",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    19.909,
+    -39.817,
+    -0.626
+   ],
+   "rot_deg": [
+    0,
+    0,
+    117.5
+   ],
+   "scale": [
+    0.517,
+    0.517,
+    0.517
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.009",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    -50.779,
+    -33.497,
+    -1.552
+   ],
+   "rot_deg": [
+    0,
+    0,
+    202.86
+   ],
+   "scale": [
+    0.544,
+    0.544,
+    0.544
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.009",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    47.0,
+    39.982,
+    -0.672
+   ],
+   "rot_deg": [
+    0,
+    0,
+    84.89
+   ],
+   "scale": [
+    0.836,
+    0.836,
+    0.836
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.013",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    -47.616,
+    -19.992,
+    -1.208
+   ],
+   "rot_deg": [
+    0,
+    0,
+    157.42
+   ],
+   "scale": [
+    0.503,
+    0.503,
+    0.503
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.014",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    20.695,
+    38.642,
+    -1.157
+   ],
+   "rot_deg": [
+    0,
+    0,
+    244.48
+   ],
+   "scale": [
+    0.854,
+    0.854,
+    0.854
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.015",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    34.141,
+    -19.444,
+    -1.224
+   ],
+   "rot_deg": [
+    0,
+    0,
+    73.83
+   ],
+   "scale": [
+    0.604,
+    0.604,
+    0.604
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.010",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    -44.528,
+    34.121,
+    -0.761
+   ],
+   "rot_deg": [
+    0,
+    0,
+    74.81
+   ],
+   "scale": [
+    0.747,
+    0.747,
+    0.747
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.010",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    53.086,
+    -38.374,
+    -1.149
+   ],
+   "rot_deg": [
+    0,
+    0,
+    31.93
+   ],
+   "scale": [
+    0.876,
+    0.876,
+    0.876
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.011",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    47.122,
+    -27.057,
+    -1.014
+   ],
+   "rot_deg": [
+    0,
+    0,
+    35.37
+   ],
+   "scale": [
+    0.893,
+    0.893,
+    0.893
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.016",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    53.124,
+    36.083,
+    -1.367
+   ],
+   "rot_deg": [
+    0,
+    0,
+    263.12
+   ],
+   "scale": [
+    0.508,
+    0.508,
+    0.508
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.017",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    16.869,
+    -40.26,
+    -1.156
+   ],
+   "rot_deg": [
+    0,
+    0,
+    292.69
+   ],
+   "scale": [
+    0.589,
+    0.589,
+    0.589
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.011",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    -58.63,
+    -1.024,
+    -1.548
+   ],
+   "rot_deg": [
+    0,
+    0,
+    223.36
+   ],
+   "scale": [
+    0.77,
+    0.77,
+    0.77
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.012",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    -58.077,
+    18.082,
+    -1.29
+   ],
+   "rot_deg": [
+    0,
+    0,
+    135.08
+   ],
+   "scale": [
+    0.542,
+    0.542,
+    0.542
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.013",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    17.175,
+    46.572,
+    -1.752
+   ],
+   "rot_deg": [
+    0,
+    0,
+    177.16
+   ],
+   "scale": [
+    0.624,
+    0.624,
+    0.624
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.012",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    44.134,
+    -43.187,
+    -1.745
+   ],
+   "rot_deg": [
+    0,
+    0,
+    114.03
+   ],
+   "scale": [
+    0.908,
+    0.908,
+    0.908
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.013",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    -13.302,
+    -42.508,
+    -1.496
+   ],
+   "rot_deg": [
+    0,
+    0,
+    261.48
+   ],
+   "scale": [
+    0.626,
+    0.626,
+    0.626
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.014",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    40.642,
+    32.54,
+    -1.539
+   ],
+   "rot_deg": [
+    0,
+    0,
+    58.24
+   ],
+   "scale": [
+    0.749,
+    0.749,
+    0.749
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.018",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    13.779,
+    -38.646,
+    -0.676
+   ],
+   "rot_deg": [
+    0,
+    0,
+    136.56
+   ],
+   "scale": [
+    0.541,
+    0.541,
+    0.541
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.019",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    -28.821,
+    45.115,
+    -1.307
+   ],
+   "rot_deg": [
+    0,
+    0,
+    1.01
+   ],
+   "scale": [
+    0.495,
+    0.495,
+    0.495
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.015",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    35.448,
+    34.266,
+    -1.564
+   ],
+   "rot_deg": [
+    0,
+    0,
+    276.89
+   ],
+   "scale": [
+    0.616,
+    0.616,
+    0.616
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.020",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    1.75,
+    48.284,
+    -1.35
+   ],
+   "rot_deg": [
+    0,
+    0,
+    121.67
+   ],
+   "scale": [
+    0.79,
+    0.79,
+    0.79
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_02.021",
+   "asset": "map_batu_02",
+   "folder": "Map Asset",
+   "object": "map_batu_02",
+   "pos": [
+    34.184,
+    16.62,
+    -0.599
+   ],
+   "rot_deg": [
+    0,
+    0,
+    201.9
+   ],
+   "scale": [
+    0.589,
+    0.589,
+    0.589
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.014",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    7.351,
+    -44.671,
+    -0.839
+   ],
+   "rot_deg": [
+    0,
+    0,
+    203.14
+   ],
+   "scale": [
+    0.606,
+    0.606,
+    0.606
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_03.016",
+   "asset": "map_batu_03",
+   "folder": "Map Asset",
+   "object": "map_batu_03",
+   "pos": [
+    -17.839,
+    -36.325,
+    -1.24
+   ],
+   "rot_deg": [
+    0,
+    0,
+    240.27
+   ],
+   "scale": [
+    0.825,
+    0.825,
+    0.825
+   ],
+   "collection": "Batu"
+  },
+  {
+   "name": "map_batu_01.015",
+   "asset": "map_batu_01",
+   "folder": "Map Asset",
+   "object": "map_batu_01",
+   "pos": [
+    -61.126,
+    -39.244,
+    -1.627
+   ],
+   "rot_deg": [
+    0,
+    0,
+    292.21
+   ],
+   "scale": [
+    0.923,
+    0.923,
+    0.923
+   ],
+   "collection": "Batu"
+  }
+ ],
+ "spawns": [
+  {
+   "id": "spawn_player",
+   "type": "player",
+   "pos": [
+    -13.5,
+    -2.0,
+    0.85
+   ],
+   "rot_z_deg": 90.0
+  },
+  {
+   "id": "spawn_voss",
+   "type": "npc",
+   "pos": [
+    9.121,
+    24.81,
+    0.82
+   ],
+   "rot_z_deg": -14.0
+  },
+  {
+   "id": "trigger_naik_feri",
+   "type": "ferry",
+   "pos": [
+    9.1,
+    -3.4,
+    0.85
+   ],
+   "rot_z_deg": 180.0
+  },
+  {
+   "id": "mg_range",
+   "type": "minigame",
+   "pos": [
+    10.0,
+    -5.5,
+    0.83
+   ],
+   "rot_z_deg": 90.0
+  },
+  {
+   "id": "mg_fishing_reel",
+   "type": "mark",
+   "pos": [
+    -4.75,
+    -2.02,
+    1.68
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_fishing",
+   "type": "minigame",
+   "pos": [
+    -4.0,
+    -1.05,
+    0.83
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_fishing_water",
+   "type": "mark",
+   "pos": [
+    -4.0,
+    -4.0,
+    0.0
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_sort",
+   "type": "minigame",
+   "pos": [
+    -16.354,
+    -12.304,
+    0.83
+   ],
+   "rot_z_deg": -84.4
+  },
+  {
+   "id": "mg_sort_item",
+   "type": "mark",
+   "pos": [
+    -17.26,
+    -12.393,
+    1.7
+   ],
+   "rot_z_deg": 95.6
+  },
+  {
+   "id": "mg_garden_0",
+   "type": "minigame",
+   "pos": [
+    -2.5,
+    -24.85,
+    0.83
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_garden_0_soil",
+   "type": "mark",
+   "pos": [
+    -2.5,
+    -25.8,
+    0.997
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_garden_1",
+   "type": "minigame",
+   "pos": [
+    -0.5,
+    -24.85,
+    0.831
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_garden_1_soil",
+   "type": "mark",
+   "pos": [
+    -0.5,
+    -25.8,
+    1.021
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_garden_2",
+   "type": "minigame",
+   "pos": [
+    1.5,
+    -24.85,
+    0.83
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_garden_2_soil",
+   "type": "mark",
+   "pos": [
+    1.5,
+    -25.8,
+    0.995
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_garden_3",
+   "type": "minigame",
+   "pos": [
+    -2.5,
+    -26.85,
+    0.83
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_garden_3_soil",
+   "type": "mark",
+   "pos": [
+    -2.5,
+    -27.8,
+    1.017
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_garden_4",
+   "type": "minigame",
+   "pos": [
+    -0.5,
+    -26.85,
+    0.985
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_garden_4_soil",
+   "type": "mark",
+   "pos": [
+    -0.5,
+    -27.8,
+    1.079
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_garden_5",
+   "type": "minigame",
+   "pos": [
+    1.5,
+    -26.85,
+    0.888
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_garden_5_soil",
+   "type": "mark",
+   "pos": [
+    1.5,
+    -27.8,
+    1.031
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_nursery_0",
+   "type": "minigame",
+   "pos": [
+    -7.4,
+    10.35,
+    0.844
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_nursery_0_water",
+   "type": "mark",
+   "pos": [
+    -7.4,
+    9.3,
+    1.734
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_nursery_1",
+   "type": "minigame",
+   "pos": [
+    -5.6,
+    10.35,
+    0.879
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_nursery_1_water",
+   "type": "mark",
+   "pos": [
+    -5.6,
+    9.3,
+    1.642
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_nursery_2",
+   "type": "minigame",
+   "pos": [
+    -3.8,
+    10.55,
+    0.915
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_nursery_2_water",
+   "type": "mark",
+   "pos": [
+    -3.8,
+    9.5,
+    1.595
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_nursery_3",
+   "type": "minigame",
+   "pos": [
+    -2.0,
+    11.45,
+    0.833
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "mg_nursery_3_water",
+   "type": "mark",
+   "pos": [
+    -2.0,
+    10.4,
+    1.273
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "cove_0",
+   "type": "mark",
+   "pos": [
+    -6.0,
+    3.7,
+    -0.351
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "cove_1",
+   "type": "mark",
+   "pos": [
+    -4.6,
+    4.4,
+    -0.346
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "cove_2",
+   "type": "mark",
+   "pos": [
+    -3.2,
+    4.8,
+    -0.344
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "cove_3",
+   "type": "mark",
+   "pos": [
+    -2.0,
+    5.7,
+    -0.144
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "cove_4",
+   "type": "mark",
+   "pos": [
+    -0.9,
+    7.2,
+    -0.117
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "cove_5",
+   "type": "mark",
+   "pos": [
+    0.1,
+    8.9,
+    -0.062
+   ],
+   "rot_z_deg": 0.0
+  }
+ ],
+ "terminals": [
+  {
+   "id": "terminal_Peta",
+   "pos": [
+    -17.434,
+    9.233,
+    0.82
+   ],
+   "rot_z_deg": 64.5
+  },
+  {
+   "id": "terminal_Shop",
+   "pos": [
+    -6.95,
+    15.35,
+    0.82
+   ],
+   "rot_z_deg": 0.0
+  },
+  {
+   "id": "terminal_Jual",
+   "pos": [
+    -17.815,
+    -8.679,
+    0.82
+   ],
+   "rot_z_deg": 95.6
+  },
+  {
+   "id": "terminal_Upgrade",
+   "pos": [
+    -10.55,
+    -22.6,
+    0.82
+   ],
+   "rot_z_deg": 180.0
+  }
+ ]
+}

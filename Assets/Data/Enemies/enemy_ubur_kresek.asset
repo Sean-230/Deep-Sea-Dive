@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9149ef9b0f224d1db888b155c3e2a74, type: 3}
+  m_Name: enemy_ubur_kresek
+  m_EditorClassIdentifier: Assembly-CSharp::DeepSeaDive.Game.EnemyData
+  prefab: {fileID: 837162884867778179, guid: b619a4fe1e7a141fab7a1bfd25d92d5b, type: 3}
+  hp: 20
+  damage: 10
+  detectRange: 0
+  giveUpRange: 0
+  chaseSpeed: 0
+  patrolSpeed: 0.9
+  alertSeconds: 1
+  attackRange: 1.2
+  attackInterval: 2
+  healAfter: 10
+  radius: 0.3
+  stunSeconds: 30
+  alertSound: 
+  id: enemy_ubur_kresek
+  swimClip: melayang
+  alertClip: melayang
+  attackClip: sengat
+  stunClip: pingsan
+  chaseClip: 
+  chases: 0
+  floor: 0
+  immune: 0
+  patrolRadius: 4
+  leash: 999
+  lungeSpeed: 0
+  lungeRange: 4
+  strikeRange: 0

@@ -18,17 +18,19 @@ namespace DeepSeaDive.UI
 
         public Entry[] entries;
 
-        // A refill at the ferry rack costs 25 Credits, 15 once the compressor is owned (GDD 6.4, 6.5).
-        public int RefillPrice => Owns("Oxygen Compressor") ? 15 : 25;
+        // A refill at the ferry rack costs 25 Credits, 10 once the compressor is owned (GDD 6.4, 6.5).
+        public int RefillPrice => Owns("Oxygen Compressor") ? 10 : 25;
 
         public bool Owns(string name) => Array.Exists(entries, e => e.owned && e.name == name);
 
-        public void Refresh(int money)
+        // The Tutorial sells only the Oxygen Compressor (GDD 15.6); the other cards show as locked.
+        public void Refresh(int money, bool tutorial = false)
         {
             foreach (var e in entries)
             {
                 bool missing = e.requires >= 0 && !entries[e.requires].owned;
-                var state = e.owned ? CardState.Owned : missing ? CardState.Locked
+                bool locked = tutorial && e.name != "Oxygen Compressor";
+                var state = e.owned ? CardState.Owned : missing || locked ? CardState.Locked
                     : money < e.price ? CardState.NotEnough : CardState.Buy;
                 e.card.price.text = e.price + " " + UIStrings.Credits;
                 e.card.SetState(state, missing ? entries[e.requires].name : "");

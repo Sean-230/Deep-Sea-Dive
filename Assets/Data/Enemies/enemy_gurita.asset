@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9149ef9b0f224d1db888b155c3e2a74, type: 3}
+  m_Name: enemy_gurita
+  m_EditorClassIdentifier: Assembly-CSharp::DeepSeaDive.Game.EnemyData
+  prefab: {fileID: 1561502454878523125, guid: 70f43630088bb4a04ae29e4bd4b4a98b, type: 3}
+  hp: 175
+  damage: 35
+  detectRange: 6
+  giveUpRange: 15
+  chaseSpeed: 2.85
+  patrolSpeed: 0.5
+  alertSeconds: 1
+  attackRange: 2.4
+  attackInterval: 2
+  healAfter: 10
+  radius: 1.5
+  stunSeconds: 30
+  alertSound: 
+  id: enemy_gurita
+  swimClip: renang
+  alertClip: kejar
+  attackClip: sabet
+  stunClip: pingsan
+  chaseClip: kejar
+  chases: 1
+  floor: 0
+  immune: 0
+  patrolRadius: 3
+  leash: 999
+  lungeSpeed: 0
+  lungeRange: 4
+  strikeRange: 0

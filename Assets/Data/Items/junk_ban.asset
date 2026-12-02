@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63c8011c3511d493ea0ef6609104347b, type: 3}
+  m_Name: junk_ban
+  m_EditorClassIdentifier: Assembly-CSharp::DeepSeaDive.Game.ItemData
+  id: junk_ban
+  displayName: Old Tire
+  icon: {fileID: 21300000, guid: 3f4f8e2b9cc314e2198ccdf72a53c9dd, type: 3}
+  prefab: {fileID: 2757401335570969894, guid: e5c657f5fa44c46cba3fcbeff9c2cc81, type: 3}
+  junk: 1
+  twoHanded: 0
+  maxStack: 1
+  price: 30
+  rarity: 1
+  weight: 3
+  damage: 0
+  range: 0
+  cooldown: 0
+  stagger: 0
+  push: 0
+  handClip: 
+  swingSound: 

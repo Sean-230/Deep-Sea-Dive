@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34020512aa0d044cc8e70a100f03bef4, type: 3}
+  m_Name: GameData
+  m_EditorClassIdentifier: Assembly-CSharp::DeepSeaDive.Game.GameData
+  walkSpeed: 3
+  runFactor: 1.7
+  jumpHeight: 0.8
+  climbSpeed: 1.5
+  clinicHp: 20
+  bagCapacity: 20
+  netBagBonus: 10
+  fullBagFactor: 0.75
+  swimSpeed: 3
+  fastFactor: 1.5
+  fastOxygenFactor: 1.5
+  twoHandFactor: 0.75
+  finFactor: 1.2
+  interactRange: 2
+  cargoRadius: 2.2
+  tankSeconds: 300
+  basicTankSeconds: 345
+  hp: 100
+  basicHp: 125
+  noOxygenSeconds: 10
+  tankSwapSeconds: 2
+  safeZone: 10
+  hitImmunity: 1.5
+  swarmDamage: 10
+  swarmInterval: 1.5
+  swarmSpeedFactor: 1.2
+  swarmGrowth: 0.6
+  swarmStart: 5
+  swarmMax: 30
+  tutorialCredits: 500
+  startCredits: 100
+  quota: 450
+  travelSeconds: 7
+  fragmentSeconds: 4
+  rangeSeconds: 60
+  rangeReload: 1.2
+  boltSpeed: 25
+  plantGrowSeconds: 30
+  biteWindow: 1.6
+  sortRounds: 8
+  puffer: {fileID: 11400000, guid: ed419bace669e4d18adf4b02cdd48024, type: 2}
+  enemies:
+  - {fileID: 11400000, guid: ed419bace669e4d18adf4b02cdd48024, type: 2}
+  - {fileID: 11400000, guid: 43c2a8730dd624ff3918f7cce51762fa, type: 2}
+  - {fileID: 11400000, guid: f33d00d66fd6847adb57f1da63b756d7, type: 2}
+  - {fileID: 11400000, guid: c09ef473436c742e0975aad3af115465, type: 2}
+  - {fileID: 11400000, guid: ed95070cc618a4be290099ad57f4225e, type: 2}
+  - {fileID: 11400000, guid: 46b42f16f281a49188fcbe4866c2ef3a, type: 2}
+  - {fileID: 11400000, guid: 53525d7dd0fc144c8986f1e6277f6e42, type: 2}
+  - {fileID: 11400000, guid: cd3f2435303ca44649e02e6f9252a7cd, type: 2}
+  - {fileID: 11400000, guid: 391a619868e174296bc85a7525d664c3, type: 2}
+  - {fileID: 11400000, guid: f62bba0d3c32149539e166450a476e41, type: 2}
+  - {fileID: 11400000, guid: 69e1be6fd892a4993a882b9513d0d44b, type: 2}
+  - {fileID: 11400000, guid: afc5405206cd546358160803abfdd507, type: 2}
+  items:
+  - {fileID: 11400000, guid: 0454a2b9a2722491fb7f7ae47dfa549d, type: 2}
+  - {fileID: 11400000, guid: 8c93c8d135a8f4e36bcef63d3a43552f, type: 2}
+  - {fileID: 11400000, guid: bb40158204916481680c3ae7a36591a1, type: 2}
+  - {fileID: 11400000, guid: ef7b50132379d4b9aaedc2326589dc05, type: 2}
+  - {fileID: 11400000, guid: 9055630eefa66464eaa1ec3e0af931e1, type: 2}
+  - {fileID: 11400000, guid: 4aa2d98124a344abe9e2c22f713477b3, type: 2}
+  - {fileID: 11400000, guid: 5c5618a86c9c84b34a855064f4805027, type: 2}
+  - {fileID: 11400000, guid: 8db105d512b774750bbdc4684128ac62, type: 2}
+  - {fileID: 11400000, guid: f6f8a1b1a3d1a435c9ba8bbf980b4c79, type: 2}
+  - {fileID: 11400000, guid: 2ce6d5d4c3f0f414dba5f01ede46c9c2, type: 2}
+  - {fileID: 11400000, guid: f38af488f663b4d8b8e1f75c3576507d, type: 2}
+  - {fileID: 11400000, guid: 1e59506cdc80941ec95a7a361c37bf3b, type: 2}
+  - {fileID: 11400000, guid: 15b01a59fa6cb4ebaa26390402fd3716, type: 2}
+  - {fileID: 11400000, guid: 920b73fcfe4d342ebb124ed3d11773e3, type: 2}
+  - {fileID: 11400000, guid: 26bed61debeec4db2af6c9dc3f965f93, type: 2}
+  - {fileID: 11400000, guid: f4f959730588146f7858be12d0ae51d7, type: 2}
+  - {fileID: 11400000, guid: 712f69aa102f04e0abfa9f736108373f, type: 2}
+  - {fileID: 11400000, guid: 46b3ca3d064e8482dbc6707e9f8f885e, type: 2}
+  - {fileID: 11400000, guid: c02f0bd0e259f4dffaf79d090de604f7, type: 2}
+  - {fileID: 11400000, guid: 1b454d58a7b3c4f68a36d61ee8ad2add, type: 2}
+  baseIsland: {fileID: 2003404703660252177, guid: be43f4e0ab82a45d586a0b5bb6e8d41c, type: 3}
+  diveSite: {fileID: 4904875733118298508, guid: a8efd2b484ae24296b4b52d05ab9cd6a, type: 3}
+  hands: {fileID: 3500512354125281326, guid: 039344622f1e94ff7953dd66826abd88, type: 3}
+  mutantFish: {fileID: 8317092378664835438, guid: cf82620337c244ba38ff0a4ace613af9, type: 3}
+  diver: {fileID: 943946543994917328, guid: f0149cec82b87410fa0269c5903d3926, type: 3}
+  mapSites:
+  - {fileID: 4904875733118298508, guid: a8efd2b484ae24296b4b52d05ab9cd6a, type: 3}
+  - {fileID: 6752366004770574881, guid: 52d73bf71a6cf427983371178f91ef0d, type: 3}
+  - {fileID: 8724335630807875916, guid: 8d156780707e442b486e051a01a0b3e1, type: 3}
+  - {fileID: 1412381368507412660, guid: 75070bc0d58cd426a80676f95943deaf, type: 3}
+  lootModels:
+  - {fileID: 919132149155446097, guid: fb750c82d01e1471fbe99a1ecd394b72, type: 3}
+  - {fileID: 919132149155446097, guid: e21057568fa4f46bc9b8e8b349aa8b21, type: 3}
+  - {fileID: 919132149155446097, guid: 59b2f2c58ab294b2295ae9b925be693f, type: 3}
+  - {fileID: 919132149155446097, guid: 3574aba96b4934267a5b9257331678af, type: 3}

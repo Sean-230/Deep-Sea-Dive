@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9149ef9b0f224d1db888b155c3e2a74, type: 3}
+  m_Name: enemy_bulu_babi
+  m_EditorClassIdentifier: Assembly-CSharp::DeepSeaDive.Game.EnemyData
+  prefab: {fileID: 3598639620388440168, guid: dd33b41ef49ab40b0ad1a62b3c372e32, type: 3}
+  hp: 1
+  damage: 15
+  detectRange: 0
+  giveUpRange: 0
+  chaseSpeed: 0
+  patrolSpeed: 0
+  alertSeconds: 1
+  attackRange: 1.1
+  attackInterval: 2
+  healAfter: 10
+  radius: 0.2
+  stunSeconds: 30
+  alertSound: 
+  id: enemy_bulu_babi
+  swimClip: diam
+  alertClip: diam
+  attackClip: diam
+  stunClip: diam
+  chaseClip: 
+  chases: 0
+  floor: 1
+  immune: 1
+  patrolRadius: 0
+  leash: 999
+  lungeSpeed: 0
+  lungeRange: 4
+  strikeRange: 0

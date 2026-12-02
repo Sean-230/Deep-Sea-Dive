@@ -22,6 +22,11 @@ namespace DeepSeaDive.UI
         public const int AllFragments = 4;
         [NonSerialized] public bool quotaDue;       // day 3 is over: maps close, Submit Quota opens
         [NonSerialized] public float secondsLeft = 900;
+        // Set by game code. The Game scene walks the base in 3D, so its "base" is the HUD.
+        [NonSerialized] public UIScreenId baseScreen = UIScreenId.Base;
+        [NonSerialized] public bool confirmQuit = true;    // false while no day can be lost
+        [NonSerialized] public bool tutorial;              // shows Skip Tutorial in Pause
+        float shownAt;
 
         readonly List<UIScreenId> stack = new List<UIScreenId>();
         Dictionary<UIScreenId, GameObject> screens;
@@ -47,9 +52,10 @@ namespace DeepSeaDive.UI
         public void Show(UIScreenId id)
         {
             stack.Clear();
+            shownAt = Time.unscaledTime;
             // Story screens carry their own text, so a radio line does not follow the player there.
             if (id == UIScreenId.MainMenu || id == UIScreenId.Intro || id == UIScreenId.SignalLost || id == UIScreenId.GameOver
-                || id == UIScreenId.EndingRestoration || id == UIScreenId.EndingEarly) Radio.Hide();
+                || id == UIScreenId.EndingRestoration || id == UIScreenId.EndingEarly || id == UIScreenId.DaySummary) Radio.Hide();
             Open(id);
         }
 
@@ -58,7 +64,6 @@ namespace DeepSeaDive.UI
             if (stack.Count > 0 && Current == id) return;
             stack.Add(id);
             if (id == UIScreenId.Sell) View<SellView>().ShowFact(null);
-            if (id == UIScreenId.Shop) View<ShopView>().SetTab(0);
             Apply();
         }
 
@@ -94,7 +99,8 @@ namespace DeepSeaDive.UI
             var keys = Keyboard.current;
             if (keys == null) return;
             if (keys.escapeKey.wasPressedThisFrame) PressEscape();
-            else if (keys.spaceKey.wasPressedThisFrame) PressSpace();
+            // A Space still being pressed to swim up must not skip the screen that just appeared.
+            else if (keys.spaceKey.wasPressedThisFrame) { if (Time.unscaledTime - shownAt > 1) PressSpace(); }
             else if (keys.vKey.wasPressedThisFrame) PressCamera();
             else if (keys.mKey.wasPressedThisFrame) PressRadar();
         }
@@ -133,7 +139,7 @@ namespace DeepSeaDive.UI
 
         void EndStory()
         {
-            Show(UIScreenId.Base);
+            Show(baseScreen);
             Radio.Say(UIStrings.Voss, UIStrings.RadioWelcome);
         }
 
@@ -148,7 +154,7 @@ namespace DeepSeaDive.UI
                     StartStory();
                     break;
                 case UIAction.Tutorial:
-                    Show(UIScreenId.Base);      // the Tutorial itself is driven by game code (GDD 15.6)
+                    Show(baseScreen);           // the Tutorial itself is driven by game code (GDD 15.6)
                     Radio.Say("", UIStrings.TutorialCaption);
                     break;
                 case UIAction.ToggleRadar:
@@ -156,8 +162,9 @@ namespace DeepSeaDive.UI
                     break;
                 case UIAction.Continue:
                 case UIAction.SummaryContinue:
-                    Show(UIScreenId.Base);
+                    Show(baseScreen);
                     break;
+                case UIAction.SkipTutorial: StartStory(); break;
                 case UIAction.OpenScreen: Open((UIScreenId)arg); break;
                 case UIAction.ShowScreen: Show((UIScreenId)arg); break;
                 case UIAction.Back: Back(); break;
@@ -177,7 +184,7 @@ namespace DeepSeaDive.UI
                     break;
                 case UIAction.QuitToMenu:
                     // On an expedition quitting costs the day, so ask first (GDD 15.2).
-                    if (Root == UIScreenId.Hud)
+                    if (Root == UIScreenId.Hud && confirmQuit)
                     {
                         Ask(UIStrings.QuitConfirm, UIStrings.QuitToMenu, UIStrings.Resume, () =>
                         {
@@ -192,7 +199,6 @@ namespace DeepSeaDive.UI
                     Back();
                     View<ConfirmView>().Accept();
                     break;
-                case UIAction.ShopTab: View<ShopView>().SetTab(arg); break;
                 case UIAction.SelectMap: Travel(UIStrings.Maps[arg]); break;
                 case UIAction.SubmitQuota:
                     Ask(UIStrings.SubmitConfirm, UIStrings.SubmitQuota, "X",
@@ -205,13 +211,13 @@ namespace DeepSeaDive.UI
                         ActionRequested?.Invoke(UIAction.SpecialMission, 0);
                     });
                     return;
-                case UIAction.HeadBack: Show(UIScreenId.DaySummary); break;
                 case UIAction.MainMenu: Show(UIScreenId.MainMenu); break;
                 case UIAction.SellOne:
                 case UIAction.SellAll:
                 case UIAction.Buy:
                 case UIAction.BuyUpgrade:
                 case UIAction.UnlockMap:
+                case UIAction.HeadBack:     // the game opens the Day Summary only when the day really ends (GDD 15.6)
                 case UIAction.PreviewToggle:
                 case UIAction.PreviewHud:
                 case UIAction.PreviewRadio:
@@ -267,7 +273,7 @@ namespace DeepSeaDive.UI
         {
             foreach (var label in GetComponentsInChildren<UIValueLabel>(true)) label.Apply(this);
             View<ShopView>().Refresh(money);
-            View<UpgradeView>().Refresh(money);
+            View<UpgradeView>().Refresh(money, tutorial);
             View<MapView>().Refresh(this);
             foreach (var meter in GetComponentsInChildren<FragmentMeter>(true)) meter.Set(fragments);
         }

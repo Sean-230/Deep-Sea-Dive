@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9149ef9b0f224d1db888b155c3e2a74, type: 3}
+  m_Name: PlasticPuffer
+  m_EditorClassIdentifier: Assembly-CSharp::DeepSeaDive.Game.EnemyData
+  prefab: {fileID: 2988829664167569949, guid: df0e4204b7f7042238097bcace15937f, type: 3}
+  hp: 50
+  damage: 15
+  detectRange: 5
+  giveUpRange: 8
+  chaseSpeed: 1.8
+  patrolSpeed: 0.6
+  alertSeconds: 1
+  attackRange: 1.3
+  attackInterval: 2
+  healAfter: 10
+  radius: 0.4
+  stunSeconds: 30
+  alertSound: sfx_buntal_kembang
+  id: enemy_ikan_buntal
+  swimClip: renang
+  alertClip: mengembang
+  attackClip: serang
+  stunClip: pingsan
+  chaseClip: 
+  chases: 1
+  floor: 0
+  immune: 0
+  patrolRadius: 1.5
+  leash: 999
+  lungeSpeed: 0
+  lungeRange: 4
+  strikeRange: 0

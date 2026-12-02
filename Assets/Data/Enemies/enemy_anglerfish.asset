@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9149ef9b0f224d1db888b155c3e2a74, type: 3}
+  m_Name: enemy_anglerfish
+  m_EditorClassIdentifier: Assembly-CSharp::DeepSeaDive.Game.EnemyData
+  prefab: {fileID: 3498614033554316636, guid: dc1202338f15a434b96af1d56272d5c2, type: 3}
+  hp: 120
+  damage: 35
+  detectRange: 15
+  giveUpRange: 20
+  chaseSpeed: 2.7
+  patrolSpeed: 0.6
+  alertSeconds: 1
+  attackRange: 1.8
+  attackInterval: 2
+  healAfter: 10
+  radius: 0.9
+  stunSeconds: 30
+  alertSound: 
+  id: enemy_anglerfish
+  swimClip: renang
+  alertClip: kejar
+  attackClip: gigit
+  stunClip: pingsan
+  chaseClip: kejar
+  chases: 1
+  floor: 0
+  immune: 0
+  patrolRadius: 3
+  leash: 999
+  lungeSpeed: 0
+  lungeRange: 4
+  strikeRange: 0

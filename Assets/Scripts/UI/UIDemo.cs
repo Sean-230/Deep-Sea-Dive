@@ -84,6 +84,7 @@ namespace DeepSeaDive.UI
                     break;
                 case UIAction.HeadBack:
                     ui.View<SummaryView>().Set(hold, lost);
+                    ui.Show(UIScreenId.DaySummary);
                     break;
                 case UIAction.SummaryContinue:
                     if (ui.day >= 3) ui.SetDay(3, ui.cycle, true); else ui.SetDay(ui.day + 1, ui.cycle);

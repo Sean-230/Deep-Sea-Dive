@@ -25,7 +25,7 @@ public static class M0Setup
         ShaderUtil.allowAsyncCompilation = false;   // screenshots must not use placeholder shaders
         var assets = new[] {
             new Asset { name = "junk_kaleng", texture = "palet_utama", loops = null, size = 0.12f },
-            new Asset { name = "player_tangan", texture = "player_tangan", loops = new[] { "idle", "renang", "bawa_2tangan", "scooter" }, size = 0f },
+            new Asset { name = "player_tangan", texture = "player_tangan", loops = new[] { "idle", "renang", "bawa_2tangan", "scooter", "radar_tahan" }, size = 0f },
             new Asset { name = "enemy_ikan_buntal", texture = "enemy_ikan_buntal", loops = new[] { "renang", "pingsan" }, size = 0.8f } };
         AssetDatabase.Refresh();
         foreach (var a in assets) Import(a);
@@ -60,8 +60,10 @@ public static class M0Setup
             var matPath = Mats + n + ".mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
             if (mat == null) { mat = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(mat, matPath); }
-            mat.SetTexture("_BaseMap", tex); mat.SetColor("_BaseColor", Color.white); mat.SetFloat("_Smoothness", 0.3f); mat.SetFloat("_Metallic", 0f);
-            if (n.EndsWith("_nyala")) { mat.EnableKeyword("_EMISSION"); mat.SetTexture("_EmissionMap", tex); mat.SetColor("_EmissionColor", Color.white * 1.5f); mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive; }
+            // the wrist radar on the hands uses the shared palette, not the hand texture
+            var map = n.StartsWith("mat_player_radar") ? AssetDatabase.LoadAssetAtPath<Texture2D>(Textures + "palet_utama.png") : tex;
+            mat.SetTexture("_BaseMap", map); mat.SetColor("_BaseColor", Color.white); mat.SetFloat("_Smoothness", 0.3f); mat.SetFloat("_Metallic", 0f);
+            if (n.EndsWith("_nyala")) { mat.EnableKeyword("_EMISSION"); mat.SetTexture("_EmissionMap", map); mat.SetColor("_EmissionColor", Color.white * 1.5f); mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive; }
             EditorUtility.SetDirty(mat);
             mi.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), n), mat);
         }
@@ -96,11 +98,12 @@ public static class M0Setup
         var b = new Bounds(pts[0], Vector3.zero); foreach (var p in pts) b.Encapsulate(p); return b;
     }
 
-    static Vector3[] Pose(GameObject go)
+    // all skinned meshes: the hands also carry the radar, and many clips only move the right hand
+    static Vector3[] Pose(GameObject go) => go.GetComponentsInChildren<SkinnedMeshRenderer>().SelectMany(s =>
     {
-        var s = go.GetComponentInChildren<SkinnedMeshRenderer>(); var m = new Mesh(); s.BakeMesh(m, true);
-        return m.vertices.Select(v => s.transform.TransformPoint(v)).ToArray();
-    }
+        var m = new Mesh(); s.BakeMesh(m, true);
+        return m.vertices.Select(v => s.transform.TransformPoint(v));
+    }).ToArray();
 
     static void BuildScene(Asset[] assets)
     {
@@ -141,7 +144,7 @@ public static class M0Setup
                 go.name + " tekstur dan material URP: " + string.Join(", ", ms.Select(m => m == null ? "KOSONG" : m.name + "/" + (m.GetTexture("_BaseMap") ? m.GetTexture("_BaseMap").name : "tanpa tekstur"))));
         }
         // ---- animations: names, loop flags, and that each one really moves the mesh
-        foreach (var pair in new[] { (go: hands, n: "player_tangan", count: 12), (go: fish, n: "enemy_ikan_buntal", count: 4) })
+        foreach (var pair in new[] { (go: hands, n: "player_tangan", count: 14), (go: fish, n: "enemy_ikan_buntal", count: 4) })
         {
             var clips = AssetDatabase.LoadAllAssetsAtPath(Models + pair.n + ".fbx").OfType<AnimationClip>().Where(c => !c.name.StartsWith("__preview")).OrderBy(c => c.name).ToList();
             Check(clips.Count == pair.count, pair.n + " jumlah klip " + clips.Count + ": " + string.Join(", ", clips.Select(c => c.name + (c.isLooping ? "(loop)" : "") + " " + c.length.ToString("F2") + "s")));
