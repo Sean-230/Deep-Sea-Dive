@@ -47,10 +47,53 @@ namespace DeepSeaDive.Game
             sound.Play("sfx_tangga");
         }
 
+        // M at the helm opens the sea chart over the steering view; it shuts with the helm (E), Pause, the day or the dive.
+        bool mapOpen;
+        CanvasGroup hudCover;
+        public bool MapOpen => mapOpen && Steering;
+        public bool SignalSeen => signalShown;
+        public bool ChartUp => CurrentMode != Mode.Menu && CurrentMode != Mode.Story && Diving && (ui.Current == UIScreenId.FerryBoard || MapOpen);
+        public Vector3? ChartSignal => SignalSeen && Fragment && inventory.twoHanded != Fragment ? Fragment.transform.position : (Vector3?)null;
+        public Vector3? ChartHeart => Heart ? heartCenter : (Vector3?)null;
+
+        // Standing on the deck (not swimming or climbing, and inside the hull's outline).
+        public bool OnDeck
+        {
+            get
+            {
+                if (!World || !World.ferry || player.Swimming || player.Climbing) return false;
+                var local = World.ferry.InverseTransformPoint(player.transform.position);
+                return Mathf.Abs(local.x) < 3.6f && Mathf.Abs(local.z) < 8.2f;
+            }
+        }
+
+        public void ToggleMap()
+        {
+            if (Steering) mapOpen = !mapOpen;
+        }
+
+        void MapTick()
+        {
+            if (!Steering || !Diving || tutorial.Dead || ui.Current != UIScreenId.Hud) mapOpen = false;
+        }
+
+        // The chart needs the room: the expedition HUD steps aside while it is up.
+        void CoverHud(bool covered)
+        {
+            if (!hudCover)
+            {
+                hudCover = ui.Hud.GetComponent<CanvasGroup>();
+                if (!hudCover) hudCover = ui.Hud.gameObject.AddComponent<CanvasGroup>();
+            }
+            hudCover.alpha = covered ? 0 : 1;
+            hudCover.blocksRaycasts = !covered;
+        }
+
         public void LeaveHelm()
         {
             if (!Steering) return;
             Steering = false;
+            mapOpen = false;
             FerrySpeed = 0;
             player.gameObject.SetActive(true);
             var helm = Point(PointId.Helm);

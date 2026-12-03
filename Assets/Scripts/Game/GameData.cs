@@ -15,6 +15,11 @@ namespace DeepSeaDive.Game
         public int netBagBonus = 10;
         public float fullBagFactor = 0.75f;     // speed with a full bag
         public float swimSpeed = 3, fastFactor = 1.5f, fastOxygenFactor = 1.5f, twoHandFactor = 0.75f, finFactor = 1.2f;
+        [Header("Swimming feel (GDD 17.1)")]
+        public float swimUpK = 5, swimGlideK = 2.5f, swimTurnK = 6;     // how fast the swim follows the keys: speeding up, gliding, turning
+        public float swimHeldStop = 30;     // m/s slowed per second in a net
+        public float strokeSeconds = 1.1f, strokeSwing = 0.08f;     // the arm stroke: top speed swings by this fraction
+        public float bobHeight = 0.06f, bobSeconds = 2.5f;     // at rest the diver keeps its depth and bobs near the surface
         public float interactRange = 2, cargoRadius = 2.2f;
         [Header("Oxygen and HP (GDD 4.2, 6.4, 7.1)")]
         public float tankSeconds = 300;
@@ -37,7 +42,7 @@ namespace DeepSeaDive.Game
         public EnemyData puffer;
         public EnemyData[] enemies;         // every creature of the four maps, the puffer included
         public ItemData[] items;
-        public GameObject baseIsland, diveSite, hands, mutantFish, diver;     // diver: the body on deck in the sail-off shot
+        public GameObject baseIsland, diveSite, hands, mutantFish, heart, diver;     // diver: the body on deck in the sail-off shot
         public GameObject[] mapSites;       // the four dive maps in the order of the Map screen
         public GameObject[] lootModels;     // Trash Bin, Wooden Crate, Old Fridge, Small Container
 

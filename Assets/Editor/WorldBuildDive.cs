@@ -17,6 +17,14 @@ public static class WorldBuildDive
         for (int i = 0; i < Scenes.Length; i++) Build(i);
     }
 
+    // The dive maps alone, without importing every model again.
+    public static void Maps()
+    {
+        Build();
+        UnityEditor.AssetDatabase.SaveAssets();
+        Debug.Log("WORLD: maps done");
+    }
+
     static void Build(int map)
     {
         var data = M.Load(Scenes[map]);
@@ -114,6 +122,7 @@ public static class WorldBuildDive
         Physics.SyncTransforms();
         if (map == 0) TutorialSpots(points, env);
         WorldBuildMood.ForMap(root, world, map, data, env);
+        WorldBuildLife.ForMap(world, map, data, env);
         var mood = root.GetComponent<MapMood>();
         mood.chart = Chart(Names[map], world, ferry, halfExtent);
         mood.chartHalf = halfExtent;

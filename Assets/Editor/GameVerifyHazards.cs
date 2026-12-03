@@ -285,6 +285,7 @@ public static partial class GameVerify
             game.vitals.hp = game.vitals.maxHp;
             yield return HeadHome();
             yield return Button(UIStrings.HeadBack);
+            yield return AnswerHeadBack();
             yield return Button("Continue");
             yield return Seconds(1);
         }

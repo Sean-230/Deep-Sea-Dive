@@ -44,7 +44,7 @@ public static class WorldBuildMood
     {
         new Look { key = "teluk",      // Plastic Cove: a warm hazy afternoon, dirty but alive
             air = Air("#CDB79A", 40, 230, C(0.55f, 0.55f, 0.60f), C(1, 0.82f, 0.55f), 1.35f, 22, 200),
-            water = Air("#1F5C66", 3, 29, C(0.46f, 0.66f, 0.68f), C(0.78f, 0.97f, 0.88f), 1.55f, 62, 35),
+            water = Air("#1F6674", 5, 46, C(0.46f, 0.66f, 0.68f), C(0.78f, 0.97f, 0.88f), 1.55f, 62, 35),
             skyTop = Hex("#5E97B8"), skySun = C(1, 0.84f, 0.55f), cloud = C(0.97f, 0.89f, 0.76f), sunSize = 0.022f, glow = 0.9f, cover = 0.36f,
             sea = new[] { C(0.05f, 0.27f, 0.28f, 0.93f), C(0.66f, 0.62f, 0.52f, 0.97f), C(0.70f, 0.95f, 0.84f, 0.85f), C(0.10f, 0.34f, 0.38f, 0.95f) },
             above = new Grade { exposure = 0.05f, contrast = 12, saturation = 8, filter = C(1, 0.97f, 0.92f), bloom = 0.7f,
@@ -53,15 +53,15 @@ public static class WorldBuildMood
                 shadows = C(0.38f, 0.52f, 0.60f), highlights = C(0.60f, 0.57f, 0.45f), vignette = 0.3f } },
         new Look { key = "karang",     // Dead Reef: flat white overcast, all colour drained, silent
             air = Air("#CBD2D4", 30, 170, C(0.60f, 0.64f, 0.68f), C(0.86f, 0.90f, 0.95f), 0.7f, 48, 170),
-            water = Air("#46666F", 2, 21, C(0.60f, 0.68f, 0.72f), C(0.86f, 0.92f, 1), 0.85f, 70, 20),
+            water = Air("#42707E", 4, 40, C(0.56f, 0.68f, 0.74f), C(0.86f, 0.94f, 1), 1.05f, 70, 20),
             skyTop = Hex("#9DA8B0"), skySun = C(0.9f, 0.92f, 0.95f), cloud = C(0.87f, 0.89f, 0.9f), sunSize = 0.008f, glow = 0.18f, cover = 0.8f, drift = 0.004f,
             sea = new[] { C(0.20f, 0.29f, 0.32f, 0.94f), C(0.70f, 0.74f, 0.76f, 0.98f), C(0.78f, 0.86f, 0.88f, 0.85f), C(0.26f, 0.40f, 0.45f, 0.95f) },
             above = new Grade { contrast = 6, saturation = -45, filter = C(0.95f, 0.98f, 1), bloom = 0.35f, vignette = 0.24f },
-            below = new Grade { exposure = 0.05f, contrast = 12, saturation = -48, bloom = 0.5f, shadows = C(0.44f, 0.50f, 0.56f),
+            below = new Grade { exposure = 0.05f, contrast = 12, saturation = -8, bloom = 0.7f, shadows = C(0.44f, 0.50f, 0.56f),
                 highlights = C(0.52f, 0.54f, 0.56f), vignette = 0.3f, grain = 0.2f } },
         new Look { key = "kapal",      // Ship Graveyard: a storm at dusk, cold water, a few failing amber lamps
             air = Air("#353E4C", 22, 145, C(0.30f, 0.35f, 0.45f), C(0.62f, 0.70f, 0.92f), 0.45f, 18, 190),
-            water = Air("#0D303B", 2, 20, C(0.40f, 0.56f, 0.68f), C(0.60f, 0.80f, 0.95f), 0.8f, 75, 15),
+            water = Air("#0C2F45", 4, 37, C(0.40f, 0.56f, 0.68f), C(0.60f, 0.80f, 0.95f), 0.8f, 75, 15),
             skyTop = Hex("#0C1119"), skySun = C(0.95f, 0.50f, 0.26f), cloud = C(0.12f, 0.15f, 0.20f), sunSize = 0.004f, glow = 0.35f, cover = 0.78f, drift = 0.06f,
             sea = new[] { C(0.02f, 0.07f, 0.10f, 0.96f), C(0.20f, 0.25f, 0.32f, 0.98f), C(0.30f, 0.48f, 0.55f, 0.88f), C(0.03f, 0.13f, 0.17f, 0.97f) },
             above = new Grade { exposure = 0.1f, contrast = 20, saturation = -12, filter = C(0.9f, 0.95f, 1), bloom = 0.9f, threshold = 0.85f,
@@ -70,13 +70,13 @@ public static class WorldBuildMood
                 shadows = C(0.33f, 0.50f, 0.62f), highlights = C(0.68f, 0.50f, 0.34f), vignette = 0.36f, grain = 0.25f } },
         new Look { key = "palung",     // Waste Trench: night, green mist, the water itself looks sick
             air = Air("#0F2A1C", 15, 125, C(0.14f, 0.26f, 0.18f), C(0.52f, 1, 0.70f), 0.25f, 30, 195),
-            water = Air("#0A241B", 1.5f, 15, C(0.24f, 0.50f, 0.34f), C(0.45f, 0.90f, 0.62f), 0.45f, 80, 0),
+            water = Air("#08182C", 3, 34, C(0.27f, 0.40f, 0.60f), C(0.40f, 0.62f, 0.95f), 0.55f, 80, 0),
             skyTop = Hex("#010605"), skySun = C(0.62f, 1, 0.70f), cloud = C(0.04f, 0.12f, 0.06f), sunSize = 0.016f, glow = 0.35f, cover = 0.55f, drift = 0.02f,
             sea = new[] { C(0.01f, 0.05f, 0.03f, 0.97f), C(0.07f, 0.20f, 0.12f, 0.98f), C(0.18f, 0.42f, 0.24f, 0.9f), C(0.02f, 0.10f, 0.06f, 0.97f) },
             above = new Grade { exposure = 0.1f, contrast = 16, filter = C(0.9f, 1, 0.9f), bloom = 1.4f, threshold = 0.75f,
                 shadows = C(0.36f, 0.54f, 0.42f), highlights = C(0.56f, 0.66f, 0.40f), vignette = 0.38f, grain = 0.25f },
             below = new Grade { exposure = 0.45f, contrast = 12, bloom = 1.7f, threshold = 0.65f,
-                shadows = C(0.36f, 0.54f, 0.42f), highlights = C(0.55f, 0.68f, 0.38f), vignette = 0.42f, grain = 0.3f } },
+                shadows = C(0.40f, 0.44f, 0.60f), highlights = C(0.52f, 0.58f, 0.52f), vignette = 0.38f, grain = 0.3f } },
     };
 
     static readonly Look Island = new Look { key = "pulau",      // the station at dusk: warm lamps against a cool sky
@@ -338,6 +338,11 @@ public static class WorldBuildMood
         }
         system.Play();
     }
+
+    // Dark smoke rising from a vent.
+    public static void Smoke(Transform vent, Vector3 local) =>
+        Emit(vent, "Smoke", Mote("mat_mood_silt", 0, false), new Vector3(0.5f, 0.2f, 0.5f), 7, 6, 0.6f, 1.6f,
+            C(0.10f, 0.11f, 0.14f, 0.5f), C(0.30f, 0.18f, 0.14f, 0.35f), new Vector3(0.1f, 1.1f, 0.05f), 0.3f, offset: local);
 
     // A tileable net of bright lines, the light the waves throw on the sea floor.
     static Texture2D Caustics(string name, float floor)

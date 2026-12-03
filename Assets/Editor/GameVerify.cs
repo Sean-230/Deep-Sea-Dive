@@ -71,7 +71,10 @@ public static partial class GameVerify
                 {
                     if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) errors.Add(message + "\n" + stack);
                 };
-                work.Push(SessionState.GetBool(Flag + ".guide", false) ? GuideChecks()
+                work.Push(SessionState.GetBool(Flag + ".life", false) ? LifeChecks()
+                    : SessionState.GetBool(Flag + ".save", false) ? SaveChecks()
+                    : SessionState.GetBool(Flag + ".map", false) ? MapChecks()
+                    : SessionState.GetBool(Flag + ".guide", false) ? GuideChecks()
                     : SessionState.GetBool(Flag + ".cycle", false) ? CycleChecks()
                     : SessionState.GetBool(Flag + ".qol", false) ? QolChecks()
                     : SessionState.GetBool(Flag + ".moods", false) ? MoodChecks()
@@ -81,6 +84,8 @@ public static partial class GameVerify
                     : SessionState.GetBool(Flag + ".items", false) ? ItemChecks()
                     : SessionState.GetBool(Flag + ".base", false) ? BaseChecks()
                     : SessionState.GetBool(Flag + ".mini", false) ? MiniChecks()
+                    : SessionState.GetBool(Flag + ".swim", false) ? SwimChecks()
+                    : SessionState.GetBool(Flag + ".home", false) ? HomeChecks()
                     : SessionState.GetBool(Flag + ".combat", false) ? CombatChecks() : Checks());
             }
             Observe();
@@ -102,6 +107,8 @@ public static partial class GameVerify
         EditorApplication.update -= Tick;
         SessionState.EraseString(Flag);
         SessionState.EraseBool(Flag + ".mini");
+        SessionState.EraseBool(Flag + ".life");
+        SessionState.EraseBool(Flag + ".save");
         SessionState.EraseBool(Flag + ".moods");
         SessionState.EraseBool(Flag + ".qol");
         SessionState.EraseBool(Flag + ".cycle");
@@ -112,6 +119,9 @@ public static partial class GameVerify
         SessionState.EraseBool(Flag + ".items");
         SessionState.EraseBool(Flag + ".hazards");
         SessionState.EraseBool(Flag + ".combat");
+        SessionState.EraseBool(Flag + ".swim");
+        SessionState.EraseBool(Flag + ".map");
+        SessionState.EraseBool(Flag + ".home");
         if (prefs != null)
             for (int i = 0; i < prefs.Length; i++) PlayerPrefs.SetFloat(SettingsView.Keys[i], prefs[i]);
         PlayerPrefs.Save();
@@ -135,6 +145,8 @@ public static partial class GameVerify
     static void Observe()
     {
         if (!ui) return;
+        // Only RunSave is about the save; every other test plays as if there were none.
+        if (!SessionState.GetBool(Flag + ".save", false) && ui.HasSave) ui.SetHasSave(false);
         if (keepAlive && game.vitals.hp > 0) game.vitals.hp = 100;
         var hud = ui.Hud;
         if (hud.message.gameObject.activeInHierarchy) messages.Add(hud.message.Value);
@@ -608,11 +620,14 @@ public static partial class GameVerify
         yield return Seconds(1.5f);
         Hold();
         Check(game.player.EyePosition.y < game.World.waterY + 0.35f, "cannot swim out above the surface");
-        var p = game.player.transform.position;
         Hold(Key.LeftCtrl);
-        yield return Seconds(1);
+        yield return Seconds(1);        // the swim builds up speed first
+        var p = game.player.transform.position;
+        float since = Time.time;
+        yield return Seconds(0.5f);
+        float down = (p.y - game.player.transform.position.y) / (Time.time - since);
         Hold();
-        Check(p.y - game.player.transform.position.y > 2.4f, $"Ctrl swims down at 3 m/s ({p.y - game.player.transform.position.y:0.00})");
+        Check(down > 2.6f && down < 3.4f, $"Ctrl swims down at 3 m/s ({down:0.00})");
         air = game.vitals.oxygen;
         yield return Seconds(2);
         float calm = air - game.vitals.oxygen;
@@ -622,7 +637,7 @@ public static partial class GameVerify
         Hold(Key.LeftCtrl);
         yield return Seconds(1.2f);
         Hold(Key.LeftShift, Key.Space);
-        yield return Wait(3);
+        yield return Seconds(0.7f);     // turning round from the swim down
         air = game.vitals.oxygen;
         p = game.player.transform.position;
         float began = Time.time;
@@ -630,7 +645,7 @@ public static partial class GameVerify
         float took = Time.time - began;
         float rate = (air - game.vitals.oxygen) / (took / 300), speed = (game.player.transform.position.y - p.y) / took;
         Hold();
-        Check(rate > 1.45f && rate < 1.55f && speed > 4.3f && speed < 4.7f, $"Shift swims {speed:0.0} m/s and uses {rate:0.00}x oxygen");
+        Check(rate > 1.45f && rate < 1.55f && speed > 4.1f && speed < 4.9f, $"Shift swims {speed:0.0} m/s and uses {rate:0.00}x oxygen");
         Hold(Key.LeftCtrl);
         yield return Seconds(1);
         Hold();
@@ -740,6 +755,7 @@ public static partial class GameVerify
         yield return Use(PointId.ChartTable, UIStrings.ChartTable);
         yield return Press(Key.E);
         yield return Button(UIStrings.HeadBack);
+        yield return AnswerHeadBack();
         Check(ui.Current == UIScreenId.DaySummary && heard.Contains("sfx_tombol_pulang"), "Head Back: the day summary");
         yield return Shot("T13_summary");
         yield return Button("Continue");
@@ -1272,7 +1288,7 @@ public static partial class GameVerify
         yield return Press(Key.G);
         yield return AtStep(Step.T13, 3);
         ui.Do(UIAction.HeadBack);
-        yield return Wait(2);
+        yield return AnswerHeadBack();
         ui.Do(UIAction.SummaryContinue);
         yield return AtStep(Step.T14, 5);
         ui.Do(UIAction.SellAll);

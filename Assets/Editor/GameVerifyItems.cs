@@ -98,6 +98,7 @@ public static partial class GameVerify
         Note("day 2: the charges are back");
         yield return HeadHome();
         yield return Button(UIStrings.HeadBack);
+        yield return AnswerHeadBack();
         yield return Button("Continue");
         yield return Seconds(1);
         Check(game.batonUses == 8 && game.battery == 60 && game.spears == 0, $"a new day: {game.batonUses} charges, {game.battery} s of scooter battery, {game.spears} spears");
@@ -117,27 +118,31 @@ public static partial class GameVerify
         var p = game.player;
         p.Place(spot, Mathf.Atan2(outward.x, outward.z) * Mathf.Rad2Deg);
         yield return Wait(10);
-        var start = p.transform.position;
         Hold(Key.W);
-        yield return Seconds(2);
+        yield return Seconds(1);        // up to speed
+        var start = p.transform.position;
+        float since = Time.time;
+        yield return Seconds(1.1f);     // one whole arm stroke
+        float plain = Vector3.Distance(start, p.transform.position) / (Time.time - since);
         Hold();
-        float plain = Vector3.Distance(start, p.transform.position);
         yield return Wait(10);
         p.Place(spot, Mathf.Atan2(outward.x, outward.z) * Mathf.Rad2Deg);
         yield return Wait(10);
         yield return Press(Key.Digit2);
         Check(game.Holding("util_scooter") && p.Swimming, "the scooter is in hand while swimming");
-        start = p.transform.position;
         InputSystem.QueueStateEvent(mouse, new MouseState().WithButton(MouseButton.Left));
         Hold(Key.W);
         yield return Shot("items_scooter");
-        yield return Seconds(2);
+        yield return Seconds(0.5f);
+        start = p.transform.position;
+        since = Time.time;
+        yield return Seconds(1.1f);
+        float boosted = Vector3.Distance(start, p.transform.position) / (Time.time - since);
         Hold();
         InputSystem.QueueStateEvent(mouse, new MouseState());
         yield return Wait(4);
-        float boosted = Vector3.Distance(start, p.transform.position);
         float ratio = boosted / Mathf.Max(0.01f, plain);
-        Check(ratio >= 1.7f && ratio <= 2.3f, $"scooter: {boosted:F1} m in 2 s against {plain:F1} m on foot ({ratio:F2}x)");
+        Check(ratio >= 1.7f && ratio <= 2.3f, $"scooter: {boosted:F1} m/s against {plain:F1} m/s on foot ({ratio:F2}x)");
         Check(game.battery > 56 && game.battery < 59.5f, $"the scooter battery runs while held: {game.battery:F1} s left");
         yield return Press(Key.Digit1);
 

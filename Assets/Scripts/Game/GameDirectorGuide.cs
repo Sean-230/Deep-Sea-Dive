@@ -79,7 +79,9 @@ namespace DeepSeaDive.Game
                 if (step < 16) return RunGoal();
                 return UIStrings.GoalSignal;
             }
-            return ui.quotaDue ? UIStrings.GoalSubmit : RunGoal();
+            if (Mission) return UIStrings.GoalHeart.Replace("{n}", Planted.ToString());
+            if (ui.quotaDue) return UIStrings.GoalSubmit;
+            return Fragments >= UIManager.AllFragments && !Diving ? UIStrings.GoalMission : RunGoal();
         }
 
         string RunGoal() => UIStrings.GoalRun.Replace("{sold}", ui.sold.ToString()).Replace("{quota}", ui.quota.ToString());

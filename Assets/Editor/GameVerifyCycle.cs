@@ -103,6 +103,7 @@ public static partial class GameVerify
         yield return HeadHome();
         yield return Shot("cycle_chart");
         yield return Button(UIStrings.HeadBack);
+        yield return AnswerHeadBack();
         Check(ui.Current == UIScreenId.DaySummary && heard.Contains("sfx_tombol_pulang") && !game.World, "Head Back: day summary");
         Check(ui.View<SummaryView>().brought.childCount == 1 && game.hold.Count == 1 && game.rack.Count == 1, "one piece brought back; the knife is back on the rack");
         yield return Shot("cycle_summary");
@@ -203,7 +204,7 @@ public static partial class GameVerify
         game.ForceFragment();
         yield return Sail(0);
         var fragment = game.Fragment;
-        Check(fragment, "a Fragment lies on the map");
+        Check(fragment && Flat(fragment.transform.position, game.SafeCenter) > 36, "a Fragment lies far out on the map");
         dive = Point(PointId.DivePoint);       // this world's ferry
         game.player.Place(dive.position + dive.forward * 3 + Vector3.down * 2, dive.eulerAngles.y);
         yield return Seconds(1);
@@ -233,7 +234,91 @@ public static partial class GameVerify
         yield return Seconds(1);
         Check(game.Fragments == 1 && Radio(Voss(UIStrings.FragmentFirst)), "Fragment in the cargo, Voss explains the Heart");
         yield return Until(() => ui.Radio.text.text.Contains(UIStrings.RowanFirst), "Rowan answers", 14);
-        yield return Until(() => ui.Current == UIScreenId.EndingEarly, "the temporary ending", 8);
+        yield return Seconds(7);
+        Check(ui.Current == UIScreenId.Hud && game.Diving && !game.Fragment, "the game goes on after the first Fragment");
+        ui.Do(UIAction.HeadBack);
+        yield return AnswerHeadBack();
+        yield return Wait(5);
+        Check(!game.rack.Any(i => i.id == "map_ocean_fragment"), "the Fragment is not put on the gear rack");
+        ui.Do(UIAction.SummaryContinue);
+        yield return Wait(5);
+
+        for (int n = 2; n <= 4; n++)
+        {
+            game.ForceFragment();
+            cards[n - 1].unlocked = true;
+            ui.SetDay(1, 2);
+            yield return Sail(n - 1);
+            fragment = game.Fragment;
+            float far = fragment ? Flat(fragment.transform.position, game.SafeCenter) : 0;
+            Check(far > 44, $"Fragment {n} lies far from the ferry: {far:0} m");
+            game.player.Place(fragment.transform.position + Vector3.up * 0.3f, 0);
+            yield return Wait(3);
+            game.inventory.PickUp(fragment);
+            yield return Stand(PointId.CargoArea);
+            yield return Press(Key.G);
+            yield return Seconds(1);
+            Check(game.Fragments == n && Radio(Voss(UIStrings.FragmentLines[n - 1])) && ui.Current == UIScreenId.Hud, "Fragment " + n + " stored, the game goes on");
+            ui.Do(UIAction.HeadBack);
+            yield return AnswerHeadBack();
+            yield return Wait(5);
+            ui.Do(UIAction.SummaryContinue);
+            yield return Wait(5);
+        }
+
+        Note("the special mission");
+        ui.SetDay(1, 2);
+        yield return Stand(PointId.TerminalMap);
+        yield return Press(Key.E);
+        Check(ui.View<MapView>().missionCard.activeInHierarchy, "the special mission card shows");
+        yield return Shot("heart_card");
+        ui.Do(UIAction.SpecialMission);
+        ui.Do(UIAction.ConfirmYes);
+        yield return Wait(5);
+        Check(game.Visit == GameDirector.HeartSite && ui.Current == UIScreenId.Hud, "the mission is the destination");
+        yield return Stand(PointId.BoardFerry);
+        yield return Press(Key.E);
+        yield return Until(() => game.Diving && !game.Revealing, "arrived at the Heart", game.data.travelSeconds + GameDirector.RevealSeconds + 5);
+        yield return Seconds(1);
+        Check(game.Mission && game.Heart && game.inventory.cargo.Count(GameDirector.IsFragment) == 4 && JunkInWorld(4) == 0, "four Fragments in the cargo, the Heart below");
+        var hc = game.Heart.GetComponentInChildren<SphereCollider>();
+        float away = Flat(hc.bounds.center, game.SafeCenter);
+        Check(away >= 60, $"the Heart is far from the ferry: {away:0} m");
+        var blocks = Physics.OverlapSphere(hc.bounds.center, 1.8f).Where(c => !c.transform.IsChildOf(game.Heart) && c.bounds.center.y > hc.bounds.min.y && c.bounds.size.y < 20).Select(c => c.name).ToList();
+        Check(blocks.Count == 0, "nothing stands in the Heart: " + string.Join(", ", blocks));
+        for (int n = 1; n <= 4; n++)
+        {
+            game.vitals.hp = game.vitals.maxHp;
+            game.vitals.oxygen = 1;
+            var shard = game.inventory.cargo.First(GameDirector.IsFragment);
+            yield return Stand(PointId.CargoArea);
+            Check(game.inventory.PickUp(shard), "a Fragment is taken from the cargo");
+            if (n == 2)     // a death on the way: it is back in the cargo
+            {
+                game.vitals.hp = 0;
+                yield return Seconds(1);
+                Check(game.inventory.cargo.Count(GameDirector.IsFragment) == 3 && game.Planted == 1, "after a death the Fragment is back in the cargo");
+                game.inventory.PickUp(game.inventory.cargo.First(GameDirector.IsFragment));
+            }
+            var heart = game.Heart.GetComponentInChildren<SphereCollider>().bounds.center;
+            var to = game.SafeCenter - heart;
+            to.y = 0;
+            game.player.Place(heart + to.normalized * 4 - Vector3.up * PlayerController.EyeHeight, 0);
+            game.player.LookAt(heart);
+            yield return Seconds(0.5f);
+            game.player.LookAt(heart);
+            yield return Wait(2);
+            Check(Prompt.StartsWith(UIStrings.PlaceFragment), "prompt at the Heart: " + Prompt);
+            if (n == 1 || n == 3) yield return Shot("heart_" + n);
+            Hold(Key.E);
+            yield return Seconds(GameDirector.PlantSeconds + 0.5f);
+            Hold();
+            Check(game.Planted == n, "planted " + game.Planted + "/4");
+        }
+        Check(game.Finale, "the Heart comes alive");
+        yield return Seconds(4);
+        yield return Shot("heart_alive");
+        yield return Until(() => ui.Current == UIScreenId.EndingRestoration, "the Restoration ending", 8);
         yield return Wait(3);
         Check(game.sound.MusicName == "mus_menang" && !game.World, "ending with mus_menang");
         yield return Shot("cycle_ending");

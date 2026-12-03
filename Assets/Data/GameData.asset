@@ -25,6 +25,14 @@ MonoBehaviour:
   fastOxygenFactor: 1.5
   twoHandFactor: 0.75
   finFactor: 1.2
+  swimUpK: 5
+  swimGlideK: 2.5
+  swimTurnK: 6
+  swimHeldStop: 30
+  strokeSeconds: 1.1
+  strokeSwing: 0.08
+  bobHeight: 0.06
+  bobSeconds: 2.5
   interactRange: 2
   cargoRadius: 2.2
   tankSeconds: 300
@@ -91,6 +99,7 @@ MonoBehaviour:
   diveSite: {fileID: 4904875733118298508, guid: a8efd2b484ae24296b4b52d05ab9cd6a, type: 3}
   hands: {fileID: 3500512354125281326, guid: 039344622f1e94ff7953dd66826abd88, type: 3}
   mutantFish: {fileID: 8317092378664835438, guid: cf82620337c244ba38ff0a4ace613af9, type: 3}
+  heart: {fileID: 3052255799972845883, guid: f3bc6ea2f153f49c5893b660b7071e39, type: 3}
   diver: {fileID: 943946543994917328, guid: f0149cec82b87410fa0269c5903d3926, type: 3}
   mapSites:
   - {fileID: 4904875733118298508, guid: a8efd2b484ae24296b4b52d05ab9cd6a, type: 3}

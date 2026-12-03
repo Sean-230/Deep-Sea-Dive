@@ -20,7 +20,7 @@ namespace DeepSeaDive.UI
 
         void Awake() => ui.ActionRequested += OnAction;
 
-        void Start() => ResetData();
+        void Start() { ResetData(); ui.SetHasSave(true); }     // the preview menu shows Continue
 
         public void ResetData()
         {
@@ -30,7 +30,6 @@ namespace DeepSeaDive.UI
             ui.SetQuota(180, 450);
             ui.SetTime(750);
             ui.SetTotalTrash(37);
-            ui.SetHasSave(true);
             var shop = ui.View<ShopView>();
             shop.shopLevel = 1;
             foreach (var e in shop.entries) e.owned = false;

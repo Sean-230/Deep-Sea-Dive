@@ -100,6 +100,7 @@ public static partial class GameVerify
 
         yield return HeadHome();
         yield return Button(UIStrings.HeadBack);
+        yield return AnswerHeadBack();
         yield return Button("Continue");
 
         // Day 2 on the island: the arrow to the Map terminal stays up until a site is chosen (GDD 15.6).
@@ -121,6 +122,7 @@ public static partial class GameVerify
         Check(!radios.Contains(Voss(UIStrings.RadioRadar)), "the radar line is not repeated on a later arrival");
         yield return HeadHome();
         yield return Button(UIStrings.HeadBack);
+        yield return AnswerHeadBack();
         yield return Button("Continue");
         yield return Until(() => radios.Contains(Voss(UIStrings.RadioSubmit)), "the quota radio line comes", 12);
         Check(game.Goal.Text == UIStrings.GoalSubmit, "goal line: submit the quota: " + game.Goal.Text);

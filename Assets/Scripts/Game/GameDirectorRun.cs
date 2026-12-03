@@ -8,8 +8,7 @@ using Random = UnityEngine.Random;
 
 namespace DeepSeaDive.Game
 {
-    // Rowan's game (GDD 3, 4.4, 6, 15.3, 17.3, 17.4, 15.8): days, expeditions, cargo, selling, the quota and the first Fragment.
-    // Nothing is saved yet (GDD 15.5 comes with M5); quitting to the menu ends the run.
+    // Rowan's game (GDD 3, 4.4, 6, 15.3, 17.3, 17.4, 15.8): days, expeditions, cargo, selling, the quota and the Fragments.
     public partial class GameDirector
     {
         public const float DaySeconds = 900, DeathCost = 120, SwarmBite = 5;
@@ -45,18 +44,21 @@ namespace DeepSeaDive.Game
         void BeginRun()
         {
             ResetGuide();
+            runOver = false;
+            saveDue = 0;        // a new run replaces the old save at once
             hold.Clear();
             lostToday.Clear();
             destination = -1;
             Fragments = 0;
             FragmentDue = false;
-            lastCycleHadOne = true;         // the first cycle is a plain 30% draw
+            lastCycleHadOne = false;        // none in the first cycle, where Rowan learns the job; so one for sure in the second
+            Planted = 0;
+            finale = -1;
             signalEver = false;
             story = doom = -1;
             ui.SetDay(1, 1);
             ui.SetQuota(0, Quota(1));
             ui.SetFragments(0);
-            DrawFragment();
             RefreshSell();
         }
 
@@ -176,12 +178,17 @@ namespace DeepSeaDive.Game
             shownSecond = -1;
             twoMinutes = thirtySeconds = swarmCalled = signalShown = swam = false;
             radarHintTime = -1;
+            saveDue = 0;                    // and the save says so from the first moment
             ui.confirmQuit = true;          // quitting now uses up the day (GDD 15.2)
             lostToday.Clear();
+            if (Mission) { BeginMission(); SpawnEnemies(); LoadHold(); return; }
             int map = destination;
 
             // Junk by the rarity of the map; rare finds lie in the far zone (GDD 17.4). Containers take their share first (GDD 5).
             var spots = WorldPoint.All(World.gameObject, PointId.JunkSpawn).OrderBy(_ => Random.value).ToList();
+            // The Fragment first: one of the five spots farthest from the ferry (GDD 15.8), before trash can take it.
+            var hidden = FragmentDue ? FarSpots().Take(5).OrderBy(_ => Random.value).First() : null;
+            spots.Remove(hidden);
             int inside = PlaceContainers(map, spots);
             for (int n = 0; n < JunkPerDay[map] - inside && spots.Count > 0; n++)
             {
@@ -194,16 +201,38 @@ namespace DeepSeaDive.Game
             foreach (var p in WorldPoint.All(World.gameObject, PointId.TankSpawn).OrderBy(_ => Random.value).Take(Random.Range(0, 3)))
                 Spawn("util_tabung", p.transform.position).found = true;
 
+            SpawnEnemies();
+            LoadHold();
+
+            if (hidden) Fragment = SpawnFragment(hidden.transform);
+        }
+
+        // The far-zone spots of the map, the farthest from the ferry first.
+        IEnumerable<WorldPoint> FarSpots() => WorldPoint.All(World.gameObject, PointId.JunkSpawn)
+            .Where(p => p.zone == "far").OrderByDescending(p => Flat(p.transform.position));
+
+        float Flat(Vector3 p) => new Vector2(p.x - SafeCenter.x, p.z - SafeCenter.z).magnitude;
+
+        void SpawnEnemies()
+        {
             // Every spawn point of the map file names its creature (GDD 17.4); the Tutorial's own spot has none.
             foreach (var p in WorldPoint.All(World.gameObject, PointId.EnemySpawn).Where(p => !string.IsNullOrEmpty(p.what)))
             {
                 var stats = data.Enemy(p.what);
                 if (!stats) { Debug.LogWarning("GameDirector: no EnemyData for " + p.what); continue; }
-                var fish = Instantiate(stats.prefab, p.transform.position, p.transform.rotation, World.transform).AddComponent<Enemy>();
-                fish.Init(this, stats);
-                enemies.Add(fish);
+                AddEnemy(stats, p.transform.position, p.transform.rotation);
             }
+        }
 
+        void AddEnemy(EnemyData stats, Vector3 at, Quaternion facing)
+        {
+            var fish = Instantiate(stats.prefab, at, facing, World.transform).AddComponent<Enemy>();
+            fish.Init(this, stats);
+            enemies.Add(fish);
+        }
+
+        void LoadHold()
+        {
             // What was left on the ferry comes along in the cargo area.
             foreach (var s in hold)
             {
@@ -213,8 +242,6 @@ namespace DeepSeaDive.Game
                 inventory.Stow(item, false);
             }
             hold.Clear();
-
-            if (FragmentDue) Fragment = SpawnFragment();
         }
 
         IEnumerable<WorldItem> AllOwnTanks => OwnTanks.Concat(inventory.cargo.Where(i => i.data.id == "util_tabung" && !i.found));
@@ -230,7 +257,8 @@ namespace DeepSeaDive.Game
         void RunTick(float dt, bool frozen)
         {
             if (doom >= 0) { Shutdown(dt); return; }
-            if (story >= 0) { Story(dt); return; }
+            if (Finale) { if (!frozen) FinaleTick(dt); return; }
+            if (story >= 0 && !frozen) Story(dt);
             if (!Diving || Travelling || Revealing || frozen || !World) return;      // the day runs on at the helm
             Clock -= dt;
             if (ui.Hud.RadarOpen) radarHintTime = -1;     // M used: the hint is done
@@ -265,7 +293,7 @@ namespace DeepSeaDive.Game
                     swarm.Begin(true);
                     ui.ShowMessage(UIStrings.SomethingComing, 4);
                 }
-                if (stowed) { StoreFragment(); return; }
+                if (stowed) StoreFragment();
             }
             if (vitals.hp <= 0) { Die(); return; }
             if (Clock <= 0) { EndDay(aboard); return; }
@@ -279,7 +307,7 @@ namespace DeepSeaDive.Game
             sound.Play("sfx_feri_peringatan");
         }
 
-        // F3, then the temporary ending of the required version (GDD 15.8, 15.9 F3a).
+        // F3 to F6 (GDD 15.9): the Fragment is safe in the cargo; after the fourth the special mission opens.
         void StoreFragment()
         {
             Fragments++;
@@ -288,21 +316,20 @@ namespace DeepSeaDive.Game
             swarm.Scatter();
             sound.Play("sfx_simpan");
             sound.Play("sfx_radio_masuk");
-            ui.ShowRadio(UIStrings.Voss, UIStrings.FragmentFirst, StoryVoss);
-            story = 0;
+            ui.ShowMessage(UIStrings.FragmentStatus.Replace("{n}", Fragments.ToString()), 5);
+            ui.ShowRadio(UIStrings.Voss, UIStrings.FragmentLines[Fragments - 1], StoryVoss);
+            if (Fragments == 1) story = 0;      // Rowan answers
+            if (Fragments == UIManager.AllFragments) sound.Play("sfx_misi_spesial");
+            Fragment = null;
         }
 
         void Story(float dt)
         {
             float before = story;
             story += dt;
-            if (before < StoryVoss && story >= StoryVoss) ui.ShowRadio(UIStrings.Rowan, UIStrings.RowanFirst, StoryRowan);
-            if (story < StoryVoss + StoryRowan) return;
+            if (before >= StoryVoss || story < StoryVoss) return;
+            ui.ShowRadio(UIStrings.Rowan, UIStrings.RowanFirst, StoryRowan);
             story = -1;
-            Unload();
-            sound.StopAll();
-            sound.Music("mus_menang");
-            ui.Show(UIScreenId.EndingEarly);
         }
 
         void Shutdown(float dt)
@@ -325,17 +352,19 @@ namespace DeepSeaDive.Game
         // GDD 17.3: everything carried is lost, back on deck with full HP, two minutes gone.
         void Die()
         {
+            if (Finale) return;
             GuideEvent(EventDied);
             foreach (var item in inventory.Carried.ToList())
             {
                 if (item == Fragment)
                 {
                     inventory.Forget(item);
-                    var home = Point(PointId.FragmentSpawn).position;
+                    var home = fragmentHome;
                     item.Release(home + Vector3.up * 0.5f, Ground(home + Vector3.up, home.y));
                     swarmCalled = false;
                     continue;
                 }
+                if (IsFragment(item)) { inventory.Forget(item); inventory.Stow(item, false); continue; }     // the mission: back to the cargo
                 if (item.data.junk) lostToday.Add(new Stored { data = item.data, map = item.origin >= 0 ? item.origin : destination });
                 inventory.Consume(item);
             }
@@ -349,6 +378,13 @@ namespace DeepSeaDive.Game
             sound.Play("sfx_mati");
             if (Clock <= 0) EndDay(true);
         }
+
+        // Head Back asks first while trash is still in the sea: loose pieces and what the unopened containers hold (GDD 15.3).
+        int TrashInSea() => LooseTrash().Count() + Containers.Where(b => b && !b.Opened).Sum(b => b.contents.Count);
+
+        // The pieces lying in the sea: not in the cargo and not in hand or bag. The sea chart draws one dot for each.
+        public IEnumerable<WorldItem> LooseTrash() =>
+            World.GetComponentsInChildren<WorldItem>().Where(i => i.data.junk && !inventory.cargo.Contains(i) && !inventory.Carried.Contains(i));
 
         // Head Back, time up, death late in the day or no air left (GDD 15.3 step 7).
         void EndDay(bool aboard)
@@ -364,17 +400,18 @@ namespace DeepSeaDive.Game
             }
             foreach (var item in inventory.Carried.ToList())
             {
-                if (item == Fragment) continue;     // it waits on the map for the next expedition
+                if (IsFragment(item)) continue;     // it waits on the map for the next expedition
                 if (item.data.junk) { if (aboard) Keep(item); else lost.Add(Row(new Stored { data = item.data, map = destination })); }
                 // shortcut: a found tank is left behind instead of going back to the rack.
                 else if (!item.found) Shelve(item);
             }
-            foreach (var item in inventory.cargo.Where(i => i && i != Fragment))
+            foreach (var item in inventory.cargo.Where(i => i && !IsFragment(i)))
             {
                 if (item.data.junk) Keep(item);
                 else if (!item.found) Shelve(item);
             }
             ui.View<SummaryView>().Set(brought, lost);
+            story = -1;
             destination = -1;
             lostToday.Clear();
             Unload();

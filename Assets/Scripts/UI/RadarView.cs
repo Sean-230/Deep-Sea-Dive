@@ -8,6 +8,7 @@ namespace DeepSeaDive.UI
         public const float Range = 60;      // metres from the centre to the rim; anything further sits on the rim
 
         public RectTransform sweep, ferry, fragment, rare;
+        public GameObject signalKey, rareKey;     // the "Signal" and "Rare" words under the dial, shown only while that blip is on it
         public float radius = 180;
 
         // heading: degrees clockwise from north. Offsets are metres (x east, y north) from the player; null hides the blip.
@@ -16,6 +17,8 @@ namespace DeepSeaDive.UI
             Place(ferry, heading, toFerry);
             Place(fragment, heading, toFragment);
             Place(rare, heading, toRare);
+            if (signalKey) signalKey.SetActive(toFragment.HasValue);
+            if (rareKey) rareKey.SetActive(toRare.HasValue);
         }
 
         void Place(RectTransform blip, float heading, Vector2? offset)

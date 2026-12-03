@@ -24,7 +24,7 @@ namespace DeepSeaDive.Game
         // Walking bob: x swings from side to side (-1..1), y is the dip (0..1, deepest on the footstep). Zero at rest.
         public Vector2 Sway => new Vector2(Mathf.Sin(stride), Mathf.Abs(Mathf.Cos(stride))) * walking;
         Transform model;
-        Vector3 rest;
+        Vector3 rest, lag;      // lag: the hands trail a swim, up to 2.5 cm
         float stride, walking;
 
         public void Bind(Animator hands, Transform root)
@@ -52,6 +52,7 @@ namespace DeepSeaDive.Game
         public void ResetState()
         {
             radar = once = stride = walking = 0;
+            lag = Vector3.zero;
             if (model) model.localPosition = rest;
             Gun = null;
             playing = null;
@@ -128,7 +129,12 @@ namespace DeepSeaDive.Game
             walking = Mathf.MoveTowards(walking, steps ? 1 : 0, dt * 5);
             stride = walking > 0 ? stride + dt * Mathf.PI / game.player.StepTime : 0;
             var sway = Sway;
-            model.localPosition = rest + new Vector3(sway.x * 0.035f, -sway.y * 0.035f, 0);
+            // Against the swim, at most 2.5 cm at top speed, smoothed; zero at rest.
+            var drag = game.player.Swimming ? game.player.SwimVelocity : Vector3.zero;
+            if (model.parent) drag = model.parent.InverseTransformDirection(drag);
+            var wanted = Vector3.ClampMagnitude(-drag * (0.025f / game.data.swimSpeed), 0.025f);
+            lag = Vector3.Lerp(lag, wanted, 1 - Mathf.Exp(-6 * dt));
+            model.localPosition = rest + new Vector3(sway.x * 0.035f, -sway.y * 0.035f, 0) + lag;
         }
 
         void Rest(string clip)

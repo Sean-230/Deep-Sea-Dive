@@ -9,6 +9,8 @@ namespace DeepSeaDive.UI
         public const string Camera = "Camera", FirstPerson = "First Person", ThirdPerson = "Third Person";
         public const string Resume = "Resume", QuitToMenu = "Quit to Menu", QuitConfirm = "Quitting now will use up this day. Quit anyway?";
         public const string SkipTutorial = "Skip Tutorial";
+        public const string NewGameConfirm = "Starting a new game will erase your saved game. Continue?";
+        public const string SaveFailed = "The game could not be saved";
         public const string TryAgain = "Try Again", MainMenu = "Main Menu", Skip = "Press [SPACE] to skip", Heading = "Heading to {map}...";
         public const string Sell = "Sell", SellAll = "Sell All", Shop = "Shop", Buy = "Buy", Weapons = "Weapons", Utilities = "Utilities";
         public const string Locked = "Locked", NotEnough = "Not enough Credits", Credits = "Credits";
@@ -86,6 +88,10 @@ namespace DeepSeaDive.UI
         // Rowan's cycle (GDD 15.9)
         public const string QuotaMet = "Quota met. Three more days.", SomethingComing = "Something is coming.", Rowan = "Rowan";
         public const string FragmentFirst = "It is a piece of something bigger, a living filter. I am calling it the Heart of the Ocean. My readings show four pieces. Cleaning only treats the wound, but with all four, the sea may heal itself.";
+        public static readonly string[] FragmentLines = { FragmentFirst, "Two of four. The Heart is waking.", "Three of four. Stay sharp. They can feel it too.",
+            "That is all four. I have found the Heart. Check the map terminal when you are back." };
+        public const string HeartArrive = "The Heart lies at the bottom. Everything down there will try to stop you.",
+            GoalMission = "Goal: take the Special Mission at Map & Progress", GoalHeart = "Goal: place the fragments in the Heart {n}/4";
         public const string RowanFirst = "I came here to get out. Maybe this is bigger than that.";
 
         // Tutorial v2 and Rowan's first days (GDD 15.6, 15.9). Approved by the team 2 December 2026 (GDD 24).
@@ -109,7 +115,7 @@ namespace DeepSeaDive.UI
         public const string Bag = "Bag {load}/{max}", BagFull = "Your bag is full", SturdyBag1 = "Sturdy Bag 1", SturdyBag2 = "Sturdy Bag 2";
         public static readonly string[] Containers = { "Trash Bin", "Wooden Crate", "Old Fridge", "Small Container" };
         public const string ChartTable = "[E] Chart Table", TakeHelm = "[E] Take the helm",
-            SteerHint = "[W] [S] Speed   [A] [D] Steer   [E] Leave the helm", FerryBlocked = "The ferry can't go any further.";
+            SteerHint = "[W] [S] Speed   [A] [D] Steer   [E] Leave the helm   [M] Map", FerryBlocked = "The ferry can't go any further.";
 
         // Getting about (GDD 4.1, 15.9, 18.1)
         public const string SetSail = "[E] Set sail to {map}", ClimbHint = "[W] Climb the ladder",
@@ -165,5 +171,13 @@ namespace DeepSeaDive.UI
             int i = System.Array.IndexOf(Junk, junk);
             return i < 0 ? "" : Facts[i];
         }
+
+        // The sea chart (FerryChart): its key, distances and compass; the arm radar's key under the dial.
+        public const string MapAboard = "You are on the ferry", MapClose = "[M] Close map", MapNorth = "N", MapScale = "10 m", Metres = "{m} m",
+            LegendFerry = "Your ferry", LegendYou = "You", LegendClosed = "Container: not opened", LegendOpened = "Container: opened",
+            LegendTrash = "Loose trash", LegendSignal = "Ocean Fragment signal", LegendHeart = "Heart of the Ocean", RadarFerry = "Ferry", RadarKeySignal = "Signal", RadarKeyRare = "Rare";
+        // Head Back with trash still in the sea (GDD 15.3): the box asks first; Head Back is the yes.
+        public const string HeadBackAsk = "There are still {n} pieces of trash in the sea. Head back anyway?",
+            HeadBackAskOne = "There is still 1 piece of trash in the sea. Head back anyway?", HeadBackNo = "Keep Cleaning";
     }
 }

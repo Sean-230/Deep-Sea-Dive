@@ -101,6 +101,7 @@ public static class GameBuild
         if (data.lootModels.Any(m => !m)) throw new Exception("GameBuild: a loot model is missing");
         data.hands = Prefab(World + "PlayerHands.prefab");
         data.mutantFish = Prefab(World + "Creatures/enemy_ikan_mutan.prefab");
+        data.heart = Prefab(World + "HeartOfOcean.prefab");
         data.diver = Prefab(World + "PlayerDiver.prefab");
         EditorUtility.SetDirty(data);
         AssetDatabase.SaveAssets();

@@ -135,6 +135,7 @@ public static partial class GameVerify
             Check(ui.Current == UIScreenId.FerryBoard, "the ferry board opens");
             if (i == 0) yield return Shot("ferry_board");
             yield return Button(UIStrings.HeadBack);
+            yield return AnswerHeadBack();
             Check(ui.Current == UIScreenId.DaySummary, "day summary");
             yield return Button("Continue");
             yield return Seconds(1.5f);

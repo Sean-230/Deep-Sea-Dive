@@ -26,6 +26,9 @@ namespace DeepSeaDive.UI
         [NonSerialized] public UIScreenId baseScreen = UIScreenId.Base;
         [NonSerialized] public bool confirmQuit = true;    // false while no day can be lost
         [NonSerialized] public bool tutorial;              // shows Skip Tutorial in Pause
+        [NonSerialized] public bool radarBlocked;          // set by the game while steering: M goes to the sea chart
+        public bool HasSave { get; private set; }
+        bool eraseAgreed;       // Play was confirmed, so the end of the story does not ask again
         float shownAt;
 
         readonly List<UIScreenId> stack = new List<UIScreenId>();
@@ -128,16 +131,28 @@ namespace DeepSeaDive.UI
         // M raises and lowers the arm radar during an expedition (GDD 17.6).
         public void PressRadar()
         {
-            if (Current == UIScreenId.Hud) Do(UIAction.ToggleRadar);
+            if (Current != UIScreenId.Hud) return;
+            // At the helm the game decides (the sea chart); the arm radar stays down.
+            if (radarBlocked) ActionRequested?.Invoke(UIAction.ToggleRadar, 0);
+            else Do(UIAction.ToggleRadar);
         }
 
         public void StartStory()
         {
+            eraseAgreed = false;
             View<IntroView>().Restart();
             Show(UIScreenId.Intro);
         }
 
+        // After the Tutorial a saved game may still be there; No or Esc leaves the player on the Main Menu (GDD 15.5).
         void EndStory()
+        {
+            if (!HasSave || eraseAgreed) { EnterBase(); return; }
+            Show(UIScreenId.MainMenu);
+            Ask(UIStrings.NewGameConfirm, UIStrings.Play, "X", EnterBase);
+        }
+
+        void EnterBase()
         {
             Show(baseScreen);
             Radio.Say(UIStrings.Voss, UIStrings.RadioWelcome);
@@ -149,6 +164,14 @@ namespace DeepSeaDive.UI
         {
             switch (action)
             {
+                case UIAction.NewGame when HasSave:
+                    Ask(UIStrings.NewGameConfirm, UIStrings.Play, "X", () =>
+                    {
+                        StartStory();
+                        eraseAgreed = true;
+                        ActionRequested?.Invoke(UIAction.NewGame, 0);
+                    });
+                    return;
                 case UIAction.NewGame:
                 case UIAction.TryAgain:
                     StartStory();
@@ -248,7 +271,12 @@ namespace DeepSeaDive.UI
         public void SetDay(int dayNumber, int cycleNumber, bool submitQuotaDue = false) { day = dayNumber; cycle = cycleNumber; quotaDue = submitQuotaDue; Refresh(); }
         public void SetTime(float seconds) { secondsLeft = seconds; Refresh(); }
         public void SetTotalTrash(int count) { totalTrash = count; Refresh(); }
-        public void SetHasSave(bool hasSave) => View<MainMenuView>().continueButton.SetActive(hasSave);
+        public void SetHasSave(bool hasSave)
+        {
+            HasSave = hasSave;
+            View<MainMenuView>().continueButton.SetActive(hasSave);
+        }
+
         public void SetOxygen(float fraction) => Hud.SetOxygen(fraction);
         public void SetHp(float hp, float max) => Hud.SetHp(hp, max);
         public void SetSlots(IList<HudView.Slot> slots, int selected) => Hud.SetSlots(slots, selected);

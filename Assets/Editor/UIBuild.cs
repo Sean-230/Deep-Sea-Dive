@@ -917,15 +917,16 @@ public static class UIBuild
             var card = Panel(p, x, y, 272, 220, "ui_gen_card").transform;
             card.name = item.name;
             var ui = card.gameObject.AddComponent<UICard>();
-            ui.icon = Pic(card, Icon(item.icon), 0, -70, 72, 72);
-            ui.title = Label(card, item.name, 24, 0, -20, 250, 30);
-            ui.detail = Label(card, "", 20, 0, 4, 250, 24, Muted);
-            Pic(card, S("ui_hud_uang"), -78, 30, 24, 24);
-            ui.price = Label(card, item.price + " " + UIStrings.Credits, 24, 42, 30, 170, 30, Brass, TextAlignmentOptions.Left);
-            ui.button = TextButton(card, UIStrings.Buy, UIAction.Buy, i, 0, 82, 232, 40, 22);
-            ui.buttonLabel = LabelOf(ui.button);
+            // The whole card is the button. It is the first child, so the picture and texts are drawn over it.
+            ui.button = At(Btn(card, UIStrings.Buy, UIAction.Buy, i, "ui_gen_card"), Mid, 0, 0, 272, 220);
+            ui.buyLabel = "";
+            ui.buttonLabel = Label(ui.button.transform, "", 20, 0, 92, 268, 26);
+            ui.icon = Pic(card, Icon(item.icon), 0, -46, 108, 108);
+            ui.title = Label(card, item.name, 24, 0, 24, 250, 30);
+            Pic(card, S("ui_hud_uang"), -78, 56, 24, 24);
+            ui.price = Label(card, item.price + " " + UIStrings.Credits, 24, 42, 56, 170, 30, Brass, TextAlignmentOptions.Left);
             ui.lockMark = Pic(card, S("ui_hud_gembok"), 110, -84, 34, 34).gameObject;
-            ui.checkMark = Pic(card, S("ui_gen_check"), 0, 82, 40, 40).gameObject;
+            ui.checkMark = Pic(card, S("ui_gen_check"), 110, -84, 34, 34).gameObject;
             view.entries[i] = new ShopView.Entry { name = item.name, price = item.price, shopLevel = item.level, requires = item.needs, once = item.once, card = ui };
         }
     }
@@ -1056,6 +1057,18 @@ public static class UIBuild
         radar.ferry = Pic(screen.transform, S("ui_hud_radar_feri"), -60, 90, 36, 36).rectTransform;
         radar.fragment = Pic(screen.transform, S("ui_hud_radar_fragment"), 90, -70, 44, 44).rectTransform;
         Pic(screen.transform, S("ui_hud_radar_pemain"), 0, 0, 32, 32);
+        // The key under the dial: the ferry, and the signal word once a signal is on it (GDD 17.6).
+        var key = At(Node("Key", screen.transform), Mid, 0, 210, 520, 44).gameObject;     // clear of the "E" prompt below
+        Pic(key.transform, S("ui_hud_radar_feri"), -165, 0, 30, 30);
+        Label(key.transform, UIStrings.RadarFerry, 26, -95, 0, 90, 40, Bright, TextAlignmentOptions.Left);
+        var signal = Stretch(Node("SignalKey", key.transform)).gameObject;
+        Pic(signal.transform, S("ui_hud_radar_fragment"), 25, 0, 30, 30);
+        Label(signal.transform, UIStrings.RadarKeySignal, 26, 103, 0, 120, 40, Bright, TextAlignmentOptions.Left);
+        radar.signalKey = signal;
+        var rare = Stretch(Node("RareKey", key.transform)).gameObject;
+        Pic(rare.transform, S("ui_hud_radar_langka"), 175, 0, 24, 24);
+        Label(rare.transform, UIStrings.RadarKeyRare, 26, 253, 0, 120, 40, Bright, TextAlignmentOptions.Left);
+        radar.rareKey = rare;
         return radar;
     }
 

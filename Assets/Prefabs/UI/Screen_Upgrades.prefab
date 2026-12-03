@@ -102,6 +102,7 @@ MonoBehaviour:
   buttonLabel: {fileID: 535174100990051835}
   price: {fileID: 6166420803910874716}
   button: {fileID: 6848944466412038750}
+  buyLabel: Buy
   lockMark: {fileID: 3168036457652880770}
   checkMark: {fileID: 7376651179795602165}
 --- !u!1 &87554350194744072
@@ -2791,6 +2792,7 @@ MonoBehaviour:
   buttonLabel: {fileID: 3606575286565417631}
   price: {fileID: 1861384879988615913}
   button: {fileID: 4468541282158444162}
+  buyLabel: Buy
   lockMark: {fileID: 6164978776815277230}
   checkMark: {fileID: 3395641161937880652}
 --- !u!1 &2592482673183070449
@@ -3385,6 +3387,7 @@ MonoBehaviour:
   buttonLabel: {fileID: 7788683798301612430}
   price: {fileID: 3502591786350385320}
   button: {fileID: 4809746778714722769}
+  buyLabel: Buy
   lockMark: {fileID: 9195990717818774896}
   checkMark: {fileID: 8666937936468920615}
 --- !u!1 &2941348626286429395
@@ -4398,6 +4401,7 @@ MonoBehaviour:
   buttonLabel: {fileID: 4551146356379092362}
   price: {fileID: 2320844592891091724}
   button: {fileID: 8610529990012874271}
+  buyLabel: Buy
   lockMark: {fileID: 7272910741723040406}
   checkMark: {fileID: 5125983514828534812}
 --- !u!1 &3395641161937880652
@@ -5001,6 +5005,7 @@ MonoBehaviour:
   buttonLabel: {fileID: 2304329275529759770}
   price: {fileID: 7366022487828851402}
   button: {fileID: 1136655992227382748}
+  buyLabel: Buy
   lockMark: {fileID: 1309000267739880818}
   checkMark: {fileID: 3582955707560643049}
 --- !u!1 &3662416676786358376
@@ -8143,6 +8148,7 @@ MonoBehaviour:
   buttonLabel: {fileID: 8201148160804916900}
   price: {fileID: 274298540069712940}
   button: {fileID: 3898272150108566641}
+  buyLabel: Buy
   lockMark: {fileID: 2021429975965307494}
   checkMark: {fileID: 1055522308092196666}
 --- !u!1 &5728960995559551911
@@ -8248,6 +8254,7 @@ MonoBehaviour:
   buttonLabel: {fileID: 6778904751987401159}
   price: {fileID: 315301756683205189}
   button: {fileID: 886565478943186452}
+  buyLabel: Buy
   lockMark: {fileID: 8383321851125362538}
   checkMark: {fileID: 7712205569493289880}
 --- !u!1 &5739573382791376478
@@ -10108,6 +10115,7 @@ MonoBehaviour:
   buttonLabel: {fileID: 2251565817707446721}
   price: {fileID: 3802813443131371138}
   button: {fileID: 5262550744525405249}
+  buyLabel: Buy
   lockMark: {fileID: 5257719165535725211}
   checkMark: {fileID: 514600408928475949}
 --- !u!1 &7712205569493289880
@@ -11198,6 +11206,7 @@ MonoBehaviour:
   buttonLabel: {fileID: 2640703058924027559}
   price: {fileID: 6394567904919100387}
   button: {fileID: 7618105552538131994}
+  buyLabel: Buy
   lockMark: {fileID: 1859372355034603329}
   checkMark: {fileID: 8350092695213071720}
 --- !u!1 &8350092695213071720
@@ -11452,6 +11461,7 @@ MonoBehaviour:
   buttonLabel: {fileID: 8390536090122898444}
   price: {fileID: 6520863389838496073}
   button: {fileID: 7262864844068494099}
+  buyLabel: Buy
   lockMark: {fileID: 2205135609333172991}
   checkMark: {fileID: 4911069841611161976}
 --- !u!1 &8383321851125362538

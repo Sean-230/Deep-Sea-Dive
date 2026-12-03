@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace DeepSeaDive.Game
 {
     // Runs the Game scene: follows which screen UIManager shows, loads the two worlds and ties the systems together.
-    // Nothing is saved (GDD 15.6); every start of the Tutorial or of Rowan begins from a fresh world.
+    // The Tutorial is not saved (GDD 15.6); Rowan's run is (GameDirectorSave.cs).
     public partial class GameDirector : MonoBehaviour
     {
         public enum Mode { Menu, Tutorial, Story, Rowan }
@@ -18,6 +18,7 @@ namespace DeepSeaDive.Game
         public UIManager ui;
         public AudioManager sound;
         public Camera view;
+        float fovBase;     // the lens setting before swimming widens it
         public PlayerController player;
         public Inventory inventory;
         public Interaction interaction;
@@ -88,7 +89,7 @@ namespace DeepSeaDive.Game
 
         void Start()
         {
-            ui.SetHasSave(false);
+            ui.SetHasSave(ReadSave() != null);
             foreach (var button in ui.GetComponentsInChildren<Button>(true))
                 button.onClick.AddListener(() => sound.PlayUI("sfx_ui_klik"));
             sound.Music("mus_menu");
@@ -129,9 +130,11 @@ namespace DeepSeaDive.Game
 
         void Leave(Mode mode)
         {
+            SaveRun();       // before the world goes: a dive left now has used up its day (GDD 15.5)
+            runOver = true;
             CurrentMode = mode;
             destination = -1;
-            story = doom = -1;
+            story = doom = finale = -1;
             ui.confirmQuit = false;
             Unload();
             tutorial.ResetState();
@@ -194,6 +197,9 @@ namespace DeepSeaDive.Game
             Steering = false;
             FerrySpeed = 0;
             Fragment = null;
+            Heart = null;
+            PlantProgress = 0;
+            finale = -1;
             Mood = null;
             places = new WorldSign[0];
             TorchOn = Torch.enabled = false;
@@ -313,9 +319,12 @@ namespace DeepSeaDive.Game
             MakeTutorialBox();
         }
 
-        public WorldItem SpawnFragment()
+        Vector3 fragmentHome;
+
+        public WorldItem SpawnFragment(Transform at = null)
         {
-            var item = Spawn("map_ocean_fragment", Point(PointId.FragmentSpawn).position);
+            fragmentHome = (at ? at : Point(PointId.FragmentSpawn)).position;
+            var item = Spawn("map_ocean_fragment", fragmentHome);
             // Visible from a distance (T10) even if the model's glow is lost in the water fog.
             if (!item.GetComponentInChildren<Light>())
             {
@@ -407,7 +416,7 @@ namespace DeepSeaDive.Game
         void Greet()
         {
             if (!Mood) return;
-            Card.Show(Mood.title);
+            Card.Show(Mission ? UIStrings.Heart : Mood.title);
         }
 
         // A slow glide past the ferry towards the map's landmark, before the diver takes over.
@@ -424,7 +433,7 @@ namespace DeepSeaDive.Game
 
         // A map has been chosen and the ferry waits for the diver to give the word (GDD 15.9).
         public bool CanSetSail => !Diving && !Filming && (CurrentMode == Mode.Rowan && Visit >= 0 || CurrentMode == Mode.Tutorial && tutorial.ReadyToSail);
-        public string Destination => UIStrings.Maps[CurrentMode == Mode.Rowan ? Mathf.Max(Visit, 0) : 0];
+        public string Destination => CurrentMode == Mode.Rowan && Visit == HeartSite ? UIStrings.HeartDestination : UIStrings.Maps[CurrentMode == Mode.Rowan ? Mathf.Max(Visit, 0) : 0];
 
         // E at the ferry; the same sail-away shot as in the Tutorial.
         public void SetSail()
@@ -446,13 +455,13 @@ namespace DeepSeaDive.Game
             Travel((sail += dt) / data.travelSeconds);
             if (sail < data.travelSeconds) return;
             EndSailOff();
-            Load(data.mapSites[Visit], true, PointId.FerrySpawn);
+            Load(data.mapSites[Mathf.Min(Visit, data.mapSites.Length - 1)], true, PointId.FerrySpawn);
             Expedition();
             ui.ShowMessage("", 0);
             Greet();
             reveal = 0;
             player.gameObject.SetActive(false);
-            ui.ShowRadio(UIStrings.Voss, Mood.radio);
+            ui.ShowRadio(UIStrings.Voss, Mission ? UIStrings.HeartArrive : Mood.radio);
             sound.Play("sfx_radio_masuk");
             Queue("radar", UIStrings.RadioRadar, 6, true);      // first arrival of the run only (GDD 15.9 S3)
         }
@@ -519,6 +528,8 @@ namespace DeepSeaDive.Game
             switch (action)
             {
                 case UIAction.Tutorial: StartTutorial(); break;
+                case UIAction.Continue: ContinueRun(); break;
+                case UIAction.ToggleRadar: ToggleMap(); break;     // at the helm only; on foot the UI toggles the arm radar
                 case UIAction.Buy: Buy(arg); break;
                 case UIAction.BuyUpgrade: BuyUpgrade(arg); break;
                 case UIAction.UnlockMap: UnlockMap(arg); break;
@@ -529,12 +540,23 @@ namespace DeepSeaDive.Game
                 case UIAction.HeadBack:
                     bool tutorialHome = CurrentMode == Mode.Tutorial && tutorial.Current == TutorialSystem.Step.T13;
                     if (!(CurrentMode == Mode.Rowan || tutorialHome) || !Diving) { sound.PlayUI("sfx_ui_gagal"); break; }
+                    int left = Mission ? 0 : TrashInSea();
+                    if (left > 0)       // the box asks first; No or Esc keeps the dive
+                    {
+                        ui.Ask(left == 1 ? UIStrings.HeadBackAskOne : UIStrings.HeadBackAsk.Replace("{n}", left.ToString()), UIStrings.HeadBack, UIStrings.HeadBackNo, () =>
+                        {
+                            sound.PlayUI("sfx_tombol_pulang");
+                            EndDay(true);
+                        });
+                        break;
+                    }
                     sound.PlayUI("sfx_tombol_pulang");
                     EndDay(true);       // the button is on the ferry
                     break;
                 case UIAction.None:
                     sound.PlayUI("sfx_ui_gagal");
                     break;
+                case UIAction.SpecialMission: ChooseMission(); break;
                 case UIAction.SelectMap:
                     ui.Show(UIScreenId.Hud);    // the ferry is boarded on foot, so no loading screen yet
                     if (CurrentMode == Mode.Rowan) ChooseDestination(arg);
@@ -618,7 +640,6 @@ namespace DeepSeaDive.Game
         }
 
         // GDD 6.5. The Tutorial lets the diver buy only the Oxygen Compressor at T3 (GDD 15.6).
-        // shortcut: the refill price, selling bonus and radar upgrade wait for paid refills, selling and rare trash.
         void BuyUpgrade(int index)
         {
             var view = ui.View<UpgradeView>();
@@ -647,13 +668,15 @@ namespace DeepSeaDive.Game
             var root = ui.Root;
             if (root == UIScreenId.MainMenu && CurrentMode != Mode.Menu) Leave(Mode.Menu);
             else if (root == UIScreenId.Intro && CurrentMode != Mode.Story) Leave(Mode.Story);
-            else if (root == UIScreenId.Hud && CurrentMode == Mode.Story) StartRowan();
+            // From the story, or from the Main Menu once "erase the save?" after the Tutorial's story is answered with yes.
+            else if (root == UIScreenId.Hud && (CurrentMode == Mode.Story || CurrentMode == Mode.Menu)) StartRowan();
             else if (root == UIScreenId.SignalLost)
             {
                 if (World) { Unload(); sound.StopAll(); }
                 if (CurrentMode == Mode.Tutorial) tutorial.Ending();
             }
 
+            SaveTick();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             // For trying the upgrades before selling exists: K gives Rowan Credits. Not in a release build.
             if (World && CurrentMode == Mode.Rowan && Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
@@ -686,6 +709,7 @@ namespace DeepSeaDive.Game
                 {
                     vitals.Tick(dt);
                     interaction.Tick(dt);
+                    PlantTick(dt);
                 }
                 else interaction.ResetState();
                 black = Mathf.MoveTowards(black, 0, dt / 1.2f);
@@ -705,11 +729,12 @@ namespace DeepSeaDive.Game
             }
             if (!World || ui.Root != UIScreenId.Hud) return;
 
-            hands.Show(!Filming);
-            if (Filming != itemsHidden)     // what is in hand stays with the hands, not in the third-person shot
+            bool hidden = Filming || ChartUp;     // the chart is on screen: no hands, no held item over it
+            hands.Show(!hidden);
+            if (hidden != itemsHidden)     // what is in hand stays with the hands, not in the third-person shot
             {
-                itemsHidden = Filming;
-                if (Filming) foreach (var item in inventory.Carried) item.gameObject.SetActive(false);
+                itemsHidden = hidden;
+                if (hidden) foreach (var item in inventory.Carried) item.gameObject.SetActive(false);
                 else inventory.Show();
             }
             if (!frozen) hands.Tick(dt);
@@ -732,6 +757,7 @@ namespace DeepSeaDive.Game
         void Hud(bool control)
         {
             var hud = ui.Hud;
+            CoverHud(ChartUp);
             bool dive = Diving && !Filming && !tutorial.Dead;
             hud.SetDiveHud(dive, !Filming && !tutorial.Dead && black < 0.5f);     // no aiming dot on a black screen
             if (Diving)
@@ -764,14 +790,24 @@ namespace DeepSeaDive.Game
 
         void Radar(float dt)
         {
+            // At the helm M is the sea chart, so UIManager must not raise the arm radar; the radar is never up there.
+            ui.radarBlocked = Steering;
+            MapTick();
+            if (Steering) ui.Hud.SetRadarOpen(false);
             bool open = ui.Hud.RadarOpen;
             if (open && !radarWasOpen) sound.Play("sfx_radar_buka");
             radarWasOpen = open;
             if (!open) { ping = 0.8f; return; }
             Vector2 To(Vector3 p) => new Vector2(p.x - player.transform.position.x, p.z - player.transform.position.z);
             var fragment = Fragment;
-            Vector2? signal = fragment && inventory.twoHanded != fragment ? To(fragment.transform.position) : (Vector2?)null;
-            ui.SetRadar(player.yaw, To(SafeCenter), signal, null);
+            // Rowan's signal comes up once the ferry has noticed it, like on the sea chart; the Tutorial shows it at once (GDD 17.6).
+            bool known = CurrentMode == Mode.Tutorial || SignalSeen;
+            Vector2? signal = Heart ? To(heartCenter) : known && fragment && inventory.twoHanded != fragment ? To(fragment.transform.position) : (Vector2?)null;
+            // Radar Upgrade (GDD 6.5): the nearest Rare or Legendary piece that is still in the sea.
+            WorldItem rare = null;
+            if (ui.View<UpgradeView>().Owns(UIStrings.RadarUpgrade))
+                rare = LooseTrash().Where(i => i.data.rarity >= 2).OrderBy(i => To(i.transform.position).sqrMagnitude).FirstOrDefault();
+            ui.SetRadar(player.yaw, To(SafeCenter), signal, rare ? To(rare.transform.position) : (Vector2?)null);
             if (signal.HasValue && (ping -= dt) <= 0) { ping = 2; sound.Play("sfx_radar_ping"); }
         }
 
@@ -789,10 +825,11 @@ namespace DeepSeaDive.Game
             sound.Loop("sfx_ikan_kroyok", swarm.Active && alive);
             var fragment = Fragment;
             float distance = fragment && inventory.twoHanded != fragment ? Vector3.Distance(fragment.transform.position, player.Chest) : 99;
+            if (Heart) distance = Vector3.Distance(heartCenter, player.Chest);
             sound.Loop("sfx_heart", alive && distance < 15, Mathf.Lerp(1, 0.15f, distance / 15));
             // The map's own song, until something gives chase.
             string song = Diving && Mood && !string.IsNullOrEmpty(Mood.music) ? Mood.music : null;
-            sound.Music(!alive ? null : swarm.Active || enemy && enemy.Chasing || enemies.Any(e => e.Chasing) ? "mus_kejar" : song);
+            sound.Music(!alive ? null : swarm.Active || Mission && Planted > 0 && !Finale || enemy && enemy.Chasing || enemies.Any(e => e.Chasing) ? "mus_kejar" : song);
             bool under = Diving && player.EyePosition.y < World.waterY;
             sound.Ambience(!Diving || !Mood ? "amb_pulau" : under ? Mood.soundBelow : Mood.soundAbove);
         }
@@ -826,7 +863,12 @@ namespace DeepSeaDive.Game
                 var shake = (swarm.Active && !tutorial.Dead || doom > 0) && Time.deltaTime > 0 ? Random.insideUnitSphere * (doom > 4 ? 0.09f : 0.035f) : Vector3.zero;
                 var bob = hands.Sway;     // the head dips with every footstep and leans from side to side
                 var step = Quaternion.Euler(0, player.yaw, 0) * new Vector3(bob.x * 0.015f, -bob.y * 0.035f, 0);
-                view.transform.SetPositionAndRotation(player.EyePosition + shake + step, Quaternion.Euler(player.pitch, player.yaw, 0));
+                view.transform.SetPositionAndRotation(player.EyePosition + shake + step + Vector3.up * (0.03f * player.SwimSway.y),
+                    Quaternion.Euler(player.pitch, player.yaw, player.Roll));
+                // Swimming fast (Shift or the scooter) widens the view by 5 degrees, eased over 0.3 s.
+                if (fovBase == 0) fovBase = view.fieldOfView;
+                float wide = player.Swimming && (player.Fast || player.Scooting) ? 5 : 0;
+                view.fieldOfView = Mathf.MoveTowards(view.fieldOfView, fovBase + wide, Time.deltaTime * 5 / 0.3f);
             }
             bool under = Diving && view.transform.position.y < World.waterY;
             var a = under ? World.water : World.air;
@@ -857,8 +899,9 @@ namespace DeepSeaDive.Game
                 Torch.transform.localPosition = new Vector3(0.05f, -0.05f, ahead);
             }
             Card.Tick(Time.deltaTime);
-            if (CurrentMode != Mode.Menu && CurrentMode != Mode.Story && Diving && ui.Current == UIScreenId.FerryBoard)
-                Chart.Show(Mood, World.transform.position, World.ferry, player.transform.position, containers);
+            if (ChartUp)
+                Chart.Show(Mood, World.transform.position, World.ferry, player.transform.position, containers, player.yaw,
+                    Steering, Steering || OnDeck, ChartSignal, ChartHeart, LooseTrash());
             else Chart.Hide();
             Signs.Show(places, view, ui.Current == UIScreenId.Hud && !Diving && !Filming && black < 0.5f);
         }

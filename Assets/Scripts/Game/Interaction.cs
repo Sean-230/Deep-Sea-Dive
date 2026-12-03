@@ -91,6 +91,7 @@ namespace DeepSeaDive.Game
             foreach (var item in game.World.GetComponentsInChildren<WorldItem>())
             {
                 if (player.Swimming && game.inventory.cargo.Contains(item)) continue;     // not through the hull
+                if (!game.Mission && GameDirector.IsFragment(item) && game.inventory.cargo.Contains(item)) continue;     // safe in the cargo (GDD 15.8)
                 var b = item.Bounds;
                 var axis = player.transform.position;
                 axis.y = Mathf.Clamp(b.center.y, axis.y, axis.y + PlayerController.EyeHeight);
@@ -105,6 +106,11 @@ namespace DeepSeaDive.Game
                 var item = Target;
                 Prompt = UIStrings.PickUp.Replace("{item}", item.data.displayName);
                 use = () => game.inventory.PickUp(item);
+                return;
+            }
+            if (game.CanPlant)
+            {
+                Prompt = UIStrings.PlaceFragment + (game.PlantProgress > 0 ? " " + Mathf.RoundToInt(game.PlantProgress * 100) + "%" : "");
                 return;
             }
             holdBox = null;

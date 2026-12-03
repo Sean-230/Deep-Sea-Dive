@@ -291,6 +291,9 @@ public static class UIVerify
         report.Add("info  flow: play, six story pages, a day, sell, quota, game over");
         Reset();
         yield return Wait(1);
+        yield return Click(UIStrings.Play); At(UIScreenId.Confirm);     // the preview has a save
+        ui.PressEscape(); At(UIScreenId.MainMenu);
+        ui.SetHasSave(false);
         yield return Click(UIStrings.Play); At(UIScreenId.Intro);
         for (int i = 0; i < 5; i++) yield return Click(UIStrings.Continue);
         Check(ui.Current == UIScreenId.Intro && ui.View<IntroView>().body.text == UIStrings.Opening[5], "  sixth page is the last story page");
@@ -566,7 +569,7 @@ public static class UIVerify
         for (int page = 0; page < UIStrings.Opening.Length; page++)
         {
             int n = page;
-            yield return Shot("03_intro_" + (n + 1), () => { ui.Do(UIAction.NewGame); for (int i = 0; i < n; i++) ui.Do(UIAction.IntroNext); });
+            yield return Shot("03_intro_" + (n + 1), () => { ui.SetHasSave(false); ui.Do(UIAction.NewGame); for (int i = 0; i < n; i++) ui.Do(UIAction.IntroNext); });
         }
         yield return S("04_base", UIScreenId.Base);
         yield return S("05_pause", UIScreenId.Hud, UIScreenId.Pause);

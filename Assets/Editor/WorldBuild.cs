@@ -37,7 +37,7 @@ public static class WorldBuild
         { "Structure Asset", new[] { "struct_feri", "struct_area_kargo", "struct_rak_feri", "struct_terminal", "struct_meja_analisis", "struct_perahu_karam", "struct_kapal_kargo" } },
         { "Map Asset", new[] { "map_batu_01", "map_batu_02", "map_batu_03", "map_dasar_laut", "map_gumpalan_plastik", "map_ocean_fragment",
             "map_rumput_laut_01", "map_rumput_laut_02", "map_karang_01", "map_karang_02", "map_karang_03", "map_karang_lengkung",
-            "map_jaring_hantu", "map_drum_limbah", "map_kolam_racun", "map_jurang" } },
+            "map_jaring_hantu", "map_drum_limbah", "map_kolam_racun", "map_jurang", "map_heart_of_ocean" } },
         { "Trash Asset", Junk },
         { "Loot Asset", new[] { "loot_tong_sampah", "loot_peti_kayu", "loot_kulkas", "loot_kontainer" } },
         { "Utility Asset", new[] { "util_tabung", "util_grappling", "util_scooter", "util_senter_upgrade", "util_gear_expert", "util_flare" } },
@@ -52,6 +52,7 @@ public static class WorldBuild
     static readonly Dictionary<string, string[]> Loops = new Dictionary<string, string[]> {
         { "player_tangan", new[] { "idle", "renang", "bawa_2tangan", "scooter", "radar_tahan" } },
         { "player_penyelam", new[] { "idle", "renang" } },
+        { "map_heart_of_ocean", new[] { "redup", "denyut" } },
         { "enemy_ikan_buntal", new[] { "renang", "pingsan" } },
         { "enemy_ikan_mutan", new[] { "renang" } },
         { "enemy_ubur_kresek", new[] { "melayang", "pingsan" } }, { "enemy_kepiting_kaleng", new[] { "diam", "jalan", "pingsan" } },
@@ -73,6 +74,7 @@ public static class WorldBuild
         foreach (var c in NewCreatures) BuildCreature(c.id, Prefabs + "Creatures/" + c.id + ".prefab", c.start, false);
         BuildCreature("player_tangan", Prefabs + "PlayerHands.prefab", "idle", true);
         BuildCreature("player_penyelam", Prefabs + "PlayerDiver.prefab", "idle", false);     // the diver on deck in the sail-off shot
+        BuildCreature("map_heart_of_ocean", Prefabs + "HeartOfOcean.prefab", "redup", false);
         WorldBuildIsland.Build();
         WorldBuildDive.Build();
         AssetDatabase.SaveAssets();
@@ -239,7 +241,7 @@ public static class WorldBuild
             stars.transform.localScale = Vector3.one * 0.55f;     // small enough to keep the fish in sight
             stars.SetActive(false);
         }
-        else if (asset != "enemy_bulu_babi" && asset != "enemy_ikan_mutan" && asset != "player_penyelam")     // immune to stun, and a swarm (GDD 7.3, 7.7); the diver is no creature
+        else if (asset != "enemy_bulu_babi" && asset != "enemy_ikan_mutan" && asset != "player_penyelam" && asset != "map_heart_of_ocean")     // immune to stun, and a swarm (GDD 7.3, 7.7); the diver is no creature
         {
             var rs = go.GetComponentsInChildren<Renderer>();
             var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);

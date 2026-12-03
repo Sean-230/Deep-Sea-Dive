@@ -607,6 +607,7 @@ MonoBehaviour:
   buttonLabel: {fileID: 6084766362115113118}
   price: {fileID: 0}
   button: {fileID: 8050497666833242479}
+  buyLabel: Buy
   lockMark: {fileID: 0}
   checkMark: {fileID: 0}
 --- !u!1 &8731105130993203153
