@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DeepSeaDive.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 namespace DeepSeaDive.Game
@@ -10,7 +11,7 @@ namespace DeepSeaDive.Game
     // The five island games (GDD 18.2). They only run for Rowan on the island, pay no Credits and are not saved.
     public class MiniGames
     {
-        public const float LeaveRange = 3, TargetHeight = 0.88f, TargetRadius = 0.5f, BoltRange = 40;
+        public const float LeaveRange = 3, TargetHeight = 0.88f, TargetRadius = 0.5f, BoltRange = 40, ZoneHalf = 0.1f;
         // Which bin each piece of trash belongs in: Plastic, Metal, Glass, Special.
         public static readonly string[][] Bins =
         {
@@ -31,11 +32,16 @@ namespace DeepSeaDive.Game
         public int Best { get; private set; }
         public int Harvest { get; private set; }
         public int Planted { get; private set; }
-        // Sorting: the piece on the table and its bin. Fishing: 0 lowering, 1 waiting, 2 pull, 3 showing the catch.
+        // Sorting: the piece on the table and its bin. Fishing: 0 lowering, 1 waiting, 2 bite, 3 reeling, 4 showing the catch.
         public string Item { get; private set; }
         public int Bin { get; private set; }
         public int Step { get; private set; }
         public float Left { get; private set; }
+        // Reeling: the marker and the zone it must stay in (0 bottom .. 1 top), the catch meter and the line tension.
+        public float Marker { get; private set; }
+        public float Zone { get; private set; }
+        public float Catch { get; private set; }
+        public float Strain { get; private set; }
 
         float reload, wait;
         int round, right;
@@ -49,6 +55,8 @@ namespace DeepSeaDive.Game
         // Fishing
         Vector3 water;
         GameObject caught;
+        float zoneSeed, zoneSpeed;
+        Reel reel;
 
         public MiniGames(GameDirector game) { this.game = game; }
 
@@ -150,7 +158,7 @@ namespace DeepSeaDive.Game
             bool quit = keys != null && keys.eKey.wasPressedThisFrame;
             if (new Vector2(d.x, d.z).magnitude > LeaveRange) { Finish(); return; }
             if (active.kind == MiniGameKind.Range) Range(dt, mouse, quit);
-            else if (active.kind == MiniGameKind.Fishing) Fish(dt, quit);
+            else if (active.kind == MiniGameKind.Fishing) Fish(dt, quit, mouse);
             else Sort(keys, quit);
             Say();
         }
@@ -161,7 +169,7 @@ namespace DeepSeaDive.Game
             if (!active) return;
             if (active.kind == MiniGameKind.Range)
                 Prompt = UIStrings.RangePlay.Replace("{time}", Mathf.CeilToInt(Left).ToString()).Replace("{score}", Score.ToString());
-            else if (active.kind == MiniGameKind.Fishing) Prompt = Step == 2 ? UIStrings.FishingPull : Step == 3 ? "" : UIStrings.FishingWait;
+            else if (active.kind == MiniGameKind.Fishing) Prompt = Step == 2 ? UIStrings.FishingBite : Step == 3 ? UIStrings.FishingReel : Step == 4 ? "" : UIStrings.FishingWait;
             else Prompt = UIStrings.SortAsk.Replace("{item}", Data.Item(Item).displayName);
         }
 
@@ -189,6 +197,7 @@ namespace DeepSeaDive.Game
             if (game.hands) game.hands.Gun = null;
             if (!spot) return;
             if (spot.kind == MiniGameKind.Fishing) spot.tool.transform.position = water;   // the next cast starts from the authored point
+            if (reel != null && reel.root != null) reel.root.SetActive(false);
             if (spot.tool) spot.tool.SetActive(false);
             if (spot.extra) spot.extra.SetActive(false);
             // the range targets go back to where they stand, then away
@@ -306,7 +315,7 @@ namespace DeepSeaDive.Game
             rope.localScale = new Vector3(1, 1, to.magnitude);
         }
 
-        void Fish(float dt, bool pull)
+        void Fish(float dt, bool quit, Mouse mouse)
         {
             wait -= dt;
             var magnet = active.tool.transform;
@@ -320,7 +329,7 @@ namespace DeepSeaDive.Game
             }
             else if (Step == 1)
             {
-                if (pull) { EndCast(UIStrings.FishingEarly); return; }
+                if (quit) { EndCast(UIStrings.FishingEarly); return; }
                 if (wait > 0) return;
                 Step = 2;
                 wait = Data.biteWindow;
@@ -329,38 +338,134 @@ namespace DeepSeaDive.Game
             else if (Step == 2)
             {
                 Hang(water + Vector3.up * (-0.1f + Mathf.Sin(wait * 30) * 0.08f));
-                if (pull)
-                {
-                    int i = Random.Range(0, active.models.Length);
-                    Item = active.ids[i];
-                    caught = active.models[i];
-                    caught.SetActive(true);
-                    Step = 3;
-                    wait = 3;
-                    game.inventory.CountTrash();
-                    var name = Data.Item(Item).displayName;
-                    game.ui.ShowMessage(name + ": " + UIStrings.Fact(name), 5);
-                    game.sound.Play("sfx_ambil");
-                }
+                if (mouse != null && mouse.leftButton.wasPressedThisFrame) Hook();
                 else if (wait <= 0) EndCast(UIStrings.FishingLost);
             }
+            else if (Step == 3) Fight(dt, mouse != null && mouse.leftButton.isPressed);
             else
             {
                 // The catch rises out of the water, hanging under the magnet.
-                var at = new Vector3(magnet.position.x, Mathf.MoveTowards(magnet.position.y, water.y + 1.7f, dt * 1.5f), magnet.position.z);
-                Hang(at);
-                var renderers = caught.GetComponentsInChildren<Renderer>();
-                var bounds = renderers[0].bounds;
-                foreach (var r in renderers) bounds.Encapsulate(r.bounds);
-                caught.transform.position += new Vector3(at.x, at.y - bounds.extents.y, at.z) - bounds.center;
+                Carry(new Vector3(magnet.position.x, Mathf.MoveTowards(magnet.position.y, water.y + 1.7f, dt * 1.5f), magnet.position.z));
                 if (wait <= 0) EndCast(null);
             }
+        }
+
+        // The bite: whatever is on the magnet is hooked, and the reel starts.
+        void Hook()
+        {
+            int i = Random.Range(0, active.models.Length);
+            Item = active.ids[i];
+            caught = active.models[i];
+            caught.SetActive(true);
+            var data = Data.Item(Item);
+            zoneSeed = Random.Range(0f, 100f);
+            zoneSpeed = 0.6f + 0.15f * data.weight + 0.15f * data.rarity;     // heavier and rarer catches wriggle faster
+            Marker = 0.5f; Catch = 0.3f; Strain = 0; clock = 0;
+            Step = 3;
+            Ui().root.SetActive(true);
+            game.sound.Play("sfx_lepas");
+        }
+
+        // Hold LEFT MOUSE to reel up, let go to drop. The marker inside the zone fills the catch meter; outside it the
+        // meter drains and the line tenses. The catch is lost when the meter is empty, the line snaps at full tension.
+        void Fight(float dt, bool reeling)
+        {
+            clock += dt;
+            Marker = Mathf.Clamp01(Marker + dt * (reeling ? 1.2f : -0.8f));
+            // Perlin noise gives an erratic but smooth wriggle, never a jump.
+            Zone = Mathf.Clamp(0.5f + 1.8f * (Mathf.PerlinNoise(zoneSeed, clock * zoneSpeed) - 0.5f), 0.1f, 0.9f);
+            bool inside = Mathf.Abs(Marker - Zone) <= ZoneHalf;
+            Catch = Mathf.Clamp01(Catch + dt * (inside ? 0.2f : -0.2f));
+            Strain = Mathf.Clamp01(Strain + dt * (inside ? -0.3f : 0.4f));
+            Carry(water + Vector3.up * Mathf.Lerp(-0.1f, 1.3f, Catch));     // the catch comes up with the meter
+            ShowReel();
+            if (Catch >= 1) Landed();
+            else if (Catch <= 0) EndCast(UIStrings.FishingLost);
+            else if (Strain >= 1) EndCast(UIStrings.FishingSnap);
+        }
+
+        void Landed()
+        {
+            Step = 4;
+            wait = 3;
+            Ui().root.SetActive(false);
+            game.inventory.CountTrash();
+            var name = Data.Item(Item).displayName;
+            game.ui.ShowMessage(name + ": " + UIStrings.Fact(name), 5);
+            game.sound.Play("sfx_ambil");
+        }
+
+        // Hangs the magnet at a point and carries the catch under it.
+        void Carry(Vector3 at)
+        {
+            Hang(at);
+            var renderers = caught.GetComponentsInChildren<Renderer>();
+            var bounds = renderers[0].bounds;
+            foreach (var r in renderers) bounds.Encapsulate(r.bounds);
+            caught.transform.position += new Vector3(at.x, at.y - bounds.extents.y, at.z) - bounds.center;
         }
 
         void EndCast(string message)
         {
             if (message != null) game.ui.ShowMessage(message, 4);
             Stop();
+        }
+
+        // ---------------------------------------------------------------- reel bar
+
+        class Reel { public GameObject root; public RectTransform zone, marker, catchMeter, strain; }
+        const float BarHeight = 420;
+        static readonly Color PanelColor = new Color(0, 0, 0, 0.55f), ZoneColor = new Color32(0x7F, 0xE0, 0x9A, 150),
+            MarkerColor = Color.white, CatchColor = new Color32(0x6F, 0xD0, 0x6A, 255), TenseColor = new Color32(0xD6, 0x4A, 0x3C, 255);
+
+        // The reel bar beside the middle of the screen, built once: the panel, the zone, the marker, the catch meter (left)
+        // and the line tension (right).
+        Reel Ui()
+        {
+            if (reel != null && reel.root != null) return reel;
+            var go = new GameObject("ReelBar", typeof(Canvas), typeof(CanvasScaler));
+            var canvas = go.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 5;
+            var scaler = go.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = 0.5f;
+            reel = new Reel { root = go };
+            Span(Part(go.transform, PanelColor, 0, 96), 0, 1);
+            reel.strain = Part(go.transform, TenseColor, -26, 16);
+            reel.catchMeter = Part(go.transform, CatchColor, 26, 16);
+            reel.zone = Part(go.transform, ZoneColor, 0, 40);
+            reel.marker = Part(go.transform, MarkerColor, 0, 64);
+            go.SetActive(false);
+            return reel;
+        }
+
+        static RectTransform Part(Transform parent, Color color, float x, float width)
+        {
+            var go = new GameObject("Part", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            go.GetComponent<Image>().color = color;
+            var r = (RectTransform)go.transform;
+            r.anchorMin = r.anchorMax = new Vector2(0.5f, 0.5f);
+            r.pivot = new Vector2(0.5f, 0);
+            r.anchoredPosition = new Vector2(x, 0);
+            r.sizeDelta = new Vector2(width, 0);
+            return r;
+        }
+
+        // Stretches a part from one height to another, 0 at the bottom of the bar and 1 at the top.
+        static void Span(RectTransform r, float from, float to)
+        {
+            r.anchoredPosition = new Vector2(r.anchoredPosition.x, -BarHeight / 2 + from * BarHeight);
+            r.sizeDelta = new Vector2(r.sizeDelta.x, (to - from) * BarHeight);
+        }
+
+        void ShowReel()
+        {
+            var r = Ui();
+            Span(r.zone, Zone - ZoneHalf, Zone + ZoneHalf);
+            Span(r.marker, Marker - 0.01f, Marker + 0.01f);
+            Span(r.catchMeter, 0, Catch);
+            Span(r.strain, 0, Strain);
         }
 
         // ---------------------------------------------------------------- trash sorting

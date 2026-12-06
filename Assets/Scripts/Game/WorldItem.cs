@@ -14,6 +14,11 @@ namespace DeepSeaDive.Game
         public bool earlier;            // already in the cargo when the expedition began
 
         public Vector3 GripPoint { get; private set; }     // where a weapon is held, in the model's own space
+        public bool Focused;            // the one under the crosshair or in reach: its halo is stronger
+        public Light Halo { get; private set; }
+
+        // Teal for trash, gold for tools and loot: readable in the murky Plastic Cove water.
+        public static readonly Color TrashGlow = new Color(0.3f, 1f, 0.75f), LootGlow = new Color(1f, 0.8f, 0.25f);
 
         Transform home;
         Vector3 homeScale;
@@ -29,10 +34,31 @@ namespace DeepSeaDive.Game
             item.data = data;
             item.home = parent;
             item.homeScale = go.transform.localScale;
+            // The Fragment has its own glow (GameDirector.SpawnFragment).
+            if (data.id != "map_ocean_fragment") item.Halo = AddHalo(go.transform, data.junk ? TrashGlow : LootGlow, 1.2f);
             // The weapons point along +Z; the hand closes a fifth of the way up from the back end.
             var b = item.Bounds;
             item.GripPoint = Vector3.forward * Mathf.Min(0, b.min.z - go.transform.position.z + 0.2f * b.size.z);
             return item;
+        }
+
+        public static Light AddHalo(Transform parent, Color color, float range)
+        {
+            var light = new GameObject("Halo").AddComponent<Light>();
+            light.transform.SetParent(parent, false);
+            light.transform.localPosition = Vector3.up * 0.2f;
+            light.type = LightType.Point;
+            light.color = color;
+            light.range = range;
+            return light;
+        }
+
+        // The halo breathes; the one in focus shines about three times as bright.
+        public static float Pulse(bool focused) => (focused ? 1.6f : 0.5f) * (0.8f + 0.2f * Mathf.Sin(Time.time * 4));
+
+        public void Glow(bool on)
+        {
+            if (Halo) Halo.enabled = on;
         }
 
         public Bounds Bounds
@@ -54,6 +80,7 @@ namespace DeepSeaDive.Game
             transform.SetParent(camera, false);
             transform.localScale = homeScale;
             gameObject.SetActive(visible);
+            Glow(false);
             if (!visible) return;
             var model = data.prefab ? data.prefab.transform.rotation : Quaternion.identity;
             transform.localRotation = (data.twoHanded ? Quaternion.Euler(0, 25, 0) : Quaternion.Euler(10, -20, -15)) * model;
@@ -74,6 +101,7 @@ namespace DeepSeaDive.Game
             transform.localScale = homeScale;
             transform.rotation = data.prefab ? data.prefab.transform.rotation : Quaternion.identity;
             transform.position = from;
+            Glow(true);
             sinkTo = ground + (from.y - Bounds.min.y);
             sinkSpeed = speed;
             if (speed <= 0 || sinkTo >= from.y) { sinkSpeed = 0; transform.position = new Vector3(from.x, sinkTo, from.z); }
@@ -81,6 +109,7 @@ namespace DeepSeaDive.Game
 
         void Update()
         {
+            if (Halo && Halo.enabled) Halo.intensity = Pulse(Focused);
             if (sinkSpeed <= 0 || Time.deltaTime <= 0) return;
             var p = transform.position;
             p.y = Mathf.MoveTowards(p.y, sinkTo, sinkSpeed * Time.deltaTime);

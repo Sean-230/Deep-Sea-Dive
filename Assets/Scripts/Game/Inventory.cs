@@ -100,6 +100,7 @@ namespace DeepSeaDive.Game
             item.Release(spot + Vector3.up, game.Ground(spot + Vector3.up, area.position.y));
             if (game.Diving && game.World.ferry) item.transform.SetParent(game.World.ferry, true);     // the ferry can be steered
             cargo.Add(item);
+            item.Glow(false);
             if (item.data.junk && !item.counted) { item.counted = true; CountTrash(); }
             if (loud) game.sound.Play("sfx_simpan");
         }

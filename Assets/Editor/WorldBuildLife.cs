@@ -134,12 +134,12 @@ public static class WorldBuildLife
         }
     }
 
-    static Material Mat(string name, float glow = 1, float rim = 0, float sway = 0.35f, float wiggle = 0, float rate = 8, float flap = 0, float pulse = 0, Color? tint = null)
+    static Material Mat(string name, float glow = 1, float rim = 0, float sway = 0.35f, float wiggle = 0, float rate = 8, float flap = 0, float pulse = 0, Color? tint = null, float stroke = 0)
     {
         var mat = WorldBuild.Material("mat_life_" + name, "DeepSeaDive/Life");
         mat.SetColor("_Tint", tint ?? Color.white);
         mat.SetFloat("_Glow", glow); mat.SetFloat("_Rim", rim); mat.SetFloat("_Sway", sway);
-        mat.SetFloat("_Wiggle", wiggle); mat.SetFloat("_WiggleRate", rate); mat.SetFloat("_Flap", flap); mat.SetFloat("_Pulse", pulse);
+        mat.SetFloat("_Wiggle", wiggle); mat.SetFloat("_WiggleRate", rate); mat.SetFloat("_Flap", flap); mat.SetFloat("_Pulse", pulse); mat.SetFloat("_Stroke", stroke);
         mat.enableInstancing = true;
         EditorUtility.SetDirty(mat);
         return mat;
@@ -213,8 +213,12 @@ public static class WorldBuildLife
     }
 
     // Tries places around a centre (or the whole map) until 'count' stood on free sand.
+    // The map is Grow times wider each way: the same decoration per square metre needs Grow squared as many.
+    static int Density(int count) => Mathf.RoundToInt(count * WorldBuildDive.Grow * WorldBuildDive.Grow);
+
     static int Scatter(int count, Vector3? centre, float spread, float clear, Action<Vector3> make)
     {
+        count = Density(count);
         int made = 0;
         float edge = world.halfExtent.x - 3;
         for (int i = 0; i < count * 6 && made < count; i++)
@@ -231,6 +235,7 @@ public static class WorldBuildLife
     // Middles of groves and gardens, spread over the map.
     static List<Vector3> Places(int count, float apart, float near = 7)
     {
+        count = Density(count);
         var found = new List<Vector3>();
         for (int i = 0; i < 900 && found.Count < count; i++)
         {
@@ -488,19 +493,101 @@ public static class WorldBuildLife
         }
     }
 
-    static Mesh TurtleMesh()
+    // Sea turtle, head towards +z: a smooth domed shell with scute colours, a pale plastron, a head and four flippers.
+    // Flipper tips carry uv.y = 1, which the shader strokes (Mat "penyu", stroke). Triangles are wound to the normals.
+    public static Mesh TurtleMesh()
     {
-        var k = new Kit();
-        Color shell = H("#4E7A3A"), edge = H("#8FA85A"), skin = H("#7FA06A"), belly = H("#E2D7A0");
-        k.Ball(Vector3.zero, new Vector3(0.5f, 0.42f, 0.62f), 9, 4, edge, shell, 0.04f, 0.4f);
-        k.Ball(new Vector3(0, -0.03f, 0), new Vector3(0.46f, 0.1f, 0.58f), 9, 3, belly, belly, 0);
-        k.Ball(new Vector3(0, 0.04f, 0.78f), new Vector3(0.13f, 0.12f, 0.2f), 6, 4, skin, skin, 0);
+        var vs = new List<Vector3>(); var ns = new List<Vector3>(); var cs = new List<Color>(); var uv = new List<Vector2>(); var tris = new List<int>();
+        Color plate = H("#4F6E34"), plateLite = H("#6C8A44"), dark = H("#24361A"), seam = H("#BDB47A");
+        Color plastron = H("#E8DCA6"), plastronEdge = H("#B3A46A"), back = H("#6E8E4E"), belly = H("#C9C58A"), beak = H("#3A3A26"), eye = H("#0B0F10");
+
+        Color Lin(Color k) { var l = k.linear; l.a = k.a; return l; }
+
+        void Tri(int a, int b, int c)
+        {
+            if (Vector3.Dot(Vector3.Cross(vs[b] - vs[a], vs[c] - vs[a]), ns[a] + ns[b] + ns[c]) < 0) (b, c) = (c, b);
+            tris.Add(a); tris.Add(b); tris.Add(c);
+        }
+
+        // A grid over u, v in 0..1. f gives the point, a point inside the part (which fixes the normal's side), colour and flap weight.
+        void Patch(int nu, int nv, Func<float, float, int, int, (Vector3 p, Vector3 o, Color c, float w)> f)
+        {
+            int first = vs.Count;
+            for (int j = 0; j <= nv; j++)
+                for (int i = 0; i <= nu; i++)
+                {
+                    float u = i / (float)nu, v = j / (float)nv, e = 0.002f;
+                    var q = f(u, v, i, j);
+                    var du = f(Mathf.Min(u + e, 1), v, i, j).p - f(Mathf.Max(u - e, 0), v, i, j).p;
+                    var dv = f(u, Mathf.Min(v + e, 1), i, j).p - f(u, Mathf.Max(v - e, 0), i, j).p;
+                    var n = Vector3.Cross(du, dv) * 1e4f;     // the cross of two 2 mm steps is under Unity's 1e-5 limit and would normalise to zero
+                    n = n.sqrMagnitude > 1e-4f ? n.normalized : (q.p - q.o).normalized;
+                    if (Vector3.Dot(n, q.p - q.o) < 0) n = -n;
+                    vs.Add(q.p); ns.Add(n); cs.Add(Lin(q.c)); uv.Add(new Vector2(0, q.w));
+                }
+            int row = nu + 1;
+            for (int j = 0; j < nv; j++)
+                for (int i = 0; i < nu; i++)
+                {
+                    int a = first + j * row + i;
+                    Tri(a, a + 1, a + row + 1); Tri(a, a + row + 1, a + row);
+                }
+        }
+
+        // An ellipsoid from latitude la to lb (radians); colour runs from a at la to b at lb.
+        void Ell(Vector3 c, Vector3 r, float la, float lb, Color a, Color b, int nu = 10, int nv = 6)
+        {
+            Patch(nu, nv, (u, v, i, j) =>
+            {
+                float lat = Mathf.Lerp(la, lb, v), lon = u * Mathf.PI * 2;
+                var d = new Vector3(Mathf.Cos(lat) * Mathf.Cos(lon), Mathf.Sin(lat), Mathf.Cos(lat) * Mathf.Sin(lon));
+                return (c + Vector3.Scale(d, r), c, Color.Lerp(a, b, v), 0f);
+            });
+        }
+
+        // A paddle from root to tip: an oval section that thins towards the tip.
+        void Flipper(Vector3 root, Vector3 tip, float chord, float thick)
+        {
+            Vector3 across = Vector3.Cross((tip - root).normalized, Vector3.up).normalized;
+            Patch(8, 10, (u, v, i, j) =>
+            {
+                float g = Mathf.Pow(Mathf.Sin(Mathf.PI * (0.06f + 0.9f * v)), 0.5f), a = u * Mathf.PI * 2;
+                Vector3 o = Vector3.Lerp(root, tip, v);
+                Vector3 p = o + across * Mathf.Cos(a) * chord * g + Vector3.up * Mathf.Sin(a) * thick * g;
+                return (p, o, Color.Lerp(belly, back, (Mathf.Sin(a) + 1) / 2), v);
+            });
+        }
+
+        // Carapace: half-ellipse rings from the tail (s = 0) to the front (s = 1), a slight spine ridge, scutes in colour.
+        Patch(16, 20, (t, s, i, j) =>
+        {
+            float g = Mathf.Max(0, Mathf.Sin(Mathf.PI * s));     // sin(pi) is a hair below 0: keeps Pow off negatives (NaN)
+            float ws = Mathf.Pow(g, 0.45f) * (1.1f - 0.3f * s), hs = Mathf.Pow(g, 0.6f);
+            float ang = t * Mathf.PI, x = 0.42f * ws * Mathf.Cos(ang);
+            var p = new Vector3(x, 0.2f * hs * Mathf.Sin(ang) + 0.02f * hs * Mathf.Exp(-x * x / 0.002f), -0.62f + 1.24f * s);
+            float ax = Mathf.Abs(Mathf.Cos(ang));       // 0 on the spine, 1 at the rim
+            bool edge = Mathf.Sin(ang) < 0.25f;
+            bool seamHere = (ax < 0.35f ? j % 4 == 0 : (j + 2) % 4 == 0) || Mathf.Abs(ax - 0.35f) < 0.04f;
+            Color c = edge ? dark : seamHere ? seam : Color.Lerp(plate, plateLite, ((j / 4) * 7 + i * 3) % 5 * 0.06f);
+            return (p, Vector3.zero, c, 0f);
+        });
+
+        Ell(Vector3.zero, new Vector3(0.4f, 0.07f, 0.6f), -Mathf.PI / 2, 0, plastron, plastronEdge, 16, 8);    // plastron
+        Ell(new Vector3(0, 0.03f, 0.74f), new Vector3(0.12f, 0.1f, 0.16f), -Mathf.PI / 2, Mathf.PI / 2, belly, back);
+        Ell(new Vector3(0, 0.02f, 0.6f), new Vector3(0.1f, 0.09f, 0.1f), -Mathf.PI / 2, Mathf.PI / 2, back, back);
+        Ell(new Vector3(0, 0, 0.86f), new Vector3(0.07f, 0.05f, 0.06f), -Mathf.PI / 2, Mathf.PI / 2, beak, beak);
+        Ell(new Vector3(0, -0.02f, -0.64f), new Vector3(0.05f, 0.04f, 0.1f), -Mathf.PI / 2, Mathf.PI / 2, back, belly);
         foreach (var s in new[] { -1f, 1f })
         {
-            k.Blade(new Vector3(0.35f * s, 0, 0.35f), new Vector3(1.15f * s, -0.05f, -0.1f), 0.2f, skin, edge, 0, 0);
-            k.Blade(new Vector3(0.3f * s, 0, -0.45f), new Vector3(0.6f * s, -0.03f, -0.85f), 0.13f, skin, edge, 0, 0);
+            Ell(new Vector3(0.105f * s, 0.075f, 0.79f), new Vector3(0.03f, 0.03f, 0.03f), -Mathf.PI / 2, Mathf.PI / 2, eye, eye, 6, 4);
+            Flipper(new Vector3(0.3f * s, 0, 0.2f), new Vector3(1.25f * s, -0.02f, -0.45f), 0.13f, 0.035f);
+            Flipper(new Vector3(0.28f * s, -0.03f, -0.42f), new Vector3(0.62f * s, -0.04f, -0.85f), 0.07f, 0.025f);
         }
-        return k.Save("penyu");
+
+        var m = M.MeshAsset("life_penyu", vs.ToArray(), tris.ToArray());
+        m.SetColors(cs); m.SetUVs(0, uv); m.SetNormals(ns);
+        EditorUtility.SetDirty(m);
+        return m;
     }
 
     static Mesh MantaMesh()
@@ -758,7 +845,7 @@ public static class WorldBuildLife
         School("dive", silver, new Vector3(7, -5, 3), 160, 8, 1.4f, 2.2f, 0.3f);
         foreach (var at in Places(4, 16)) School("reef", clown, at + Vector3.up * 2.2f, 60, 4, 0.9f, 1.3f, 0.3f);
         var turtle = TurtleMesh();
-        var skin = Mat("penyu", sway: 0, flap: 0.28f);
+        var skin = Mat("penyu", sway: 0, stroke: 0.1f);
         Drift("Turtle", turtle, skin, new Vector3(0, -6, 0), new Vector2(17, 12), 1.1f, 0.8f, 1.5f);
         Drift("Turtle", turtle, skin, new Vector3(-12, -5, 8), new Vector2(9, 12), 0.9f, 0.7f, 1.1f);
         Drift("Turtle", turtle, skin, new Vector3(10, -7.5f, -12), new Vector2(11, 8), 1, 0.6f, 1.3f);

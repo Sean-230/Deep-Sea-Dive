@@ -99,6 +99,18 @@ public static partial class GameVerify
         yield return Press(Key.M);
         Check(!ui.Hud.RadarOpen, "M lowers the arm radar");
 
+        // In a dive: the arm radar shows the trash still in the sea, and each piece wears its halo (teal trash, gold loot).
+        yield return DiveByWalking();
+        yield return Press(Key.M);
+        yield return Seconds(1);
+        int dots = ui.Hud.radar.ActiveJunk;
+        Check(ui.Hud.RadarOpen && dots > 0 && dots <= RadarView.JunkDots, $"diving, the arm radar shows {dots} trash dots");
+        Check(game.LooseTrash().All(i => i.Halo && i.Halo.color == WorldItem.TrashGlow) && game.Containers.Where(b => b && !b.Opened).All(b => b.Halo && b.Halo.color == WorldItem.LootGlow),
+            "trash has the teal halo and the containers the gold one");
+        yield return Shot("dive_trash_radar");
+        yield return Press(Key.M);
+        yield return HeadHome();
+
         // The sea clear of trash: no dots and no key row for it. It removes every piece, so it is the last trash check.
         yield return HeadHome();
         foreach (var piece in game.LooseTrash().ToList()) UnityEngine.Object.Destroy(piece.gameObject);

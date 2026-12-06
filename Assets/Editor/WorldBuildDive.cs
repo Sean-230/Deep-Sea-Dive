@@ -9,6 +9,8 @@ public static class WorldBuildDive
     public static readonly string[] Scenes = { "Map1_TelukPlastik", "Map2_KarangMati", "Map3_KuburanKapal", "Map4_Palung" };
     public static readonly string[] Names = { "DiveSite", "DiveSite_Karang", "DiveSite_Kapal", "DiveSite_Palung" };
     static readonly float[] Half = { 39f, 49f, 49f, 59f }, Depth = { 12f, 20f, 30f, 50f };
+    // Each map is stretched about its middle: 1.22 times wider each way, 1.5 times the area. Decoration counts follow (WorldBuildLife).
+    public const float Grow = 1.22f;
     static readonly string[] OnBoard = { "struct_feri", "struct_area_kargo", "struct_rak_feri" };
     public const float RockTop = -0.4f;     // boundary rocks stay under the surface: above water it is open sea
 
@@ -28,7 +30,8 @@ public static class WorldBuildDive
     static void Build(int map)
     {
         var data = M.Load(Scenes[map]);
-        float halfExtent = Half[map];
+        Stretch(data);
+        float halfExtent = Half[map] * Grow;
         var root = new GameObject(Names[map]);
         var world = root.AddComponent<WorldRoot>();
         var look = WorldBuildMood.Maps[map];
@@ -40,11 +43,13 @@ public static class WorldBuildDive
         var env = new GameObject("Environment").transform; env.SetParent(root.transform, false);
         var ferry = new GameObject("Ferry").transform; ferry.SetParent(root.transform, false);
         world.ferry = ferry;
+        WorldBuildMood.Feel(ferry);
         float floor = 0f;
         if (map == 3)       // the trench floor is one mesh of its own, authored 50 m down
         {
             var trench = WorldBuild.Spawn("map_jurang", env);
             trench.transform.position = M.U(0f, 0f, -Depth[map]);
+            trench.transform.localScale = Vector3.Scale(trench.transform.localScale, new Vector3(Grow, 1f, Grow));
             M.Collide(trench); M.Static(trench);
             floor = trench.GetComponentInChildren<Renderer>().bounds.min.y;
         }
@@ -128,6 +133,20 @@ public static class WorldBuildDive
         mood.chartHalf = halfExtent;
 
         WorldBuild.Save(root, WorldBuild.Prefabs + Names[map] + ".prefab");
+    }
+
+    // The map file is drawn for the old size: every place and horizontal size grows by Grow about the origin, where the
+    // ferry starts. Vertical numbers stay, so the seabed still meets the rocks and the wrecks keep their height.
+    static void Stretch(M.MapData data)
+    {
+        foreach (var o in data.objects)
+        {
+            if (OnBoard.Contains(o.asset)) continue;
+            o.pos[0] *= Grow; o.pos[1] *= Grow;
+            o.scale[0] *= Grow; o.scale[1] *= Grow;
+        }
+        foreach (var s in data.spawns) { s.pos[0] *= Grow; s.pos[1] *= Grow; }
+        foreach (var h in data.hazards) { h.pos[0] *= Grow; h.pos[1] *= Grow; h.radius *= Grow; }
     }
 
     static void TutorialSpots(Transform points, Transform env)

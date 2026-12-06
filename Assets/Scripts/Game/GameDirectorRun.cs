@@ -14,7 +14,7 @@ namespace DeepSeaDive.Game
         public const float DaySeconds = 900, DeathCost = 120, SwarmBite = 5;
         static readonly int[] Quotas = { 450, 600, 750, 950, 1150, 1300, 1450, 1600 };
         static readonly float[] PriceFactor = { 0.65f, 0.8f, 0.95f, 1.1f };
-        static readonly int[] JunkPerDay = { 19, 15, 12, 11 };
+        static readonly int[] JunkPerDay = { 28, 22, 18, 16 };   // 19, 15, 12, 11 on the old maps: the same per square metre
         static readonly float[][] Rarity =      // Common, Uncommon, Rare, Legendary (GDD 8.1)
         {
             new[] { 0.50f, 0.28f, 0.12f, 0.10f }, new[] { 0.35f, 0.32f, 0.18f, 0.15f },

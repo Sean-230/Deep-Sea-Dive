@@ -31,6 +31,7 @@ namespace DeepSeaDive.Game
         Vector3 swim, landed;       // swim: the swim velocity in m/s; landed: the walk's horizontal speed, carried into the water
         float stroke, strokeOn, bobWeight, bobT, bobLast, swimOn, side, spin;
         const float RollStrafe = 3, RollTurn = 2, TurnFast = 180;     // degrees; turning at 180 deg/s counts as fast
+        const float FastStroke = 1.4f, FastBob = 1.5f;     // Shift: the arm strokes 40% quicker and the view bobs 50% more
         Vector3 hookAt;
         const float KnockSeconds = 0.5f;     // a sting's push fades over this; 6 m/s then covers 1.5 m
         Vector3 knock;
@@ -120,7 +121,7 @@ namespace DeepSeaDive.Game
                 // The arm stroke swings the top speed while the diver swims under its own power; a push from rest starts a new stroke.
                 bool own = wish.sqrMagnitude > 0.01f && !scooting && !Held && !Hooked;
                 if (own && swim.sqrMagnitude < 0.01f) stroke = 0;
-                if (own) stroke += dt;
+                if (own) stroke += dt * (Fast ? FastStroke : 1);
                 strokeOn = Mathf.Lerp(strokeOn, own ? 1 : 0, 1 - Mathf.Exp(-4 * dt));
                 var wanted = wish * speed * (1 + data.strokeSwing * strokeOn * Mathf.Sin(2 * Mathf.PI * stroke / data.strokeSeconds));
                 if (Held) swim = Vector3.MoveTowards(swim, Vector3.zero, data.swimHeldStop * dt);     // a net stops the diver at once
@@ -134,7 +135,7 @@ namespace DeepSeaDive.Game
 
                 bool still = wish.sqrMagnitude <= 0.01f && !Held && !Hooked && knockLeft <= 0;
                 velocity = swim;
-                fall = Mathf.MoveTowards(fall, 0, 10 * dt);     // the splash slows down
+                fall = Mathf.MoveTowards(fall, 0, 5 * dt);     // the plunge: about 1.6 m under from the deck
                 velocity.y += fall;
                 if (knockLeft > 0) { velocity += knock * (knockLeft / KnockSeconds); knockLeft -= dt; }
                 // Buoyancy: at rest the diver keeps its depth, and near the surface it bobs. The surface limit below still holds.
@@ -190,11 +191,6 @@ namespace DeepSeaDive.Game
                 Grab();
                 return;
             }
-            if (!Swimming && game.Diving && WalkingOutAtGap(move))
-            {
-                Jump(game.Point(PointId.DivePoint), game.SafeCenter);
-                return;
-            }
 
             var p = transform.position;
             var inside = game.Clamp(p, 0.5f);
@@ -212,7 +208,7 @@ namespace DeepSeaDive.Game
             side = Mathf.Lerp(side, strafe, ease);
             spin = Mathf.Lerp(spin, Mathf.Clamp(turnRate / TurnFast, -1, 1), ease);
             Roll = -(RollStrafe * side + RollTurn * spin) * swimOn;     // a lean into the move: the right side dips for a turn to the right
-            SwimSway = new Vector2(side * swimOn, strokeOn * Mathf.Sin(2 * Mathf.PI * stroke / game.data.strokeSeconds) * swimOn);
+            SwimSway = new Vector2(side * swimOn, strokeOn * Mathf.Sin(2 * Mathf.PI * stroke / game.data.strokeSeconds) * swimOn * (Fast ? FastBob : 1));
         }
 
         // Q: hooks the solid thing the diver looks at (not an enemy, a fish or the player), or lets go. Only while swimming.
@@ -251,21 +247,6 @@ namespace DeepSeaDive.Game
         {
             Hooked = false;
             hookReady = HookCooldown;
-        }
-
-        // Walking within 1.5 m of the rail gap, any of W A S D, and within 60 degrees of straight out, is the dive: the same jump
-        // as the Tutorial's drag. Along the rail or inward does not count, so climbing back onto the deck does not dive again.
-        bool WalkingOutAtGap(Vector3 move)
-        {
-            var gap = game.Point(PointId.DivePoint);
-            if (!gap || move.sqrMagnitude < 0.01f) return false;
-            var d = gap.position - transform.position;
-            d.y = 0;
-            var walk = transform.rotation * move;
-            walk.y = 0;
-            var outward = gap.forward;
-            outward.y = 0;
-            return d.magnitude <= 1.5f && Vector3.Dot(outward.normalized, walk.normalized) > 0.5f;
         }
 
         // Over the side at the dive point, away from the middle of the ferry.

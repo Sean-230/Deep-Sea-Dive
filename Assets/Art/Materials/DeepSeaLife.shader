@@ -12,6 +12,7 @@ Shader "DeepSeaDive/Life"
         _WiggleRate ("Wiggle speed", Float) = 8
         _Flap ("Wing flap", Float) = 0
         _Pulse ("Bell pulse", Float) = 0
+        _Stroke ("Flipper stroke", Float) = 0
     }
     SubShader
     {
@@ -23,7 +24,7 @@ Shader "DeepSeaDive/Life"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
         CBUFFER_START(UnityPerMaterial)
             float4 _Tint;
-            float _Glow, _Rim, _Sway, _Wiggle, _WiggleRate, _Flap, _Pulse;
+            float _Glow, _Rim, _Sway, _Wiggle, _WiggleRate, _Flap, _Pulse, _Stroke;
         CBUFFER_END
 
         struct A { float4 os : POSITION; float3 n : NORMAL; float4 col : COLOR; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
@@ -35,6 +36,7 @@ Shader "DeepSeaDive/Life"
             float t = _Time.y;
             p.x += _Wiggle * sin(t * _WiggleRate + seed - p.z * 2.2 / max(_Wiggle * 8, 0.35)) * saturate(0.35 - p.z / max(_Wiggle * 8, 0.35));
             p.y += _Flap * abs(p.x) * sin(t * 1.5 + seed - abs(p.x) * 0.35);
+            p.y += _Stroke * uv.y * sin(t * 1.6 + abs(p.x) * 2.5);      // flipper tips (uv.y = 1) beat up and down
             p.xz *= 1 + _Pulse * sin(t * 2.2 + seed) * saturate(p.y + 0.4);
             float3 w = TransformObjectToWorld(p);
             float a = t * 0.9 + w.x * 0.22 + w.z * 0.17;

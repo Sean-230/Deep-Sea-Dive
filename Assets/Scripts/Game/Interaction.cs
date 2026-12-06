@@ -56,6 +56,7 @@ namespace DeepSeaDive.Game
                     if (keys[Key.Digit1 + i].wasPressedThisFrame) inventory.Select(i);
                 if (keys.gKey.wasPressedThisFrame) { swapping = null; inventory.Drop(); }
                 else if (keys.eKey.wasPressedThisFrame) use?.Invoke();
+                if (keys.tabKey.wasPressedThisFrame && game.AtCargo(game.player.transform.position) && !game.player.Swimming && !game.player.Climbing) game.Ship.Open();
                 if (keys.qKey.wasPressedThisFrame) game.player.ToggleHook(game.view.transform);
             }
             // Containers open while E is held (GDD 5); letting go or looking away closes the lid again.
@@ -79,6 +80,8 @@ namespace DeepSeaDive.Game
 
         void Find()
         {
+            if (Target) Target.Focused = false;     // the halo of what was looked at last frame settles back
+            if (holdBox) holdBox.Focused = false;
             Target = null;
             holdBox = null;
             use = null;
@@ -104,6 +107,7 @@ namespace DeepSeaDive.Game
             if (Target)
             {
                 var item = Target;
+                item.Focused = true;
                 Prompt = UIStrings.PickUp.Replace("{item}", item.data.displayName);
                 use = () => game.inventory.PickUp(item);
                 return;
@@ -126,6 +130,7 @@ namespace DeepSeaDive.Game
             }
             if (holdBox)
             {
+                holdBox.Focused = true;
                 Prompt = UIStrings.OpenLoot.Replace("{item}", holdBox.title);
                 return;
             }
@@ -201,8 +206,8 @@ namespace DeepSeaDive.Game
             if (rowan || game.CurrentMode == GameDirector.Mode.Tutorial && game.tutorial.Current == TutorialSystem.Step.T16)
                 Place(PointId.Helm, UIStrings.TakeHelm, game.TakeHelm);
             if (use != null) return;
-            // No button at the rail gap: walking out through it is the dive (PlayerController.WalkingOutAtGap).
-            if ((game.inventory.Held || game.inventory.CarriesJunk) && game.AtCargo(player.transform.position)) Prompt = UIStrings.Drop;
+            // No button at the rail gap: stepping off the deck there just drops the diver into the water.
+            if (game.AtCargo(player.transform.position)) Prompt = game.inventory.Held || game.inventory.CarriesJunk ? UIStrings.Drop : UIStrings.OpenStorage;
         }
 
         void TakeFromRack()

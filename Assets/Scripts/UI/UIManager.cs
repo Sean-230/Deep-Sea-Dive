@@ -84,6 +84,7 @@ namespace DeepSeaDive.UI
             var visible = new List<UIScreenId> { Root };
             if (Current == UIScreenId.Confirm && stack.Count > 2) visible.Add(stack[stack.Count - 2]);
             if (stack.Count > 1) visible.Add(Current);
+            if (coverUntil > 0) visible.Add(UIScreenId.Loading);     // the loading cover is drawn over everything
             foreach (var pair in screens) pair.Value.SetActive(visible.Contains(pair.Key));
             for (int i = 0; i < visible.Count; i++) screens[visible[i]].transform.SetSiblingIndex(i);
             Radio.Place(Root == UIScreenId.Hud, stack.Count <= 1);
@@ -99,6 +100,11 @@ namespace DeepSeaDive.UI
 
         void Update()
         {
+            if (coverUntil > 0 && Time.unscaledTime >= coverUntil)
+            {
+                coverUntil = 0;
+                Apply();
+            }
             var keys = Keyboard.current;
             if (keys == null) return;
             if (keys.escapeKey.wasPressedThisFrame) PressEscape();
@@ -256,6 +262,17 @@ namespace DeepSeaDive.UI
         {
             View<LoadingView>().Begin(destination);
             Show(UIScreenId.Loading);
+        }
+
+        // A world is loading: the loading screen goes over the game for a moment and freezes it (see Update).
+        public const float CoverSeconds = 2;
+        float coverUntil;
+
+        public void Cover(string destination)
+        {
+            View<LoadingView>().Begin(destination, CoverSeconds);
+            coverUntil = Time.unscaledTime + CoverSeconds;
+            Apply();
         }
 
         public void Ask(string message, string yes, string no, Action confirmed)

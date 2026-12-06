@@ -10,7 +10,7 @@ namespace DeepSeaDive.Game
     // the bag's capacity and the containers on the seabed.
     public partial class GameDirector
     {
-        const float TopSpeed = 4, Reverse = 1.5f, Accel = 1.6f, TurnRate = 24, EdgeMargin = 10;
+        const float TopSpeed = 5, Reverse = 1.5f, Accel = 2, TurnRate = 24, EdgeMargin = 10;   // the maps are 1.22x wider: the crossing takes as long as before
         public bool Steering { get; private set; }
         public float FerrySpeed { get; private set; }
         public bool netBag;
@@ -95,6 +95,7 @@ namespace DeepSeaDive.Game
             Steering = false;
             mapOpen = false;
             FerrySpeed = 0;
+            Feel(0);
             player.gameObject.SetActive(true);
             var helm = Point(PointId.Helm);
             player.Place(helm.position + Vector3.up * 0.05f, helm.eulerAngles.y);
@@ -137,13 +138,35 @@ namespace DeepSeaDive.Game
             return true;
         }
 
-        // Behind and above the stern, swinging round smoothly as the ferry turns.
+        // Behind and above the stern, swinging round smoothly as the ferry turns. Speed shows: the lens widens, the engine
+        // shakes and rolls the view a little, and the bow foam and the streaks past the view grow with the throttle.
         void SteerCamera()
         {
             var ship = World.ferry;
             var wanted = ship.position - ship.forward * 17 + Vector3.up * 8;
             steerEye = Vector3.Lerp(steerEye, wanted, 1 - Mathf.Exp(-3 * Time.deltaTime));
-            view.transform.SetPositionAndRotation(steerEye, Quaternion.LookRotation(ship.position + ship.forward * 6 + Vector3.up * 1.5f - steerEye));
+            var look = ship.position + ship.forward * 6 + Vector3.up * 1.5f - steerEye;
+            float power = Mathf.Abs(FerrySpeed) / TopSpeed, t = Time.time;
+            float roll = Mathf.Sin(t * 2.1f) * 1.2f * power;
+            var shake = new Vector3(Mathf.Sin(t * 13f), Mathf.Sin(t * 17f + 1f), 0) * 0.03f * power;
+            view.transform.SetPositionAndRotation(steerEye + shake, Quaternion.LookRotation(look) * Quaternion.Euler(0, 0, roll));
+            if (fovBase == 0) fovBase = view.fieldOfView;
+            view.fieldOfView = Mathf.MoveTowards(view.fieldOfView, fovBase + 10 * power, Time.deltaTime * 20);
+            var streaks = ship.Find("Streaks");
+            if (streaks) streaks.position = steerEye + look.normalized * 4;
+            Feel(power);
+        }
+
+        // The bow foam and the streaks come on with the throttle (see WorldBuildMood.Feel).
+        void Feel(float power)
+        {
+            foreach (var (name, rate) in new[] { ("BowFoam", 45f), ("Streaks", 70f) })
+            {
+                var fx = World.ferry.Find(name);
+                if (!fx) continue;
+                var emission = fx.GetComponent<ParticleSystem>().emission;
+                emission.rateOverTime = rate * power;
+            }
         }
 
         // ---------------------------------------------------------------- containers (GDD 5, 17.4)

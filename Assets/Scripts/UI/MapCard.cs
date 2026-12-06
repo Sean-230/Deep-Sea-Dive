@@ -13,6 +13,25 @@ namespace DeepSeaDive.UI
         public TMP_Text buyLabel, price;
         public GameObject lockedGroup, closedMark;
         public Image picture;
+        Outline ring;
+
+        public bool Highlighted => ring && ring.enabled;
+
+        // A gold border that pulses (unscaled time: the terminal stops the game clock) and the card grows a little.
+        public void Highlight(bool on)
+        {
+            if (!ring && !on) return;
+            if (!ring)
+            {
+                ring = picture.gameObject.AddComponent<Outline>();
+                ring.effectColor = new Color(1f, 0.8f, 0.2f);
+            }
+            ring.enabled = on;
+            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 5);
+            ring.effectDistance = new Vector2(4 + 6 * pulse, -(4 + 6 * pulse));
+            ring.effectColor = new Color(1f, 0.8f, 0.2f, 0.4f + 0.6f * pulse);
+            transform.localScale = Vector3.one * (on ? 1 + 0.03f * pulse : 1);
+        }
 
         public void Refresh(int money, bool selectionClosed)
         {

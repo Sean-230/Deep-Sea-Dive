@@ -11,7 +11,7 @@ namespace DeepSeaDive.Game
     {
         public enum Step { Off, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21 }
         const int Move = 0, Swim = 1, NearJunk = 2, Bag = 3, LowOxygen = 4, Alerted = 5;    // UIStrings.Tutorial
-        const float HintSeconds = 5, DeathSeconds = 3, DragSeconds = 1.2f;
+        const float HintSeconds = 5, SwarmSeconds = 0.6f, DeathSeconds = 1.4f;     // the swarm takes hold in 0.6 s, then the screen goes black
 
         public GameDirector game;
         public Step Current { get; private set; }
@@ -21,12 +21,27 @@ namespace DeepSeaDive.Game
         public bool DayTwo { get; private set; }            // from T15 on: the second day's ferry trip and its dive site
         public Vector3 SteerTarget { get; private set; }     // where the ferry has to be taken in T16
         public bool Dead => Current >= Step.T20;
-        public float DeathFade => Current == Step.T20 ? Mathf.Clamp01(time / (DeathSeconds - 0.5f)) : 0;
+        // From the first swarm bite on the diver has no control: no walking back to the ferry.
+        public bool Dying => Current == Step.T19 || Current == Step.T20;
+        // Seconds since the swarm took hold; the darkening and the roll run over the whole death (about 2 s).
+        float DeathClock => Current == Step.T19 ? time : SwarmSeconds + time;
+        public float DeathFade => Dying ? Mathf.Clamp01(DeathClock / (SwarmSeconds + DeathSeconds)) : 0;
+        // The camera rolls slowly over and wobbles while the diver goes under.
+        public float DeathRoll
+        {
+            get
+            {
+                if (!Dying) return 0;
+                float k = Mathf.Clamp01(DeathClock / (SwarmSeconds + DeathSeconds));
+                return 30 * k * k + 6 * k * Mathf.Sin(DeathClock * 9);
+            }
+        }
+        public bool AwaitingMap => (Current == Step.T4 || Current == Step.T15) && !MapChosen;   // the Map terminal's first card is highlighted
         // The new signal is announced until the player raises the radar or moves on.
         public bool RadarHintDue => Current == Step.T17 && !radarSeen;
         public bool RadarHintFirst => Current == Step.T17 && time < 6;
 
-        float time, swimTime, startDistance, hintLeft, dry;
+        float time, swimTime, startDistance, hintLeft;
         bool bought, upgradeBought, radarSeen, cutHeard, mapSeen, boardSeen, sailing, bagHinted, dayTwoSaid;
         readonly Queue<int> hints = new Queue<int>();
         readonly HashSet<int> given = new HashSet<int>();
@@ -43,7 +58,7 @@ namespace DeepSeaDive.Game
             Fragment = null;
             MapChosen = FightDone = DayTwo = bought = upgradeBought = radarSeen = cutHeard = false;
             mapSeen = boardSeen = sailing = bagHinted = dayTwoSaid = false;
-            time = swimTime = hintLeft = dry = 0;
+            time = swimTime = hintLeft = 0;
             hints.Clear();
             given.Clear();
         }
@@ -168,8 +183,10 @@ namespace DeepSeaDive.Game
                 case Step.T19:
                     game.swarm.Begin();
                     Say(UIStrings.RadioFlee);
+                    game.sound.Play("sfx_heart");
                     break;
                 case Step.T20:
+                    game.vitals.hp = 0;
                     game.sound.Play("sfx_mati");
                     break;
             }
@@ -264,16 +281,8 @@ namespace DeepSeaDive.Game
                     break;
                 case Step.T17: if (Fragment && inventory.twoHanded == Fragment) Enter(Step.T18); break;
                 case Step.T18: if (time >= game.data.fragmentSeconds) Enter(Step.T19); break;
-                // From here on nothing the player does matters: dropping the Fragment or climbing out changes nothing.
-                case Step.T19:
-                    if (game.vitals.hp <= 0) { Enter(Step.T20); break; }
-                    dry = player.Swimming || player.Climbing ? 0 : dry + dt;
-                    if (dry < DragSeconds) break;
-                    dry = 0;
-                    var edge = game.Point(PointId.DivePoint);
-                    player.Jump(edge, game.SafeCenter);
-                    ui.ShowMessage(UIStrings.Dragged, 3);
-                    break;
+                // From here on nothing the player does matters: the diver has no control and the swarm finishes the dive.
+                case Step.T19: if (time >= SwarmSeconds) Enter(Step.T20); break;
                 case Step.T20:
                     // The Fragment sinks out of the diver's hands.
                     if (Fragment && inventory.twoHanded == Fragment) Fragment.transform.position += Vector3.down * (0.2f * dt);

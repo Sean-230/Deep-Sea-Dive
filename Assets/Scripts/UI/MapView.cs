@@ -10,6 +10,9 @@ namespace DeepSeaDive.UI
         public Button submit, mission;
         public GameObject submitLock, missionCard, missionLock;
 
+        // The tutorial's map step: the first card (Plastic Cove) gets the pulsing border until a map is chosen.
+        public void Highlight(bool on) => cards[0].Highlight(on);
+
         public void Refresh(UIManager ui)
         {
             bool afterDayThree = ui.quotaDue;

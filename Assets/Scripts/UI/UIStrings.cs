@@ -113,6 +113,9 @@ namespace DeepSeaDive.UI
 
         // Bag, containers, chart table and helm (GDD 4.3, 5, 18.1)
         public const string Bag = "Bag {load}/{max}", BagFull = "Your bag is full", SturdyBag1 = "Sturdy Bag 1", SturdyBag2 = "Sturdy Bag 2";
+        // Ship storage: the ferry cargo beside your own slots and bag (Tab in the cargo area).
+        public const string OpenStorage = "Press [TAB] to open the ship storage", ShipStorage = "Ship Storage", YourInventory = "Your Inventory";
+        public const string StorageHint = "Click an item to move it across. Esc or Tab closes.", StorageLegend = "Brown: trash     Blue: tools", FragmentSafe = "The Ocean Fragment stays safe in the cargo";
         public static readonly string[] Containers = { "Trash Bin", "Wooden Crate", "Old Fridge", "Small Container" };
         public const string ChartTable = "[E] Chart Table", TakeHelm = "[E] Take the helm",
             SteerHint = "[W] [S] Speed   [A] [D] Steer   [E] Leave the helm   [M] Map", FerryBlocked = "The ferry can't go any further.";
@@ -137,8 +140,9 @@ namespace DeepSeaDive.UI
         // Island mini games (GDD 18.2)
         public const string RangeStart = "[E] Start the shooting range", RangePlay = "Time {time}   Hits {score}   [LEFT CLICK] Shoot   [E] Stop",
             RangeEnd = "Hits: {score}. Best: {best}.";
-        public const string FishingStart = "[E] Cast the magnet", FishingWait = "Waiting for a pull...   [E] Reel in", FishingPull = "Pull now! [E]",
-            FishingEarly = "Nothing on the magnet yet.", FishingLost = "It slipped off.";
+        public const string FishingStart = "[E] Cast the magnet", FishingWait = "Waiting for a bite...   [E] Reel in", FishingBite = "Bite! [LEFT CLICK] Hook it!",
+            FishingReel = "[LEFT CLICK] Hold to reel, keep the marker in the green zone", FishingEarly = "Nothing on the magnet yet.",
+            FishingLost = "It slipped off.", FishingSnap = "The line snapped.";
         public const string SortStart = "[E] Sort trash", SortAsk = "{item}:   [1] Plastic   [2] Metal   [3] Glass   [4] Special",
             SortRight = "Correct!", SortWrong = "{item} goes in {bin}.", SortEnd = "Sorted {right} of {total} correctly.";
         public static readonly string[] SortBins = { "Plastic", "Metal", "Glass", "Special" };

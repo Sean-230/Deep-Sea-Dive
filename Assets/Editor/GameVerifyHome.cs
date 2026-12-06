@@ -115,7 +115,7 @@ public static partial class GameVerify
         game.player.Place(at, yaw);
         yield return Wait(5);
         Hold(key);
-        if (dives) yield return Until(() => game.player.Swimming, what, 1.5f);
+        if (dives) yield return Until(() => game.player.Swimming, what, 3f);
         else
         {
             yield return Seconds(1.5f);

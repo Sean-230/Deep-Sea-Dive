@@ -6,6 +6,7 @@ using DeepSeaDive.UI;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 
 // Plays the five island mini games as Rowan with the virtual keyboard and mouse. The player is placed at each spot
 // (the walking routes are checked in Blender).
@@ -19,6 +20,7 @@ public static partial class GameVerify
     }
 
     static MiniGameSpot MiniSpot(string id) => game.World.GetComponentsInChildren<MiniGameSpot>(true).First(s => s.name == id);
+    static void LeftMouse(bool down) => InputSystem.QueueStateEvent(mouse, down ? new MouseState().WithButton(MouseButton.Left) : new MouseState());
     static string Prompt => ui.Hud.prompt.gameObject.activeInHierarchy ? ui.Hud.prompt.Value ?? "" : "";
 
     static IEnumerator At(MiniGameSpot spot, float pitch = 15)
@@ -102,6 +104,8 @@ public static partial class GameVerify
         Note("shooting range");
         var range = MiniSpot("mg_range");
         var home = range.models.Select(m => m.transform.position).ToArray();
+        Check(Flat(range.transform.position, game.World.ferry.position) >= 25 && Flat(range.transform.position, Point(PointId.BoardFerry).position) >= 25,
+            "the range is 25 m or more from the ferry and the gangplank: " + Flat(range.transform.position, game.World.ferry.position));
         yield return At(range, 3);
         Check(Prompt == UIStrings.RangeStart, "range prompt: " + Prompt);
         yield return Shot("range_before");
@@ -157,15 +161,35 @@ public static partial class GameVerify
         yield return Press(Key.E);
         Check(!game.Mini.Busy && messages.Contains(UIStrings.FishingEarly) && fishing.tool.transform.position == water, "reeling in early catches nothing");
         yield return Press(Key.E);
-        yield return Until(() => game.Mini.Step == 2, "a pull", 8);
+        yield return Until(() => game.Mini.Step == 2, "a bite", 8);
+        Check(Prompt == UIStrings.FishingBite, "bite prompt: " + Prompt);
         Mark();
-        yield return Until(() => !game.Mini.Busy, "a missed pull ends the cast", 4);
+        yield return Until(() => !game.Mini.Busy, "a missed bite ends the cast", 4);
         yield return Wait(3);
-        Check(messages.Contains(UIStrings.FishingLost) && ui.totalTrash == 0, "missed pull: nothing counted");
+        Check(messages.Contains(UIStrings.FishingLost) && ui.totalTrash == 0, "missed bite: nothing counted");
         yield return Press(Key.E);
-        yield return Until(() => game.Mini.Step == 2, "another pull", 8);
+        yield return Until(() => game.Mini.Step == 2, "another bite", 8);
+        yield return Click();
+        Check(game.Mini.Step == 3 && Prompt == UIStrings.FishingReel, "hooked, reeling: " + Prompt);
+        yield return Shot("fishing_reel");
+        Mark();
+        LeftMouse(true);       // holding the reel all the time pulls the line tight
+        yield return Until(() => !game.Mini.Busy, "the line snaps", 10);
+        LeftMouse(false);
+        yield return Wait(3);
+        Check(messages.Contains(UIStrings.FishingSnap) && ui.totalTrash == 0 && fishing.models.All(m => !m.activeSelf), "a tight line snaps: " + string.Join(" / ", messages));
         yield return Press(Key.E);
-        Check(game.Mini.Step == 3 && ui.totalTrash == 1 && fishing.models.Count(m => m.activeSelf) == 1, "catch counted once as removed trash");
+        yield return Until(() => game.Mini.Step == 2, "another bite", 8);
+        yield return Click();
+        // hold while the marker is under the zone, let go above it: the marker stays in the zone and the catch comes up
+        for (int t = 0; t < 2400 && game.Mini.Step == 3; t++)
+        {
+            LeftMouse(game.Mini.Marker < game.Mini.Zone - 0.02f);
+            yield return null;
+        }
+        LeftMouse(false);
+        Check(game.Mini.Step == 4 && ui.totalTrash == 1 && fishing.models.Count(m => m.activeSelf) == 1, "catch counted once as removed trash");
+        Check(fishing.tool.transform.position.y - water.y > 1f, "the magnet came up with the catch");
         yield return Seconds(1.5f);
         yield return Shot("fishing_catch");
         yield return Until(() => !game.Mini.Busy, "catch put away", 4);

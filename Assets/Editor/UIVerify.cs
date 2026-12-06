@@ -481,6 +481,13 @@ public static class UIVerify
         bar.SetActive(preview);
         Render();
         yield return Wait(2);
+        Save(name);
+        if (!preview) Layout(name);      // the developer list covers the screen on purpose
+        bar.SetActive(true);
+    }
+
+    static void Save(string name)
+    {
         Render();
         var previous = RenderTexture.active;
         RenderTexture.active = target;
@@ -490,8 +497,12 @@ public static class UIVerify
         RenderTexture.active = previous;
         File.WriteAllBytes(Path.Combine(folder, name + ".png"), image.EncodeToPNG());
         UnityEngine.Object.DestroyImmediate(image);
-        if (!preview) Layout(name);      // the developer list covers the screen on purpose
-        bar.SetActive(true);
+    }
+
+    static IEnumerator Seconds(float s)
+    {
+        float until = Time.unscaledTime + s;
+        while (Time.unscaledTime < until) yield return null;
     }
 
     static Rect Bounds(TMP_Text t)
@@ -576,6 +587,22 @@ public static class UIVerify
         yield return Shot("06_confirm_quit", () => { ui.Show(UIScreenId.Hud); ui.Open(UIScreenId.Pause); ui.Do(UIAction.QuitToMenu); });
         yield return Shot("06_confirm_submit", () => { ui.Show(UIScreenId.Base); ui.Open(UIScreenId.Map); ui.Do(UIAction.SubmitQuota); });
         yield return Shot("06_confirm_mission", () => { ui.SetFragments(4); ui.Show(UIScreenId.Base); ui.Open(UIScreenId.Map); ui.Do(UIAction.SpecialMission); });
+        // The loading screen is animated: bubbles rise and sway, the bar fills (two moments are saved).
+        demo.StopAllCoroutines();
+        var loading = ui.View<LoadingView>();
+        ui.Show(UIScreenId.Loading);
+        loading.Begin(UIStrings.Maps[1], 6);
+        yield return Seconds(1.5f);
+        var first = loading.Bubbles.Select(b => b.anchoredPosition).ToArray();
+        float barFirst = loading.Progress;
+        Save("07_loading_moment_1");
+        yield return Seconds(2.5f);
+        var later = loading.Bubbles.Select(b => b.anchoredPosition).ToArray();
+        float barLater = loading.Progress;
+        Save("07_loading_moment_2");
+        int moved = Enumerable.Range(0, first.Length).Count(i => (first[i] - later[i]).magnitude > 1);
+        Check(moved > first.Length / 2 && barLater > barFirst && barLater < 1,
+            $"loading screen animates: {moved} of {first.Length} bubbles move, bar fills {barFirst:0.00} to {barLater:0.00}");
         yield return Shot("07_loading_tip", () => { ui.Do(UIAction.SelectMap, 2); demo.StopAllCoroutines(); ui.View<LoadingView>().Begin(UIStrings.Maps[2]); });
         // Walk the tip rotation so the widest tutorial line and a fact are both checked.
         for (int i = 0; i < UIStrings.Tutorial.Length + UIStrings.Facts.Length; i++)

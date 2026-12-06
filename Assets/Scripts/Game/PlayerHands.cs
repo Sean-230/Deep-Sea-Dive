@@ -25,7 +25,7 @@ namespace DeepSeaDive.Game
         public Vector2 Sway => new Vector2(Mathf.Sin(stride), Mathf.Abs(Mathf.Cos(stride))) * walking;
         Transform model;
         Vector3 rest, lag;      // lag: the hands trail a swim, up to 2.5 cm
-        float stride, walking;
+        float stride, walking, swimRate = 1;
 
         public void Bind(Animator hands, Transform root)
         {
@@ -120,7 +120,17 @@ namespace DeepSeaDive.Game
             var held = game.inventory.Held;
             if (held && !held.data.twoHanded && held.data.damage > 0) { Rest(held.data.handClip); return; }
             var player = game.player;
-            Play(game.inventory.twoHanded ? "bawa_2tangan" : player.Swimming && player.Moving ? "renang" : "idle");
+            string clip = game.inventory.twoHanded ? "bawa_2tangan" : player.Swimming ? "renang" : "idle";
+            Play(clip);
+            if (clip == "renang") SwimStroke(dt);
+        }
+
+        // The swim clip runs slow when treading, a bit faster on a slow swim and quicker with Shift.
+        void SwimStroke(float dt)
+        {
+            float target = !game.player.Moving ? 0.35f : game.player.Fast ? 1.6f : 0.7f;
+            swimRate = Mathf.Lerp(swimRate, target, 1 - Mathf.Exp(-4 * dt));
+            animator.speed = swimRate;
         }
 
         void Bob(float dt)

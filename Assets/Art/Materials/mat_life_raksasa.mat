@@ -29,6 +29,7 @@ Material:
     - _Glow: 3
     - _Pulse: 0
     - _Rim: 0.5
+    - _Stroke: 0
     - _Sway: 0
     - _Wiggle: 1.6
     - _WiggleRate: 1.4

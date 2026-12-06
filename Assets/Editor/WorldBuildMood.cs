@@ -339,6 +339,15 @@ public static class WorldBuildMood
         system.Play();
     }
 
+    // Bow foam and the streaks rushing past the helm view. Both stay silent until GameDirectorFerry sets their rates.
+    public static void Feel(Transform ferry)
+    {
+        Emit(ferry, "BowFoam", Mote("mat_mood_foam", 0, false), new Vector3(2.8f, 0.3f, 0.6f), 0, 1.4f, 0.3f, 0.9f,
+            C(0.85f, 0.95f, 0.95f, 0.5f), C(1f, 1f, 1f, 0.4f), Vector3.zero, 0.15f, offset: new Vector3(0f, 0.2f, 7.4f));
+        Emit(ferry, "Streaks", Mote("mat_mood_streak", 0, false), new Vector3(9f, 3f, 9f), 0, 0.7f, 0.05f, 0.12f,
+            C(0.8f, 0.95f, 1f, 0.35f), C(1f, 1f, 1f, 0.25f), Vector3.zero, 0, streak: 6f);
+    }
+
     // Dark smoke rising from a vent.
     public static void Smoke(Transform vent, Vector3 local) =>
         Emit(vent, "Smoke", Mote("mat_mood_silt", 0, false), new Vector3(0.5f, 0.2f, 0.5f), 7, 6, 0.6f, 1.6f,

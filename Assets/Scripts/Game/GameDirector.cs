@@ -21,6 +21,7 @@ namespace DeepSeaDive.Game
         float fovBase;     // the lens setting before swimming widens it
         public PlayerController player;
         public Inventory inventory;
+        public ShipStorage Ship { get; private set; }     // Tab in the cargo area: the ship's storage screen
         public Interaction interaction;
         public Vitals vitals;
         public TutorialSystem tutorial;
@@ -74,6 +75,7 @@ namespace DeepSeaDive.Game
             Signs = PlaceSigns.Create(ui.Radio.text.font);
             Chart = FerryChart.Create(ui.Radio.text.font);
             CreateGuide();
+            Ship = ShipStorage.Create(this);     // before UIManager's first Show, which caches the screens
             ui.baseScreen = UIScreenId.Hud;
             ui.confirmQuit = false;     // no day can be lost in this build
             ui.ActionRequested += OnAction;
@@ -235,6 +237,7 @@ namespace DeepSeaDive.Game
             var at = Point(spawn);
             player.Place(at.position + Vector3.up * 0.05f, at.eulerAngles.y);
             black = 1;
+            ui.Cover(dive ? Destination : UIStrings.Base);     // the loading screen replaces the bare fade-in
         }
 
         public Transform Point(PointId id) => points.TryGetValue(id, out var t) ? t : null;
@@ -700,8 +703,8 @@ namespace DeepSeaDive.Game
             }
 
             float dt = frozen ? 0 : Time.deltaTime;
-            bool control = !frozen && !Filming && !tutorial.Dead && doom < 0;
-            if (!Diving || Travelling || tutorial.Dead) ui.Hud.SetRadarOpen(false);     // M only works on a dive
+            bool control = !frozen && !Filming && !tutorial.Dying && doom < 0;
+            if (!Diving || Travelling || tutorial.Dying) ui.Hud.SetRadarOpen(false);     // M only works on a dive
             if (!frozen)
             {
                 if (!Filming) player.Tick(dt, control);
@@ -719,6 +722,7 @@ namespace DeepSeaDive.Game
             if (Base) Base.Tick(frozen ? 0 : dt, this);     // before the Tutorial, so T3 sees the shot
             if (CurrentMode == Mode.Tutorial) tutorial.Tick(dt);
             else if (CurrentMode == Mode.Rowan && !frozen) Sail(dt);
+            ui.View<MapView>().Highlight(ui.Current == UIScreenId.Map && CurrentMode == Mode.Tutorial && tutorial.AwaitingMap);
             if (CurrentMode == Mode.Rowan) RunTick(dt, frozen);
             GuideTick(dt, frozen);
             if (Steering && !frozen) Steer(dt);
@@ -752,14 +756,15 @@ namespace DeepSeaDive.Game
 
             float travelOut = Travelling ? Mathf.InverseLerp(0.88f, 1, travelled) : 0;
             fade.alpha = Mathf.Max(Mathf.Clamp01(black), vitals.Darkness, tutorial.DeathFade, travelOut);
+            if (tutorial.Dying) fadeImage.color = new Color(0.3f, 0, 0);     // the diver goes under in red, then black
         }
 
         void Hud(bool control)
         {
             var hud = ui.Hud;
             CoverHud(ChartUp);
-            bool dive = Diving && !Filming && !tutorial.Dead;
-            hud.SetDiveHud(dive, !Filming && !tutorial.Dead && black < 0.5f);     // no aiming dot on a black screen
+            bool dive = Diving && !Filming && !tutorial.Dying;
+            hud.SetDiveHud(dive, !Filming && !tutorial.Dying && black < 0.5f);     // no aiming dot on a black screen
             if (Diving)
             {
                 ui.SetOxygen(vitals.oxygen);
@@ -808,6 +813,10 @@ namespace DeepSeaDive.Game
             if (ui.View<UpgradeView>().Owns(UIStrings.RadarUpgrade))
                 rare = LooseTrash().Where(i => i.data.rarity >= 2).OrderBy(i => To(i.transform.position).sqrMagnitude).FirstOrDefault();
             ui.SetRadar(player.yaw, To(SafeCenter), signal, rare ? To(rare.transform.position) : (Vector2?)null);
+            // Trash still in the sea within the radar's range, nearest first (GDD 17.6).
+            var trash = LooseTrash().Select(i => To(i.transform.position)).Where(o => o.magnitude <= UI.RadarView.Range)
+                .OrderBy(o => o.sqrMagnitude).Take(UI.RadarView.JunkDots).ToList();
+            ui.Hud.radar.SetJunk(player.yaw, trash);
             if (signal.HasValue && (ping -= dt) <= 0) { ping = 2; sound.Play("sfx_radar_ping"); }
         }
 
@@ -860,11 +869,11 @@ namespace DeepSeaDive.Game
             }
             else
             {
-                var shake = (swarm.Active && !tutorial.Dead || doom > 0) && Time.deltaTime > 0 ? Random.insideUnitSphere * (doom > 4 ? 0.09f : 0.035f) : Vector3.zero;
+                var shake = (swarm.Active && !tutorial.Dead || tutorial.Dying || doom > 0) && Time.deltaTime > 0 ? Random.insideUnitSphere * (doom > 4 ? 0.09f : 0.035f) : Vector3.zero;
                 var bob = hands.Sway;     // the head dips with every footstep and leans from side to side
                 var step = Quaternion.Euler(0, player.yaw, 0) * new Vector3(bob.x * 0.015f, -bob.y * 0.035f, 0);
                 view.transform.SetPositionAndRotation(player.EyePosition + shake + step + Vector3.up * (0.03f * player.SwimSway.y),
-                    Quaternion.Euler(player.pitch, player.yaw, player.Roll));
+                    Quaternion.Euler(player.pitch, player.yaw, player.Roll + tutorial.DeathRoll));
                 // Swimming fast (Shift or the scooter) widens the view by 5 degrees, eased over 0.3 s.
                 if (fovBase == 0) fovBase = view.fieldOfView;
                 float wide = player.Swimming && (player.Fast || player.Scooting) ? 5 : 0;

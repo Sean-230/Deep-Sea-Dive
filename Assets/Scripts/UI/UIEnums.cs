@@ -4,7 +4,7 @@ namespace DeepSeaDive.UI
     public enum UIScreenId
     {
         MainMenu, Settings, Intro, Base, Pause, Confirm, Loading, Hud, DaySummary, Sell, Shop, Upgrades,
-        Map, FerryBoard, GameOver, EndingRestoration, EndingEarly, SignalLost
+        Map, FerryBoard, GameOver, EndingRestoration, EndingEarly, SignalLost, Storage
     }
 
     public enum UIAction

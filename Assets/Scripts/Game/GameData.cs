@@ -36,7 +36,7 @@ namespace DeepSeaDive.Game
 
         [Header("Island mini games (GDD 18.2)")]
         public float rangeSeconds = 60;
-        public float rangeReload = 1.2f, boltSpeed = 25, plantGrowSeconds = 30, biteWindow = 1.6f;
+        public float rangeReload = 1.2f, boltSpeed = 25, plantGrowSeconds = 30, biteWindow = 0.8f;
         public int sortRounds = 8;
 
         public EnemyData puffer;

@@ -31,6 +31,7 @@ public static partial class GameVerify
         ui.SetDay(1, 1);
 
         yield return DepartShot(0);
+        yield return StorageChecks();
         yield return ChartChecks();
         yield return HelmChecks();
         yield return DiveByWalking();
@@ -73,6 +74,34 @@ public static partial class GameVerify
         yield return Until(() => game.Diving && !game.Revealing, "arrived at map " + map, game.data.travelSeconds + GameDirector.RevealSeconds + 5);
         yield return Seconds(1);
         Check(game.ShotDiver == null && !PenyelamInScene(), "the diver is gone after the ferry arrives");
+    }
+
+    // Tab at the cargo area opens SHIP STORAGE; a click moves a piece of trash from the cargo to the bag and back; Esc closes it.
+    static IEnumerator StorageChecks()
+    {
+        yield return Stand(PointId.CargoArea);
+        var inv = game.inventory;
+        var item = WorldItem.Make(game.data.Item("junk_botol_plastik"), game.World.transform, Point(PointId.CargoArea).position);
+        inv.Stow(item, false);
+        int cargo = inv.CargoJunk, bag = inv.bag.Count;
+        yield return Press(Key.Tab);
+        Check(ui.Current == UIScreenId.Storage && Cursor.lockState == CursorLockMode.None && Time.timeScale == 0, "Tab at the cargo area opens the ship storage, the cursor is free and time stops");
+        // The overlay UI is left out of camera pictures, so the storage canvas draws through the diver's camera for this one shot.
+        var canvas = ui.GetComponent<Canvas>();
+        var overlay = canvas.renderMode;
+        canvas.renderMode = RenderMode.ScreenSpaceCamera;
+        canvas.worldCamera = game.view;
+        yield return Shot("storage_open");
+        canvas.renderMode = overlay;
+        Check(game.Ship.TakeOut(item) && inv.bag.Contains(item) && inv.CargoJunk == cargo - 1 && inv.bag.Count == bag + 1,
+            "a click moves the trash from the cargo to the bag");
+        game.Ship.StoreAway(item);
+        Check(inv.cargo.Contains(item) && !inv.bag.Contains(item) && inv.CargoJunk == cargo && inv.bag.Count == bag,
+            "a click moves the trash back into the cargo");
+        yield return Press(Key.Escape);
+        Check(ui.Current == UIScreenId.Hud && Cursor.lockState == CursorLockMode.Locked, "Esc closes the ship storage and the cursor is locked again (screen " + ui.Current + ", cursor " + Cursor.lockState + ")");
+        inv.cargo.Remove(item);
+        inv.Consume(item);
     }
 
     static bool PenyelamInScene() =>
@@ -203,7 +232,7 @@ public static partial class GameVerify
         yield return Seconds(1);
     }
 
-    // Walking out through the rail gap, from 1.5 m inside it facing out, dives within 1.5 s, and there is no prompt there.
+    // Walking out through the rail gap, from 1.5 m inside it facing out, drops the diver into the water: no jump in place, no prompt.
     static IEnumerator DiveByWalking()
     {
         var gap = Point(PointId.DivePoint);
@@ -211,7 +240,17 @@ public static partial class GameVerify
         yield return Wait(5);
         Check(ui.Hud.prompt.Value == "", "no prompt at the dive point (is '" + ui.Hud.prompt.Value + "')");
         Hold(Key.W);
-        yield return Until(() => game.player.Swimming, "walking out through the rail gap puts the diver in the water", 1.5f);
+        float until = Time.time + 4, biggest = 0;
+        var last = game.player.transform.position;
+        while (!game.player.Swimming && Time.time < until)
+        {
+            yield return null;
+            var now = game.player.transform.position;
+            biggest = Mathf.Max(biggest, (now - last).magnitude - 8 * Time.deltaTime);     // a fall from deck stays under 8 m/s
+            last = now;
+        }
+        Check(game.player.Swimming, "walking out through the rail gap puts the diver in the water");
+        Check(biggest < 0.1f, $"the diver falls in and is not teleported ({biggest:F2} m too far in one frame)");
         Hold();
         yield return Seconds(1);
     }

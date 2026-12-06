@@ -58,7 +58,7 @@ MonoBehaviour:
   rangeReload: 1.2
   boltSpeed: 25
   plantGrowSeconds: 30
-  biteWindow: 1.6
+  biteWindow: 0.8
   sortRounds: 8
   puffer: {fileID: 11400000, guid: ed419bace669e4d18adf4b02cdd48024, type: 2}
   enemies:

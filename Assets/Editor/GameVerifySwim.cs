@@ -20,7 +20,7 @@ public static partial class GameVerify
 
     struct SwimFrame
     {
-        public float t, fov, roll;
+        public float t, fov, roll, bob;
         public Vector3 p;
         public bool held;
     }
@@ -38,7 +38,7 @@ public static partial class GameVerify
         {
             if (!changed && Time.time - start >= release) { changed = true; Hold(then ?? new Key[0]); }
             track.Add(new SwimFrame { t = Time.time, p = game.player.transform.position, fov = game.view.fieldOfView,
-                roll = game.player.Roll, held = game.player.Held });
+                roll = game.player.Roll, bob = game.player.SwimSway.y, held = game.player.Held });
             yield return null;
         }
         Hold();
@@ -52,6 +52,14 @@ public static partial class GameVerify
         for (int i = 1; i < track.Count; i++)
             if (track[i].t >= SwimT0 + after) return Flat(track[i].p, track[i - 1].p) / Mathf.Max(track[i].t - track[i - 1].t, 1e-4f);
         return 0;
+    }
+
+    // The biggest stroke bob (camera dip) recorded in the track from 'from' seconds on.
+    static float PeakBob(float from)
+    {
+        float peak = 0;
+        foreach (var f in track) if (f.t >= SwimT0 + from) peak = Mathf.Max(peak, Mathf.Abs(f.bob));
+        return peak;
     }
 
     static SwimFrame FrameAfter(float after)
@@ -218,12 +226,25 @@ public static partial class GameVerify
         Check(roll <= -2 && roll >= -3.05f, $"strafing right leans the view {-roll:F2} degrees (2..3)");
 
         yield return SwimPlace(swOpen, swYaw);
+        yield return SwimTrack(3f, 99, new[] { Key.W });
+        float slowBob = PeakBob(0);
         yield return SwimTrack(3f, 2.0f, new[] { Key.W, Key.LeftShift });
-        float run = SpeedAfter(1.5f), wide = FrameAfter(1.5f).fov;
+        float fastBob = PeakBob(0), run = SpeedAfter(1.5f), wide = FrameAfter(1.5f).fov;
+        Check(fastBob > 1.3f * slowBob, $"Shift: the stroke bob is bigger than on a slow swim ({fastBob:F2} against {slowBob:F2})");
         Check(run >= 0.88f * 1.5f * swTop && run <= 1.12f * 1.5f * swTop, $"Shift: {run:F2} m/s (4.5 with the stroke's swing)");
         Check(wide >= swFov0 + 4.9f && wide <= swFov0 + 5.1f, $"Shift: view widens to {wide:F2} (base {swFov0:F1} + 5)");
         yield return Seconds(1);
         Check(Mathf.Abs(game.view.fieldOfView - swFov0) < 0.05f, $"after Shift the view is back at {game.view.fieldOfView:F2} (base {swFov0:F1})");
+        // Screenshots mid-swim: the slow stroke, then Shift.
+        yield return SwimPlace(swOpen, swYaw);
+        Hold(Key.W);
+        yield return Seconds(1.5f);
+        yield return Shot("swim_slow");
+        Hold(Key.W, Key.LeftShift);
+        yield return Seconds(1.5f);
+        yield return Shot("swim_fast");
+        Hold();
+        yield return Seconds(1);
     }
 
     // Back on deck (the ferry's chart table): no roll and the normal view, after swimming.
