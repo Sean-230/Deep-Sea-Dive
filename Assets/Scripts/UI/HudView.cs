@@ -45,8 +45,183 @@ namespace DeepSeaDive.UI
             Warn();
         }
 
+        // The day clock, credits and the return warning sit under the oxygen tank (built here, no prefab change).
+        TMP_Text clockText, creditText, alertText;
+        GameObject clockPanel;
+
+        TMP_Text Label(string name, float y, float size, Color color, TextAlignmentOptions align, Vector2 anchor, float x)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(clockPanel.transform, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = anchor;
+            rect.sizeDelta = new Vector2(520, 60);
+            rect.anchoredPosition = new Vector2(x, y);
+            var text = go.AddComponent<TextMeshProUGUI>();
+            text.font = itemStatusText.font;
+            text.fontSize = size;
+            text.color = color;
+            text.alignment = align;
+            text.raycastTarget = false;
+            return text;
+        }
+
+        void EnsureClock()
+        {
+            if (clockPanel) return;
+            clockPanel = new GameObject("DayClock", typeof(RectTransform));
+            var root = (RectTransform)clockPanel.transform;
+            root.SetParent(transform, false);
+            root.anchorMin = Vector2.zero;
+            root.anchorMax = Vector2.one;
+            root.offsetMin = root.offsetMax = Vector2.zero;
+            clockPanel.transform.SetAsFirstSibling();
+            var topLeft = new Vector2(0, 1);
+            clockText = Label("Clock", -50, 38, Color.white, TextAlignmentOptions.Left, topLeft, 330);
+            creditText = Label("Credits", -95, 30, Yellow, TextAlignmentOptions.Left, topLeft, 330);
+            alertText = Label("ReturnAlert", -170, 54, Red, TextAlignmentOptions.Center, new Vector2(0.5f, 1), 0);
+            alertText.rectTransform.sizeDelta = new Vector2(900, 80);
+            BuildCombat();
+            clockPanel.SetActive(false);
+        }
+
+        // One real second is one in-game minute: 12:00 PM at the start of an expedition, 7:00 PM when the ship leaves.
+        public static string ClockText(float secondsLeft)
+        {
+            int minutes = Mathf.Clamp(Mathf.RoundToInt(UIManager.DaySeconds - secondsLeft), 0, (int)UIManager.DaySeconds);
+            int hour = 12 + minutes / 60;
+            return (hour > 12 ? hour - 12 : hour) + ":" + (minutes % 60).ToString("00") + " PM";
+        }
+
+        public void SetClock(float secondsLeft)
+        {
+            EnsureClock();
+            clockText.text = ClockText(secondsLeft);
+        }
+
+        public void SetCredits(int credits)
+        {
+            EnsureClock();
+            creditText.text = UIStrings.Credits + " " + credits;
+        }
+
+        // Empty hides it.
+        public void SetAlert(string text)
+        {
+            EnsureClock();
+            alertText.text = text;
+            alertText.alpha = 0.65f + 0.35f * Mathf.Sin(Time.unscaledTime * 8);
+        }
+
+        // Combat feedback, built in code like the clock: red arrows for where a hit came from, a hit marker and the weapon's charge ring.
+        sealed class Arrow { public RectTransform pivot; public Image image; public float until; }
+        readonly Arrow[] arrows = new Arrow[4];
+        RectTransform marker;
+        Image[] markerBars, ring;
+        float markUntil;
+        bool markKill, markSneak;
+        const float ArrowSeconds = 1.3f, MarkSeconds = 0.2f;
+
+        RectTransform Piece(string name, Sprite sprite, Vector2 size, Vector2 at, Transform parent)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(parent, false);
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = size;
+            rect.anchoredPosition = at;
+            var image = go.GetComponent<Image>();
+            image.sprite = sprite;
+            image.raycastTarget = false;
+            return rect;
+        }
+
+        void BuildCombat()
+        {
+            var wedge = LoadingView.Paint(64, 64, (u, v) => new Color(1, 1, 1, Mathf.Clamp01((0.5f * (1 - v) - Mathf.Abs(u - 0.5f)) * 14) * Mathf.Clamp01(v * 8)));
+            var bar = LoadingView.Paint(8, 8, (u, v) => Color.white);
+            var circle = LoadingView.Paint(128, 128, (u, v) =>
+            {
+                float d = Vector2.Distance(new Vector2(u, v), new Vector2(0.5f, 0.5f)) * 2;
+                return new Color(1, 1, 1, Mathf.Clamp01((d - 0.78f) * 30) * Mathf.Clamp01((1 - d) * 30));
+            });
+            for (int i = 0; i < arrows.Length; i++)
+            {
+                var pivot = Piece("HurtArrow", null, Vector2.zero, Vector2.zero, clockPanel.transform);
+                Destroy(pivot.GetComponent<Image>());
+                var tip = Piece("Tip", wedge, new Vector2(120, 90), new Vector2(0, 250), pivot);
+                arrows[i] = new Arrow { pivot = pivot, image = tip.GetComponent<Image>() };
+                arrows[i].image.enabled = false;
+            }
+            marker = Piece("HitMarker", null, Vector2.zero, Vector2.zero, clockPanel.transform);
+            Destroy(marker.GetComponent<Image>());
+            markerBars = new Image[2];
+            for (int i = 0; i < 2; i++)
+            {
+                var b = Piece("Bar", bar, new Vector2(34, 4), Vector2.zero, marker);
+                b.localRotation = Quaternion.Euler(0, 0, i == 0 ? 45 : -45);
+                markerBars[i] = b.GetComponent<Image>();
+            }
+            marker.gameObject.SetActive(false);
+            var ringRect = Piece("ChargeRing", circle, new Vector2(64, 64), Vector2.zero, clockPanel.transform);
+            var ringImage = ringRect.GetComponent<Image>();
+            ringImage.type = Image.Type.Filled;
+            ringImage.fillMethod = Image.FillMethod.Radial360;
+            ringImage.color = new Color(1, 1, 1, 0.8f);
+            ring = new[] { ringImage };
+            ringRect.gameObject.SetActive(false);
+        }
+
+        // From the direction the diver faces, degrees clockwise. The oldest arrow is reused.
+        public void HurtFrom(float angle)
+        {
+            EnsureClock();
+            var arrow = System.Array.Find(arrows, a => a.until <= Time.unscaledTime) ?? arrows[0];
+            arrow.pivot.localRotation = Quaternion.Euler(0, 0, -angle);
+            arrow.until = Time.unscaledTime + ArrowSeconds;
+            arrow.image.enabled = true;
+        }
+
+        // A white cross at the crosshair for a landed hit: red when it knocked the creature out, gold for a sneak attack.
+        public void HitMarker(bool kill, bool sneak)
+        {
+            EnsureClock();
+            markUntil = Time.unscaledTime + MarkSeconds;
+            markKill = kill;
+            markSneak = sneak;
+            marker.gameObject.SetActive(true);
+        }
+
+        // 1 hides the ring; below that it fills as the weapon recovers.
+        public void SetCharge(float charge)
+        {
+            EnsureClock();
+            ring[0].gameObject.SetActive(charge < 1);
+            ring[0].fillAmount = charge;
+        }
+
+        void CombatTick(float now)
+        {
+            if (arrows[0] == null) return;
+            foreach (var a in arrows)
+            {
+                float k = Mathf.Clamp01((a.until - now) / ArrowSeconds);
+                if (k <= 0) { a.image.enabled = false; continue; }
+                a.image.color = new Color(0.9f, 0.1f, 0.08f, Mathf.Min(1, k * 1.6f));
+            }
+            if (!marker.gameObject.activeSelf) return;
+            float m = Mathf.Clamp01((markUntil - now) / MarkSeconds);
+            if (m <= 0) { marker.gameObject.SetActive(false); return; }
+            var color = markKill ? new Color(1, 0.2f, 0.15f) : markSneak ? new Color(1, 0.85f, 0.25f) : Color.white;
+            color.a = m;
+            foreach (var b in markerBars) b.color = color;
+            marker.localScale = Vector3.one * (1 + 0.5f * (1 - m));
+        }
+
         public void SetDiveHud(bool dive, bool aim)
         {
+            EnsureClock();
+            clockPanel.SetActive(dive);
             foreach (var go in diveOnly) go.SetActive(dive);
             if (!dive) { warning.SetActive(false); crack1.SetActive(false); crack2.SetActive(false); }
             crosshair.SetActive(aim);
@@ -138,6 +313,7 @@ namespace DeepSeaDive.UI
         void Update()
         {
             float now = Time.unscaledTime;
+            CombatTick(now);
             var c = oxygenFill.color;
             c.a = oxygen < 0.15f && now % 0.6f > 0.3f ? 0.25f : 1;
             oxygenFill.color = c;

@@ -11,7 +11,7 @@ namespace DeepSeaDive.Game
     // Rowan's game (GDD 3, 4.4, 6, 15.3, 17.3, 17.4, 15.8): days, expeditions, cargo, selling, the quota and the Fragments.
     public partial class GameDirector
     {
-        public const float DaySeconds = 900, DeathCost = 120, SwarmBite = 5;
+        public const float DaySeconds = UIManager.DaySeconds, DeathCost = 60, SwarmBite = 5;
         static readonly int[] Quotas = { 450, 600, 750, 950, 1150, 1300, 1450, 1600 };
         static readonly float[] PriceFactor = { 0.65f, 0.8f, 0.95f, 1.1f };
         static readonly int[] JunkPerDay = { 28, 22, 18, 16 };   // 19, 15, 12, 11 on the old maps: the same per square metre
@@ -194,6 +194,7 @@ namespace DeepSeaDive.Game
             Clock = DaySeconds;
             shownSecond = -1;
             twoMinutes = thirtySeconds = swarmCalled = signalShown = swam = false;
+            nextMonster = 30;
             radarHintTime = -1;
             saveDue = 0;                    // and the save says so from the first moment
             ui.confirmQuit = true;          // quitting now uses up the day (GDD 15.2)
@@ -271,18 +272,40 @@ namespace DeepSeaDive.Game
 
         public int RefillPrice => CurrentMode == Mode.Rowan ? ui.View<UpgradeView>().RefillPrice : 0;
 
+        // The expedition is the clock: 0 at 12:00 PM, 1 at 7:00 PM. Night makes the sea darker and its creatures bolder.
+        public float DayProgress => Diving && CurrentMode == Mode.Rowan && !Mission ? Mathf.Clamp01(1 - Clock / DaySeconds) : 0;
+        public float NightBoost => 1 + 0.6f * DayProgress;
+        float nextMonster;      // when the next extra creature comes
+
+        void NightSpawn()
+        {
+            if (enemies.Count(e => e) >= 4 + Mathf.RoundToInt(8 * DayProgress)) return;
+            var spots = WorldPoint.All(World.gameObject, PointId.EnemySpawn)
+                .Where(p => !string.IsNullOrEmpty(p.what) && Vector3.Distance(p.transform.position, player.transform.position) > 30).ToList();
+            if (spots.Count == 0) return;
+            var spot = spots[Random.Range(0, spots.Count)];
+            var stats = data.Enemy(spot.what);
+            if (stats) AddEnemy(stats, spot.transform.position, spot.transform.rotation);
+        }
+
         void RunTick(float dt, bool frozen)
         {
             if (doom >= 0) { Shutdown(dt); return; }
             if (Finale) { if (!frozen) FinaleTick(dt); return; }
             if (story >= 0 && !frozen) Story(dt);
             if (!Diving || Travelling || Revealing || frozen || !World) return;      // the day runs on at the helm
-            Clock -= dt;
+            bool dayRuns = CurrentMode != Mode.Tutorial;        // the Tutorial has no sunset
+            if (dayRuns) Clock -= dt;
+            if (dayRuns && !Mission && DayProgress > 0.25f && (nextMonster -= dt) <= 0)
+            {
+                nextMonster = Mathf.Lerp(40, 10, DayProgress);
+                NightSpawn();
+            }
             if (ui.Hud.RadarOpen) radarHintTime = -1;     // M used: the hint is done
             else if (radarHintTime >= 0) radarHintTime += dt;
             int second = Mathf.CeilToInt(Mathf.Max(0, Clock));
             if (second != shownSecond) { shownSecond = second; ui.SetTime(second); }
-            if (!twoMinutes && Clock <= 120) { twoMinutes = true; Warn(UIStrings.TwoMinutes); }
+            if (!twoMinutes && Clock <= 60) { twoMinutes = true; Warn(UIStrings.ReturnToShip); }      // 6 PM
             if (!thirtySeconds && Clock <= 30) { thirtySeconds = true; Warn(UIStrings.ThirtySeconds); }
 
             bool aboard = !player.Swimming && !player.Climbing;
@@ -313,7 +336,15 @@ namespace DeepSeaDive.Game
                 if (stowed) StoreFragment();
             }
             if (vitals.hp <= 0) { Die(); return; }
-            if (Clock <= 0) { EndDay(aboard); return; }
+            if (Clock <= 0 && !dayRuns) { EndDay(aboard); return; }
+            if (Clock <= 0)
+            {
+                // 7 PM: a giant fish attacks the ship, whoever is still out. Head Back before then to keep the haul.
+                ui.Hud.SetAlert("");
+                if (CanFilmHome) StartAttack(); else EndDay(aboard);
+                return;
+            }
+            ui.Hud.SetAlert(Clock <= 60 && !aboard ? UIStrings.ReturnToShip : "");
             // No air, no full tank and no money for a refill: the day is over (GDD 4.4).
             if (aboard && vitals.oxygen <= 0 && !AllOwnTanks.Any(t => t.charge > 0) && ui.money < RefillPrice) EndDay(true);
         }

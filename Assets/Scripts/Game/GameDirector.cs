@@ -42,7 +42,7 @@ namespace DeepSeaDive.Game
         float sail, reveal = -1;
         public const float RevealSeconds = 6;
         public bool Revealing => reveal >= 0;          // the arrival shot is running
-        public bool Filming => Travelling || Revealing || Steering || tutorial.Cinematic || Base && Base.Revealing;     // the camera is elsewhere: no body, hands or aiming dot
+        public bool Filming => Travelling || Revealing || Steering || tutorial.Cinematic || Base && Base.Revealing || home == 4;     // the camera is elsewhere: no body, hands or aiming dot
         public Mode CurrentMode { get; private set; }
         public WorldRoot World { get; private set; }
         public bool Diving { get; private set; }
@@ -190,6 +190,7 @@ namespace DeepSeaDive.Game
 
         void Unload()
         {
+            if (tourRoot) StopTour();
             Travelling = false;
             reveal = -1;
             Diving = false;
@@ -237,15 +238,7 @@ namespace DeepSeaDive.Game
             var fence = World.transform.Find("InvisibleWalls");
             if (fence && World.GetComponent<BaseUpgrades>() && CurrentMode == Mode.Rowan) fence.gameObject.SetActive(false);
             Mood = World.GetComponent<MapMood>();
-            if (dive && Mood && Mood.music == "mus_teluk")      // Plastic Cove: the water is filthy, thick olive-brown and short of sight
-            {
-                var murk = World.water;
-                murk.fogColor = murk.background = new Color(0.30f, 0.37f, 0.22f);
-                murk.fogStart = 1.5f;
-                murk.fogEnd = 19;
-                murk.ambient = Color.Lerp(murk.ambient, new Color(0.42f, 0.46f, 0.32f), 0.6f);
-                World.water = murk;
-            }
+            if (dive) Murk(World, Mood);
             places = World.GetComponentsInChildren<WorldSign>();
             Diving = dive;
             foreach (var p in World.GetComponentsInChildren<WorldPoint>(true).OrderByDescending(p => p.name, System.StringComparer.Ordinal))
@@ -256,6 +249,18 @@ namespace DeepSeaDive.Game
             player.Place(at.position + Vector3.up * 0.05f, at.eulerAngles.y);
             black = 1;
             if (cover) ui.Cover(dive ? Destination : UIStrings.Base);     // the loading screen replaces the bare fade-in
+        }
+
+        // Plastic Cove: the water is filthy, thick olive-brown and short of sight.
+        static void Murk(WorldRoot world, MapMood mood)
+        {
+            if (!mood || mood.music != "mus_teluk") return;
+            var murk = world.water;
+            murk.fogColor = murk.background = new Color(0.30f, 0.37f, 0.22f);
+            murk.fogStart = 1.5f;
+            murk.fogEnd = 19;
+            murk.ambient = Color.Lerp(murk.ambient, new Color(0.42f, 0.46f, 0.32f), 0.6f);
+            world.water = murk;
         }
 
         public Transform Point(PointId id) => points.TryGetValue(id, out var t) ? t : null;
@@ -718,6 +723,7 @@ namespace DeepSeaDive.Game
             {
                 sound.Loop("sfx_radio_bicara", false);
                 Goal.Hide();        // menus, story and summary screens show no goal
+                MenuTick();
                 return;
             }
 
@@ -740,7 +746,7 @@ namespace DeepSeaDive.Game
             }
             if (Base) Base.Tick(frozen ? 0 : dt, this);     // before the Tutorial, so T3 sees the shot
             if (CurrentMode == Mode.Tutorial) tutorial.Tick(dt);
-            else if (CurrentMode == Mode.Rowan && !frozen) Sail(dt);
+            else if (CurrentMode == Mode.Rowan && !frozen && home == 0) Sail(dt);      // not on the way home: its trip counter is still running
             HomeTick(frozen ? 0 : dt);
             ui.View<MapView>().Highlight(ui.Current == UIScreenId.Map && CurrentMode == Mode.Tutorial && tutorial.AwaitingMap);
             if (CurrentMode == Mode.Rowan) RunTick(dt, frozen);
@@ -785,6 +791,7 @@ namespace DeepSeaDive.Game
             CoverHud(ChartUp);
             bool dive = Diving && !Filming && !tutorial.Dying;
             hud.SetDiveHud(dive, !Filming && !tutorial.Dying && black < 0.5f);     // no aiming dot on a black screen
+            hud.SetCharge(dive ? interaction.Charge : 1);
             if (Diving)
             {
                 ui.SetOxygen(vitals.oxygen);
@@ -863,6 +870,43 @@ namespace DeepSeaDive.Game
             sound.Ambience(!Diving || !Mood ? "amb_pulau" : under ? Mood.soundBelow : Mood.soundAbove);
         }
 
+        // Day (yellow) to sunset (orange) to night (black) over the expedition; 1 outside it.
+        static Color DayTint(float p)
+        {
+            if (p <= 0) return Color.white;
+            var day = new Color(1, 0.95f, 0.75f);
+            var sunset = new Color(1, 0.5f, 0.2f);
+            var night = new Color(0.03f, 0.04f, 0.08f);
+            if (p < 0.2f) return Color.Lerp(Color.white, day, p / 0.2f);
+            if (p < 0.5f) return day;
+            if (p < 0.8f) return Color.Lerp(day, sunset, (p - 0.5f) / 0.3f);
+            return Color.Lerp(sunset, night, (p - 0.8f) / 0.2f);
+        }
+
+        Material skyCopy, skySource;
+        Color skyTint = Color.gray;
+        float skyExposure = 1;
+        static readonly string[] TintNames = { "_Tint", "_SkyTint" };
+
+        // The sky is a shared asset: tint a copy of it, never the asset itself.
+        Material DimSky(Material source, Color tint, float progress)
+        {
+            if (source != skySource)
+            {
+                skySource = source;
+                if (skyCopy) Destroy(skyCopy);
+                skyCopy = new Material(source);
+                skyExposure = skyCopy.HasProperty("_Exposure") ? skyCopy.GetFloat("_Exposure") : 1;
+                var name = System.Array.Find(TintNames, skyCopy.HasProperty);
+                skyTint = name != null ? skyCopy.GetColor(name) : Color.gray;
+            }
+            float night = Mathf.SmoothStep(0, 1, (progress - 0.6f) / 0.4f);
+            if (skyCopy.HasProperty("_Exposure")) skyCopy.SetFloat("_Exposure", skyExposure * (1 - 0.95f * night));
+            var tintName = System.Array.Find(TintNames, skyCopy.HasProperty);
+            if (tintName != null) skyCopy.SetColor(tintName, skyTint * Color.Lerp(Color.white, tint, 0.8f));
+            return skyCopy;
+        }
+
         // Camera and the look of air or water.
         void LateUpdate()
         {
@@ -873,6 +917,7 @@ namespace DeepSeaDive.Game
                 view.backgroundColor = Color.black;
                 Signs.Show(places, view, false);
                 Chart.Hide();
+                TourFrame();        // the main menu's fly-through, if it is running
                 return;
             }
             if (Travelling)
@@ -880,6 +925,7 @@ namespace DeepSeaDive.Game
                 view.transform.position = travelEye;
                 view.transform.rotation = Quaternion.LookRotation(World.ferry.position + ferryCenter - travelEye);
             }
+            else if (home == 4) view.transform.SetPositionAndRotation(ShoreEye, ShoreLook);
             else if (tutorial.Cinematic)
                 view.transform.SetPositionAndRotation(tutorial.ShotEye, Quaternion.LookRotation(tutorial.ShotLook - tutorial.ShotEye));
             else if (Steering) SteerCamera();
@@ -894,8 +940,8 @@ namespace DeepSeaDive.Game
                 var shake = (swarm.Active && !tutorial.Dead || tutorial.Dying || doom > 0) && Time.deltaTime > 0 ? Random.insideUnitSphere * (doom > 4 ? 0.09f : 0.035f) : Vector3.zero;
                 var bob = hands.Sway;     // the head dips with every footstep and leans from side to side
                 var step = Quaternion.Euler(0, player.yaw, 0) * new Vector3(bob.x * 0.015f, -bob.y * 0.035f, 0);
-                view.transform.SetPositionAndRotation(player.EyePosition + shake + step + Vector3.up * (0.03f * player.SwimSway.y),
-                    Quaternion.Euler(player.pitch, player.yaw, player.Roll + tutorial.DeathRoll));
+                view.transform.SetPositionAndRotation(player.EyePosition + shake + vitals.PosShake + step + Vector3.up * (0.03f * player.SwimSway.y),
+                    Quaternion.Euler(player.pitch, player.yaw, player.Roll + tutorial.DeathRoll + vitals.RollShake));
                 // Swimming fast (Shift or the scooter) widens the view by 5 degrees, eased over 0.3 s.
                 if (fovBase == 0) fovBase = view.fieldOfView;
                 float wide = player.Swimming && (player.Fast || player.Scooting) ? 5 : 0;
@@ -905,21 +951,26 @@ namespace DeepSeaDive.Game
             }
             bool under = Diving && view.transform.position.y < World.waterY;
             var a = under ? World.water : World.air;
+            // The 7 PM attack is filmed at dusk, not in the dark, so the fish can be seen.
+            float lightP = home == 3 ? 0.78f : DayProgress;
+            var tint = DayTint(lightP);
+            float dim = Mathf.SmoothStep(0, 1, (lightP - 0.6f) / 0.4f);      // the sun fades out towards 7 PM
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
-            RenderSettings.fogColor = a.fogColor;
+            RenderSettings.fogColor = a.fogColor * tint;
             RenderSettings.fogStartDistance = a.fogStart;
             RenderSettings.fogEndDistance = a.fogEnd;
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = a.ambient;
-            view.backgroundColor = a.background;
+            RenderSettings.ambientLight = a.ambient * tint;
+            view.backgroundColor = a.background * tint;
             var sky = !under && Mood ? Mood.Sky : null;
+            if (sky && lightP > 0) sky = DimSky(sky, tint, lightP);
             RenderSettings.skybox = sky;
             view.clearFlags = sky ? CameraClearFlags.Skybox : CameraClearFlags.SolidColor;
             if (World.sun)
             {
-                World.sun.color = a.sunColor;
-                World.sun.intensity = a.sunIntensity;
+                World.sun.color = a.sunColor * tint;
+                World.sun.intensity = a.sunIntensity * (1 - 0.9f * dim);
                 World.sun.transform.rotation = Quaternion.Euler(a.sunEuler);
             }
             if (Mood) Mood.Apply(view, under, World.sun, sound, Time.deltaTime);

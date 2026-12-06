@@ -21,7 +21,8 @@ namespace DeepSeaDive.UI
         [NonSerialized] public int fragments;       // Ocean Fragments stored on the ferry (GDD 15.8)
         public const int AllFragments = 4;
         [NonSerialized] public bool quotaDue;       // day 3 is over: maps close, Submit Quota opens
-        [NonSerialized] public float secondsLeft = 900;
+        public const float DaySeconds = 420;      // 12:00 to 7:00 PM, a minute per hour
+        [NonSerialized] public float secondsLeft = DaySeconds;
         // Set by game code. The Game scene walks the base in 3D, so its "base" is the HUD.
         [NonSerialized] public UIScreenId baseScreen = UIScreenId.Base;
         [NonSerialized] public bool confirmQuit = true;    // false while no day can be lost
@@ -283,10 +284,10 @@ namespace DeepSeaDive.UI
 
         // ---- data ----
 
-        public void SetMoney(int credits) { money = credits; Refresh(); }
+        public void SetMoney(int credits) { money = credits; Hud.SetCredits(credits); Refresh(); }
         public void SetQuota(int soldValue, int target) { sold = soldValue; quota = target; Refresh(); }
         public void SetDay(int dayNumber, int cycleNumber, bool submitQuotaDue = false) { day = dayNumber; cycle = cycleNumber; quotaDue = submitQuotaDue; Refresh(); }
-        public void SetTime(float seconds) { secondsLeft = seconds; Refresh(); }
+        public void SetTime(float seconds) { secondsLeft = seconds; Hud.SetClock(Mathf.Ceil(seconds)); Refresh(); }
         public void SetTotalTrash(int count) { totalTrash = count; Refresh(); }
         public void SetHasSave(bool hasSave)
         {

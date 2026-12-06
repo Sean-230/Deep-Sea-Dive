@@ -26,7 +26,7 @@ namespace DeepSeaDive.UI
                 UIValue.Day => UIStrings.Day.Replace("{n}", ui.day.ToString()),
                 UIValue.Cycle => UIStrings.Cycle.Replace("{n}", ui.cycle.ToString()),
                 UIValue.Quota => UIStrings.Quota.Replace("{sold}", ui.sold.ToString()).Replace("{quota}", ui.quota.ToString()),
-                UIValue.Time => UIStrings.Time.Replace("{time}", $"{seconds / 60:00}:{seconds % 60:00}"),
+                UIValue.Time => UIStrings.Time.Replace("{time}", HudView.ClockText(seconds)),
                 UIValue.TotalTrash => UIStrings.TotalTrash + ": " + ui.totalTrash,
                 _ => ""
             };

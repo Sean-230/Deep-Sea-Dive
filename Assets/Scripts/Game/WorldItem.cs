@@ -119,7 +119,10 @@ namespace DeepSeaDive.Game
         public Color color;
         public bool focused;        // the one under the crosshair or in reach shines about four times as bright
         Material[] mats;
+        Material rim;                                    // a thin coloured shell behind the model: the glow is only an edge
+        readonly System.Collections.Generic.List<GameObject> rims = new System.Collections.Generic.List<GameObject>();
         float phase;       // so the pieces do not all pulse together
+        const float RimScale = 1.06f;
 
         void Awake()
         {
@@ -129,14 +132,55 @@ namespace DeepSeaDive.Game
                 foreach (var m in r.materials)      // own copies, so one item does not light up all of its kind
                 {
                     m.EnableKeyword("_EMISSION");
-                    if (m.HasProperty("_BaseMap") && m.GetTexture("_BaseMap")) m.SetTexture("_EmissionMap", m.GetTexture("_BaseMap"));   // the glow follows the paint, so it is not a flat fill
+                    if (m.HasProperty("_BaseMap") && m.GetTexture("_BaseMap")) m.SetTexture("_EmissionMap", m.GetTexture("_BaseMap"));   // the glow follows the paint, so it is not a flat patch
                     all.Add(m);
                 }
             mats = all.ToArray();
+            BuildRim();
         }
 
-        void Update() => Set(color.linear * ((focused ? 3f : 1.1f) * (0.75f + 0.25f * Mathf.Sin(Time.time * 3 + phase))));
-        void OnDisable() => Set(Color.black);
+        // The model drawn again a little larger with only its back faces: what sticks out past the edge is a thin outline.
+        void BuildRim()
+        {
+            var shader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (!shader) return;
+            rim = new Material(shader);
+            rim.SetFloat("_Cull", 1);
+            foreach (var r in GetComponentsInChildren<MeshRenderer>(true))
+            {
+                var filter = r.GetComponent<MeshFilter>();
+                if (!filter || !filter.sharedMesh) continue;
+                var mesh = filter.sharedMesh;
+                var go = new GameObject("Rim");
+                go.transform.SetParent(r.transform, false);
+                go.transform.localScale = Vector3.one * RimScale;
+                go.transform.localPosition = mesh.bounds.center * (1 - RimScale);       // grows about the middle of the mesh
+                go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                var shell = go.AddComponent<MeshRenderer>();
+                var set = new Material[mesh.subMeshCount];
+                for (int i = 0; i < set.Length; i++) set[i] = rim;
+                shell.sharedMaterials = set;
+                shell.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                shell.receiveShadows = false;
+                rims.Add(go);
+            }
+        }
+
+        void OnEnable() { foreach (var go in rims) if (go) go.SetActive(true); }
+        void OnDestroy() { if (rim) Destroy(rim); }
+
+        void Update()
+        {
+            float pulse = 0.75f + 0.25f * Mathf.Sin(Time.time * 3 + phase);
+            Set(color.linear * ((focused ? 0.9f : 0.25f) * pulse));      // the paint only warms a little
+            if (rim) rim.SetColor("_BaseColor", color * ((focused ? 2.4f : 1.3f) * pulse));
+        }
+
+        void OnDisable()
+        {
+            Set(Color.black);
+            foreach (var go in rims) if (go) go.SetActive(false);
+        }
 
         void Set(Color c)
         {

@@ -27,7 +27,7 @@ namespace DeepSeaDive.UI
         public const string Guarded = "The {item} is being guarded", Tangled = "You're tangled! Wait, or hold a Dive Knife and [LEFT CLICK]";
         public const string Poison = "Toxic water!";
         public const string SlotsFull = "Your slots are full", TwoHands = "You need both hands for this";
-        public const string TwoMinutes = "The ferry leaves in 2 minutes!", ThirtySeconds = "The ferry leaves in 30 seconds!";
+        public const string TwoMinutes = "The ferry leaves in 2 minutes!", ReturnToShip = "RETURN TO SHIP!", ShipAttacked = "A giant fish is attacking the ship!", WashedUp = "You wash up on the island. Everything from the dive is lost.", ThirtySeconds = "The ferry leaves in 30 seconds!";
         public const string NoOxygen = "Out of oxygen! Reach the ferry!", Died = "You blacked out", PlaceFragment = "Hold [E] to place the fragment";
         public const string UnknownSignal = "Unknown signal detected", RadarSignal = "Ocean Fragment signal detected", RadarHint = "Press [M] to check your radar", OpenLoot = "Hold [E] to open the {item}";
 

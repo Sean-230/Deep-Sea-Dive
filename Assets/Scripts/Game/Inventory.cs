@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace DeepSeaDive.Game
 {
-    // Four slots for tools, the bag for junk by weight, the two-handed carry (the Ocean Fragment) and the ferry cargo (GDD 4.3, 17.2).
+    // Four slots for tools, the bag for junk by count, the two-handed carry (the Ocean Fragment) and the ferry cargo (GDD 4.3, 17.2).
     public class Inventory : MonoBehaviour
     {
         public GameDirector game;
@@ -19,8 +19,8 @@ namespace DeepSeaDive.Game
         public int CargoJunk => cargo.Count(i => i.data.junk);
         public bool CarriesJunk => bag.Count > 0 || slots.Any(s => s && s.data.junk);
         public IEnumerable<WorldItem> Carried => slots.Append(twoHanded).Where(i => i).Concat(bag);
-        // The Iron Pipe may sit in a slot as a weapon; it still weighs what it weighs.
-        public int Load => bag.Sum(i => i.data.weight) + slots.Where(s => s && s.data.junk).Sum(s => s.data.weight);
+        // The Iron Pipe may sit in a slot as a weapon; it still takes a place in the bag.
+        public int Load => bag.Count + slots.Count(s => s && s.data.junk);
         // A full bag slows the diver to 75%; the Fragment in both hands also to 75% (GDD 4.3, 17.1).
         public float SpeedFactor => (twoHanded ? game.data.twoHandFactor : 1)
             * Mathf.Lerp(1, game.data.fullBagFactor, Mathf.Clamp01(Load / (float)Mathf.Max(1, game.BagCapacity)));
@@ -31,7 +31,7 @@ namespace DeepSeaDive.Game
             if (twoHanded) return Refuse(UIStrings.TwoHands);
             if (item.data.junk)
             {
-                if (Load + item.data.weight > game.BagCapacity) { game.GuideEvent(GameDirector.EventBagFull); return Refuse(UIStrings.BagFull); }
+                if (Load + 1 > game.BagCapacity) { game.GuideEvent(GameDirector.EventBagFull); return Refuse(UIStrings.BagFull); }
                 int open = System.Array.FindIndex(slots, s => !s);
                 bool weapon = item.data.damage > 0 && open >= 0;        // the pipe goes to hand, the rest into the bag
                 if (!weapon)

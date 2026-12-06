@@ -14,12 +14,13 @@ namespace DeepSeaDive.Game
         public float Hp { get; private set; }
         public bool HasAlerted { get; private set; }
         public bool Stunned => Current == State.Stunned;
+        public bool Unaware => Current == State.Patrol;       // has not noticed the diver: a sneak attack
         public bool Chasing => Current == State.Chase || Current == State.Attack;
         public Vector3 Center => transform.position;
         string ChaseClip => data.chaseClip != "" ? data.chaseClip : data.swimClip;
         Animator animator;
         Vector3 home;
-        float time, stagger, nextAttack, calm;
+        float time, stagger, nextAttack, calm, retreat;
         Transform dizzy;        // the cartoon stars, part of the prefab
         bool approaching, struck;
         float lure;             // seconds left of a flare's pull (GDD 17.5)
@@ -27,7 +28,7 @@ namespace DeepSeaDive.Game
         // Hit feel: a red tint, a scale punch and a short knock-back that stops at a wall (the Minecraft-style hit).
         const float TintSeconds = 0.15f, PunchSeconds = 0.2f, KnockSeconds = 0.25f, KnockMeters = 2.5f;
         static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
-        static readonly Color HitTint = new Color(1, 0.25f, 0.2f), BubbleColor = new Color(0.9f, 0.97f, 1, 0.8f);
+        static readonly Color HitTint = new Color(1, 0.25f, 0.2f), WarnTint = new Color(1, 0.65f, 0.15f), BubbleColor = new Color(0.9f, 0.97f, 1, 0.8f);
         static Material puffMaterial;
         Renderer[] looks;
         MaterialPropertyBlock tint;
@@ -101,11 +102,18 @@ namespace DeepSeaDive.Game
             if (Chasing || Current == State.Alert) calm = 0;
             else if ((calm += dt) >= data.healAfter) Hp = data.hp;
             if ((stagger -= dt) > 0) return;
+            if (retreat > 0)
+            {
+                // Hit and run: after a strike it backs off for a moment before it comes again.
+                retreat -= dt;
+                Swim(transform.position + (transform.position - target).normalized * 2, data.chaseSpeed, dt);
+                return;
+            }
 
             switch (Current)
             {
                 case State.Patrol:
-                    if (data.chases && prey && distance <= data.detectRange) Alert();
+                    if (data.chases && prey && distance <= data.detectRange * game.NightBoost) Alert();
                     else if (!data.chases && prey && distance <= Reach && nextAttack <= 0 && HighEnough(target)) Strike();
                     else if (approaching && game.player.Swimming) Swim(target, data.chaseSpeed, dt);   // waits at the zone edge
                     else
@@ -129,24 +137,27 @@ namespace DeepSeaDive.Game
                     break;
                 case State.Attack:
                     Face(target, dt);
-                    if (!struck && time >= 0.4f)
+                    // A chaser telegraphs: it rears back and glows orange (0.35 s), lunges (to 0.5 s), then the hit lands.
+                    if (data.chases && time < 0.35f) transform.position = Keep(transform.position - transform.forward * 1.6f * dt);
+                    else if (data.chases && time < 0.5f && !struck) Swim(target, 10, dt);
+                    if (!struck && time >= (data.chases ? 0.5f : 0.4f))
                     {
                         struck = true;
-                        if (prey && distance <= Reach + 0.3f)
+                        if (prey && Vector3.Distance(target, transform.position) <= Reach + 0.5f)
                         {
                             // A landed sting pushes the diver off, sideways, so the next one needs a swim back in.
                             var away = game.player.transform.position - transform.position;
-                            if (game.vitals.Hit(data.damage)) game.player.Knock(new Vector3(away.x, 0, away.z).normalized * 6);
+                            if (game.vitals.Hit(data.damage, transform.position)) game.player.Knock(new Vector3(away.x, 0, away.z).normalized * 7);
                             if (data.strikeRange > 0) game.ui.Hud.ShowOil(4);     // the Pari Oli's spit covers the screen (GDD 17.5)
                         }
                     }
-                    if (time < 0.8f) break;
-                    if (data.chases) Set(State.Chase, ChaseClip);
+                    if (time < 0.9f) break;
+                    if (data.chases) { Set(State.Chase, ChaseClip); retreat = 0.5f; }
                     else Set(State.Patrol, data.swimClip);
                     break;
                 case State.Return:
                     // A diver past the leash is out of reach: going after it again would only turn back at once.
-                    if (data.chases && prey && distance <= data.detectRange && Vector3.Distance(target, home) <= data.leash) Alert();
+                    if (data.chases && prey && distance <= data.detectRange * game.NightBoost && Vector3.Distance(target, home) <= data.leash) Alert();
                     else
                     {
                         Swim(home, data.chaseSpeed, dt);
@@ -178,6 +189,7 @@ namespace DeepSeaDive.Game
             nextAttack = data.attackInterval;
             struck = false;
             Set(State.Attack, data.attackClip);
+            if (data.chases) Flash(WarnTint, 0.35f);       // the warning: a hit is coming
         }
 
         void Face(Vector3 point, float dt)
@@ -211,7 +223,7 @@ namespace DeepSeaDive.Game
             if (data.floor) point.y = game.Ground(point + Vector3.up * 2, point.y) + 0.05f;
             Face(point, dt);
             var to = point - transform.position;
-            float far = to.magnitude, step = Mathf.Min(speed * dt, far);
+            float far = to.magnitude, step = Mathf.Min(speed * game.NightBoost * dt, far);
             if (far < 1e-4f) return;
             var ahead = to / far;
             var side = Vector3.Cross(Vector3.up, ahead).normalized;
@@ -279,15 +291,28 @@ namespace DeepSeaDive.Game
                 return;
             }
             stagger = Mathf.Max(stagger, stun);
-            if (data.chases && (Current == State.Patrol || Current == State.Return)) Alert();
+            if (!data.chases) return;
+            // Hit it and it fights back at once: no alert pause, no backing off, the next strike comes soon.
+            retreat = 0;
+            nextAttack = Mathf.Min(nextAttack, 0.4f);
+            if (Current == State.Patrol || Current == State.Return || Current == State.Alert)
+            {
+                HasAlerted = true;
+                approaching = false;
+                Set(State.Chase, ChaseClip);
+                game.sound.Play("sfx_waspada");
+                game.tutorial.EnemyAlerted();
+            }
         }
 
         // The red tint and the scale punch, put back when they run out (the stars keep their own look).
-        void Flash()
+        void Flash() => Flash(HitTint, TintSeconds);
+
+        void Flash(Color color, float seconds)
         {
-            flash = TintSeconds;
+            flash = seconds;
             punch = PunchSeconds;
-            tint.SetColor(BaseColor, HitTint);
+            tint.SetColor(BaseColor, color);
             foreach (var r in looks) if (r && !(dizzy && r.transform.IsChildOf(dizzy))) r.SetPropertyBlock(tint);
         }
 

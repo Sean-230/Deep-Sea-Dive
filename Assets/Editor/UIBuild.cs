@@ -946,8 +946,8 @@ public static class UIBuild
             ("Sorting Rack 2", 600, 4, UIStrings.Sell + " +30%", new string[0]),
             (UIStrings.RadarUpgrade, 800, -1, "", new[] { "radar" }),
             (UIStrings.Lounge, 100, -1, UIStrings.LoungeEffect, new string[0]),
-            (UIStrings.SturdyBag1, 300, -1, "Bag 25 total", new[] { "util_tasjaring" }),
-            (UIStrings.SturdyBag2, 600, 8, "Bag 30 total", new[] { "util_tasjaring" }),
+            (UIStrings.SturdyBag1, 300, -1, "Bag +1", new[] { "util_tasjaring" }),
+            (UIStrings.SturdyBag2, 600, 8, "Bag +2", new[] { "util_tasjaring" }),
         };
         view.entries = new UpgradeView.Entry[rows.Length];
         for (int i = 0; i < rows.Length; i++)

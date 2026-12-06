@@ -96,6 +96,20 @@ namespace DeepSeaDive.Game
             Sway(dt, move.x, turnRate);
 
             if (Climbing) { Climb(dt, keys); return; }
+            // The island has no ladder: at the surface, swimming (W) at the beach or the dock climbs out onto it.
+            if (Swimming && game.AtBase && keys != null && keys.wKey.isPressed && transform.position.y > world.waterY - SwimTop - 0.6f)
+            {
+                var ahead = transform.position + Quaternion.Euler(0, yaw, 0) * Vector3.forward * 1.1f + Vector3.up * 3.5f;
+                if (Physics.Raycast(ahead, Vector3.down, out var shore, 5f, ~0, QueryTriggerInteraction.Ignore)
+                    && shore.normal.y > 0.6f && shore.point.y > world.waterY - 0.3f && shore.point.y < world.waterY + 2.5f)
+                {
+                    float heading = yaw, look = pitch;
+                    Place(shore.point + Vector3.up * 0.05f, heading);
+                    pitch = look;
+                    game.sound.Play("sfx_tangga");
+                    return;
+                }
+            }
             if (!Swimming && (game.Diving || game.AtBase) && transform.position.y < world.waterY - 0.9f)
             {
                 Swimming = true;

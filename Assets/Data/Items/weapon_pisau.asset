@@ -23,7 +23,7 @@ MonoBehaviour:
   rarity: 0
   weight: 0
   damage: 10
-  range: 1
+  range: 2
   cooldown: 0.8
   stagger: 0.3
   push: 0.5

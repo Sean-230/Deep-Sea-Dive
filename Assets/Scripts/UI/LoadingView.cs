@@ -128,6 +128,10 @@ namespace DeepSeaDive.UI
         // Sprites are drawn in code so the loading screen needs no new art.
         static Sprite cachedDot, cachedSolid, cachedGradient, cachedBeam, cachedFerry;
 
+        // With Domain Reload off, Play keeps these statics but Unity destroys the sprites on exit: a stale one draws plain white.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ForgetSprites() => cachedDot = cachedSolid = cachedGradient = cachedBeam = cachedFerry = null;
+
         static Sprite Dot() => cachedDot ??= Paint(32, 32, (u, v) =>
         {
             float d = Vector2.Distance(new Vector2(u, v), new Vector2(0.5f, 0.5f)) * 2;
@@ -151,7 +155,7 @@ namespace DeepSeaDive.UI
             return hull || cabin || wheel || funnel ? Color.white : Color.clear;
         });
 
-        static Sprite Paint(int w, int h, Func<float, float, Color> pixel)
+        internal static Sprite Paint(int w, int h, Func<float, float, Color> pixel)
         {
             var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
             var colors = new Color[w * h];

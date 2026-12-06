@@ -21,14 +21,14 @@ namespace DeepSeaDive.Game
         int tookHelm;          // the frame of the E that took the wheel, so it does not also let go
         Vector3 steerEye;
 
-        // GDD 4.3: 20, the Net Bag adds 10, the Sturdy Bag upgrades 5 and 10.
+        // Five items; the Net Bag adds 2, Sturdy Bag 1 adds 1 and Sturdy Bag 2 adds 2: ten at most, all bought with credits.
+        public const int StartBag = 5;
         public int BagCapacity
         {
             get
             {
                 var upgrades = ui.View<UpgradeView>();
-                int extra = upgrades.Owns(UIStrings.SturdyBag2) ? 10 : upgrades.Owns(UIStrings.SturdyBag1) ? 5 : 0;
-                return data.bagCapacity + (netBag ? data.netBagBonus : 0) + extra;
+                return StartBag + (netBag ? 2 : 0) + (upgrades.Owns(UIStrings.SturdyBag1) ? 1 : 0) + (upgrades.Owns(UIStrings.SturdyBag2) ? 2 : 0);
             }
         }
 

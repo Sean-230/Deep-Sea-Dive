@@ -38,7 +38,7 @@ public static class GameBuild
             Junk("junk_aki_mobil", "Car Battery"), Junk("junk_ban", "Old Tire", true), Junk("junk_jaring", "Fishing Net", true),
             Junk("junk_drum_minyak", "Oil Drum", true), Junk("junk_tv", "Old TV"), Junk("junk_jangkar", "Anchor", true),
             Junk("junk_mesin_perahu", "Boat Engine", true), Junk("junk_kotak_hitam", "Flight Recorder", true),
-            Item("weapon_pisau", "Dive Knife", i => Weapon(i, 10, 1, 0.8f, 0.3f, 0.5f, "serang_pisau", "sfx_pisau")),
+            Item("weapon_pisau", "Dive Knife", i => Weapon(i, 10, 2, 0.8f, 0.3f, 0.5f, "serang_pisau", "sfx_pisau")),
             // GDD 6.3: harpoon 35 damage at 12 m, stagger 1 s; baton 30 damage at 1.5 m, stagger 1.2 s. Ammo lives in GameDirector.
             Item("weapon_harpoon", "Harpoon Gun", i => Weapon(i, 35, 12, 2.5f, 1, 0, "tembak", "sfx_harpoon")),
             Item("weapon_stunbaton", "Stun Baton", i => Weapon(i, 30, 1.5f, 2, 1.2f, 0, "pukul", "sfx_baton")),

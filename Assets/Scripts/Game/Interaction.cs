@@ -15,7 +15,7 @@ namespace DeepSeaDive.Game
         public string Prompt { get; private set; } = "";
         public bool PromptShowsMoney { get; private set; }
         Action use;
-        float cooldown, swap;
+        float cooldown, cooldownFull, swap;
         WorldItem swapping;
         LootBox holdBox, opening;      // the container looked at, and the one whose lid E is working on
         const float KickSeconds = 0.15f, HitStopSeconds = 0.05f;
@@ -232,7 +232,7 @@ namespace DeepSeaDive.Game
             if (data.damage <= 0 || cooldown > 0 || game.inventory.twoHanded) return;
             bool harpoon = data.id == "weapon_harpoon", baton = data.id == "weapon_stunbaton";
             if (harpoon && game.spears <= 0 || baton && game.batonUses <= 0) { game.sound.Play("sfx_ui_gagal"); return; }
-            cooldown = data.cooldown;
+            cooldown = cooldownFull = data.cooldown;
             game.hands.Once(data.handClip);
             game.sound.Play(data.swingSound);
             var view = game.view.transform;
@@ -240,27 +240,39 @@ namespace DeepSeaDive.Game
             {
                 game.spears--;      // a spear is spent on a miss too (GDD 17.5)
                 var target = Aimed(view, data.range);
-                if (target) { target.Damage(data.damage, data.stagger, Vector3.zero); Impact(); }
+                if (target) { target.Damage(data.damage, data.stagger, Vector3.zero); Impact(target.Stunned); }
                 return;
             }
             // The closest creature in reach and in front: a puffer, or a fish of the swarm.
+            sneak = killed = false;
             var enemy = game.Enemies.Append(game.enemy).Where(e => e && !e.Stunned)
                 .Where(e => (e.Center - view.position).magnitude - e.data.radius <= data.range && Vector3.Angle(view.forward, e.Center - view.position) <= 50)
                 .OrderBy(e => (e.Center - view.position).sqrMagnitude).FirstOrDefault();
             if (enemy)
             {
                 var to = enemy.Center - view.position;
-                enemy.Damage(data.damage, data.stagger, to.normalized * data.push);
+                // A sneak attack on a creature that has not noticed the diver hits half as hard again.
+                sneak = enemy.Unaware;
+                enemy.Damage(data.damage * (sneak ? 1.5f : 1), data.stagger, to.normalized * data.push);
+                if (sneak) Enemy.Burst(enemy.Center, 10, 0.12f, new Color(1, 0.85f, 0.25f), 1.2f);
+                killed = enemy.Stunned;
             }
             else if (!game.swarm.Strike(view, data.range, data.damage)) return;
             if (baton) game.batonUses--;        // a miss costs no charge (GDD 17.5)
-            Impact();
+            Impact(killed);
             game.sound.Play("sfx_pukul_kena");
         }
 
         // A landed hit: the view dips and time holds for a moment. Not over a screen, which owns the time scale.
-        void Impact()
+        bool sneak, killed;
+
+        // The sword's charge, as in Minecraft: 0..1 while the weapon in hand recovers from a swing, 1 when it is ready.
+        public float Charge => cooldown > 0 && cooldownFull > 0 && game.inventory.Held && game.inventory.Held.data.damage > 0 ? 1 - cooldown / cooldownFull : 1;
+
+        void Impact(bool kill = false)
         {
+            game.ui.Hud.HitMarker(kill, sneak);
+            game.vitals.AddTrauma(kill ? 0.35f : 0.18f);
             kick = KickSeconds;
             if (game.ui.Current == UIScreenId.Hud) hitStop = HitStopSeconds;
         }

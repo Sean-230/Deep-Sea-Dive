@@ -108,15 +108,18 @@ namespace DeepSeaDive.Game
         void Pose()
         {
             if (!leftArm || !rightArm || !animator.gameObject.activeInHierarchy) return;
-            bool free = playing == "idle" || playing == "renang";
-            bool swim = playing == "renang";
+            // A weapon in the closed right hand stays put; the free left hand still opens and paddles.
+            bool armed = playing != null && playing.EndsWith(" rest") && !Gun && radar <= 0;
+            bool free = playing == "idle" || playing == "renang" || armed;
+            bool swim = playing == "renang" || armed && game.player.Swimming;
+            float rightHand = armed ? 0 : 1;
             spread = Mathf.MoveTowards(spread, free ? 1 : 0, Time.deltaTime * 4);
             paddle = Mathf.MoveTowards(paddle, swim ? (game.player.Moving ? 1 : 0.35f) : 0, Time.deltaTime * 3);
             if (swim) strokeAt += Time.deltaTime * (game.player.Fast ? 6.5f : game.player.Moving ? 4f : 1.8f);
             var view = game.view.transform;
             float pull = Mathf.Sin(strokeAt) * 22 * paddle, push = Mathf.Sin(strokeAt + Mathf.PI) * 22 * paddle;
             leftArm.rotation = Quaternion.AngleAxis(-22 * spread, view.up) * Quaternion.AngleAxis(pull, view.right) * Quaternion.AngleAxis(-pull * 0.4f, view.up) * leftArm.rotation;
-            rightArm.rotation = Quaternion.AngleAxis(22 * spread, view.up) * Quaternion.AngleAxis(push, view.right) * Quaternion.AngleAxis(-push * 0.4f, view.up) * rightArm.rotation;
+            rightArm.rotation = Quaternion.AngleAxis(22 * spread * rightHand, view.up) * Quaternion.AngleAxis(push * rightHand, view.right) * Quaternion.AngleAxis(-push * 0.4f * rightHand, view.up) * rightArm.rotation;
         }
 
         public void Tick(float dt)

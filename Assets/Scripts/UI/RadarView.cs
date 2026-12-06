@@ -8,7 +8,7 @@ namespace DeepSeaDive.UI
     // The arm radar (GDD 17.6): the player is the centre, up is where the player faces.
     public class RadarView : MonoBehaviour
     {
-        public const float Range = 60;      // metres from the centre to the rim; anything further sits on the rim
+        public const float Range = 35;      // metres from the centre to the rim; anything further sits on the rim
 
         public RectTransform sweep, ferry, fragment, rare;
         public GameObject signalKey, rareKey;     // the "Signal" and "Rare" words under the dial, shown only while that blip is on it
