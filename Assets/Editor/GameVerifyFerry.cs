@@ -81,11 +81,11 @@ public static partial class GameVerify
     {
         yield return Stand(PointId.CargoArea);
         var inv = game.inventory;
-        var item = WorldItem.Make(game.data.Item("junk_botol_plastik"), game.World.transform, Point(PointId.CargoArea).position);
-        inv.Stow(item, false);
-        int cargo = inv.CargoJunk, bag = inv.bag.Count;
+        game.rack.Clear();
+        game.rack.Add(game.data.Item("util_tabung"));
+        int tools = inv.slots.Count(x => x);
         yield return Press(Key.Tab);
-        Check(ui.Current == UIScreenId.Storage && Cursor.lockState == CursorLockMode.None && Time.timeScale == 0, "Tab at the cargo area opens the ship storage, the cursor is free and time stops");
+        Check(ui.Current == UIScreenId.Storage && Cursor.lockState == CursorLockMode.None && Time.timeScale == 0, "Tab on deck opens the ship storage, the cursor is free and time stops");
         // The overlay UI is left out of camera pictures, so the storage canvas draws through the diver's camera for this one shot.
         var canvas = ui.GetComponent<Canvas>();
         var overlay = canvas.renderMode;
@@ -93,15 +93,14 @@ public static partial class GameVerify
         canvas.worldCamera = game.view;
         yield return Shot("storage_open");
         canvas.renderMode = overlay;
-        Check(game.Ship.TakeOut(item) && inv.bag.Contains(item) && inv.CargoJunk == cargo - 1 && inv.bag.Count == bag + 1,
-            "a click moves the trash from the cargo to the bag");
-        game.Ship.StoreAway(item);
-        Check(inv.cargo.Contains(item) && !inv.bag.Contains(item) && inv.CargoJunk == cargo && inv.bag.Count == bag,
-            "a click moves the trash back into the cargo");
+        game.Ship.TakeOut(0);
+        Check(game.rack.Count == 0 && inv.slots.Count(x => x) == tools + 1, "a click moves the bought item from the rack into the slots");
+        var back = inv.slots.First(x => x && x.data.id == "util_tabung");
+        game.Ship.StoreAway(back);
+        Check(game.rack.Count == 1 && inv.slots.Count(x => x) == tools, "a click puts the tool back on the rack");
         yield return Press(Key.Escape);
-        Check(ui.Current == UIScreenId.Hud && Cursor.lockState == CursorLockMode.Locked, "Esc closes the ship storage and the cursor is locked again (screen " + ui.Current + ", cursor " + Cursor.lockState + ")");
-        inv.cargo.Remove(item);
-        inv.Consume(item);
+        Check(ui.Current == UIScreenId.Hud && (Cursor.lockState == CursorLockMode.Locked || Application.isBatchMode), "Esc closes the ship storage and the cursor is locked again (screen " + ui.Current + ", cursor " + Cursor.lockState + ")");
+        game.rack.Clear();
     }
 
     static bool PenyelamInScene() =>

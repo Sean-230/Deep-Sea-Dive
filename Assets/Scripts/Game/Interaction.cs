@@ -56,7 +56,7 @@ namespace DeepSeaDive.Game
                     if (keys[Key.Digit1 + i].wasPressedThisFrame) inventory.Select(i);
                 if (keys.gKey.wasPressedThisFrame) { swapping = null; inventory.Drop(); }
                 else if (keys.eKey.wasPressedThisFrame) use?.Invoke();
-                if (keys.tabKey.wasPressedThisFrame && game.AtCargo(game.player.transform.position) && !game.player.Swimming && !game.player.Climbing) game.Ship.Open();
+                if (keys.tabKey.wasPressedThisFrame && game.Diving && !game.player.Swimming && !game.player.Climbing) game.Ship.Open();
                 if (keys.qKey.wasPressedThisFrame) game.player.ToggleHook(game.view.transform);
             }
             // Containers open while E is held (GDD 5); letting go or looking away closes the lid again.
@@ -137,7 +137,11 @@ namespace DeepSeaDive.Game
 
             // Places: the nearest one in reach that the player is turned towards.
             float near = float.MaxValue;
-            void Place(PointId id, string prompt, Action action, bool money = false) => Near(game.Point(id), prompt, action, money);
+            void Place(PointId id, string prompt, Action action, bool money = false)
+            {
+                if (game.tutorial.Allows(id)) Near(game.Point(id), prompt, action, money);
+                else Near(game.Point(id), UIStrings.FollowArrow, null);      // not yet, in the Tutorial's script
+            }
             void Near(Transform point, string prompt, Action action, bool money = false)
             {
                 if (!point) return;
@@ -189,7 +193,7 @@ namespace DeepSeaDive.Game
                 if (player.AtLadder) Prompt = UIStrings.ClimbHint;     // no button: swimming up the ladder climbs it
                 return;
             }
-            if (game.rack.Count > 0) Place(PointId.GearRack, UIStrings.PickUp.Replace("{item}", game.rack[0].displayName), TakeFromRack);
+            Place(PointId.GearRack, UIStrings.OpenStorage, game.Ship.Open);      // the shop's items sit on the rack: a chest
             if (game.NeedsRefill)
             {
                 bool paid = game.RefillPrice > 0;     // free in the Tutorial (GDD 6.4, 15.6)
@@ -207,17 +211,7 @@ namespace DeepSeaDive.Game
                 Place(PointId.Helm, UIStrings.TakeHelm, game.TakeHelm);
             if (use != null) return;
             // No button at the rail gap: stepping off the deck there just drops the diver into the water.
-            if (game.AtCargo(player.transform.position)) Prompt = game.inventory.Held || game.inventory.CarriesJunk ? UIStrings.Drop : UIStrings.OpenStorage;
-        }
-
-        void TakeFromRack()
-        {
-            var data = game.rack[0];
-            var item = WorldItem.Make(data, game.World.transform, game.Point(PointId.GearRack).position);
-            bool used = data.id == "util_tabung" && game.rackTanks.Count > 0;
-            if (used) item.charge = game.rackTanks[0];
-            if (game.inventory.PickUp(item)) { game.rack.RemoveAt(0); if (used) game.rackTanks.RemoveAt(0); }
-            else Destroy(item.gameObject);
+            if (game.AtCargo(player.transform.position) && (game.inventory.Held || game.inventory.CarriesJunk)) Prompt = UIStrings.Drop;
         }
 
         void UseHeld()

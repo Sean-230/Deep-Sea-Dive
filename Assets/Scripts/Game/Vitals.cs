@@ -31,7 +31,7 @@ namespace DeepSeaDive.Game
             immune -= dt;
             Shake(dt);
             if (oxygen > 0) breath = game.data.noOxygenSeconds;
-            if (!game.player.Swimming || game.swarm.Active)
+            if (!game.player.Swimming || game.swarm.Active || !game.Diving)     // the sea around the island costs no air
             {
                 if (gasping) game.ui.ShowMessage("", 0);     // made it: take the warning down
                 gasping = false;

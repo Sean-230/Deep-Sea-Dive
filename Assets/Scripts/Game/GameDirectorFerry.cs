@@ -53,7 +53,7 @@ namespace DeepSeaDive.Game
         public bool MapOpen => mapOpen && Steering;
         public bool SignalSeen => signalShown;
         public bool ChartUp => CurrentMode != Mode.Menu && CurrentMode != Mode.Story && Diving && (ui.Current == UIScreenId.FerryBoard || MapOpen);
-        public Vector3? ChartSignal => SignalSeen && Fragment && inventory.twoHanded != Fragment ? Fragment.transform.position : (Vector3?)null;
+        public Vector3? ChartSignal => (SignalSeen || CurrentMode == Mode.Tutorial) && Fragment && inventory.twoHanded != Fragment ? Fragment.transform.position : (Vector3?)null;     // the Tutorial's signal is known from T16
         public Vector3? ChartHeart => Heart ? heartCenter : (Vector3?)null;
 
         // Standing on the deck (not swimming or climbing, and inside the hull's outline).
@@ -134,7 +134,7 @@ namespace DeepSeaDive.Game
             if (Mathf.Abs(at.x - c.x) > World.halfExtent.x - EdgeMargin || Mathf.Abs(at.z - c.z) > World.halfExtent.y - EdgeMargin) return false;
             var ship = World.ferry;
             foreach (var hit in Physics.OverlapBox(at + Vector3.down * 0.6f, new Vector3(3.2f, 1.1f, 7.8f), facing, ~0, QueryTriggerInteraction.Ignore))
-                if (!hit.transform.IsChildOf(ship) && hit.transform != player.transform) return false;
+                if (!hit.transform.IsChildOf(ship) && hit.transform != player.transform && !hit.GetComponentInParent<WorldItem>() && !hit.GetComponentInParent<LootBox>() && !hit.GetComponentInParent<Enemy>()) return false;   // loose things never stop the hull
             return true;
         }
 

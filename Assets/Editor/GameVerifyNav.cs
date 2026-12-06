@@ -357,6 +357,10 @@ public static partial class GameVerify
         var walkable = new List<Vector3>();
         Search(Point(PointId.PlayerSpawn).position, false, null, null, 0.4f, walkable);
         Note($"island: {walkable.Count} standing cells reachable from the spawn");
+        // The scripted Tutorial locks every terminal but the one of the step; this audit is about reach, so the lock goes off for it.
+        var currentStep = typeof(TutorialSystem).GetProperty("Current");
+        var openedAt = game.tutorial.Current;
+        currentStep.GetSetMethod(true).Invoke(game.tutorial, new object[] { Step.Off });
         foreach (var (id, name) in new[] { (PointId.TerminalShop, "Shop"), (PointId.TerminalUpgrade, "Upgrades"),
                      (PointId.TerminalMap, "Map & Progress"), (PointId.TerminalSell, "Sell") })
         {
@@ -377,6 +381,7 @@ public static partial class GameVerify
             Check(spots.Count >= 8 && ok == spots.Count && away == 0, $"{id}: prompt from {ok} of {spots.Count} places in front, {away} with the back turned");
         }
 
+        currentStep.GetSetMethod(true).Invoke(game.tutorial, new object[] { openedAt });
         yield return Fall(PointId.PlayerSpawn, "on the island");
         yield return ToTravel("Flare");
         yield return AtStep(Step.T6, 12);
@@ -386,7 +391,7 @@ public static partial class GameVerify
         yield return Seconds(1);
         // Racks and dive point: from every deck spot within reach, looking at the thing gives its prompt.
         game.vitals.oxygen = 0.5f;
-        foreach (var (id, prompt) in new[] { (PointId.GearRack, "Press [E] to pick up the Flare"),
+        foreach (var (id, prompt) in new[] { (PointId.GearRack, UIStrings.OpenStorage),
                      (PointId.RefillRack, UIStrings.RefillFree), (PointId.DivePoint, "") })
         {
             var t = Point(id);

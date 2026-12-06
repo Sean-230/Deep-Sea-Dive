@@ -75,6 +75,23 @@ namespace DeepSeaDive.Game
 
         public int MaxHp => (expertGear ? ExpertHp : basicGear ? (int)data.basicHp : (int)data.hp) + (ui.View<UpgradeView>().Owns(UIStrings.Clinic) ? (int)data.clinicHp : 0);
 
+        // What the ferry's cargo would sell for now, and how far that and the sales so far carry toward the quota.
+        public string QuotaProgress(IEnumerable<WorldItem> cargo)
+        {
+            int worth = cargo.Where(i => i.data.junk).Sum(i => Price(i.data, i.origin));
+            return UIStrings.QuotaProgress.Replace("{cargo}", worth.ToString()).Replace("{have}", (ui.sold + worth).ToString()).Replace("{quota}", ui.quota.ToString());
+        }
+
+        public int Worth(WorldItem item) => item && item.data.junk ? Price(item.data, item.origin) : 0;
+
+        // The quota counter: sold so far, what the cargo would bring, and the credits just put in.
+        QuotaBoard quotaBoard;
+        public void ShowQuota(int added = 0, string what = "")
+        {
+            if (!quotaBoard) quotaBoard = QuotaBoard.Create(ui.Hud.transform, ui.Radio.text.font);
+            quotaBoard.Show(ui.sold, inventory.cargo.Sum(Worth), ui.quota, added, what);
+        }
+
         int Price(ItemData item, int map)
         {
             var upgrades = ui.View<UpgradeView>();
@@ -274,7 +291,7 @@ namespace DeepSeaDive.Game
             {
                 bool held = inventory.twoHanded == Fragment, stowed = inventory.cargo.Contains(Fragment);
                 // The radar notices the signal the first time the diver is back on the ferry (GDD 17.6).
-                if (aboard && swam && !signalShown && !held && !stowed)
+                if (swam && (aboard || DaySeconds - Clock > 60) && !signalShown && !held && !stowed)   // after a minute even a diver who stays in the water gets the signal
                 {
                     signalShown = true;
                     ui.ShowRadarWarning();
@@ -389,6 +406,7 @@ namespace DeepSeaDive.Game
         // Head Back, time up, death late in the day or no air left (GDD 15.3 step 7).
         void EndDay(bool aboard)
         {
+            if (home != 0) return;
             var brought = new List<SellView.Item>();
             var lost = lostToday.Select(Row).ToList();
             void Keep(WorldItem item)
@@ -411,6 +429,12 @@ namespace DeepSeaDive.Game
                 else if (!item.found) Shelve(item);
             }
             ui.View<SummaryView>().Set(brought, lost);
+            if (aboard && CanFilmHome) { StartHome(); return; }       // the ferry sails home first
+            FinishDay();
+        }
+
+        void FinishDay()
+        {
             story = -1;
             destination = -1;
             lostToday.Clear();

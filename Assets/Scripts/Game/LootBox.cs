@@ -17,7 +17,7 @@ namespace DeepSeaDive.Game
         public int map;
         public bool Opened { get; private set; }
         public bool Focused;                        // the one the player is holding E at or looking at: a stronger halo
-        public Light Halo { get; private set; }
+        public Glower Halo { get; private set; }
         public float Progress { get; private set; }
         public float Open { get; private set; }     // the lid's openness: 0 shut, 1 fully open (overshoots while it swings)
         Transform lid;
@@ -42,8 +42,7 @@ namespace DeepSeaDive.Game
             rest = transform.localRotation;
             foreach (var t in GetComponentsInChildren<Transform>()) if (t.name.EndsWith("_tutup")) lid = t;
             AddBodyCollider();
-            Halo = WorldItem.AddHalo(transform, WorldItem.LootGlow, 2.5f);
-            Halo.transform.localPosition = Vector3.up * 0.6f;
+            Halo = WorldItem.AddHalo(transform, WorldItem.LootGlow);
             if (!lid) return;
             shut = lid.localRotation;
             // The fridge door turns on its side, the other lids lift at the back. Whichever way raises the lid is the right one.
@@ -89,7 +88,7 @@ namespace DeepSeaDive.Game
 
         void Update()
         {
-            if (Halo && Halo.enabled) Halo.intensity = WorldItem.Pulse(Focused);
+            if (Halo) Halo.focused = Focused;
         }
 
         // While E is held: the lid lifts with the progress and the crate rocks on its pivot. True on the moment it opens.

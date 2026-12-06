@@ -96,7 +96,7 @@ namespace DeepSeaDive.Game
             Sway(dt, move.x, turnRate);
 
             if (Climbing) { Climb(dt, keys); return; }
-            if (!Swimming && game.Diving && transform.position.y < world.waterY - 0.9f)
+            if (!Swimming && (game.Diving || game.AtBase) && transform.position.y < world.waterY - 0.9f)
             {
                 Swimming = true;
                 fall = Mathf.Max(fall, -4);
@@ -196,7 +196,7 @@ namespace DeepSeaDive.Game
             var inside = game.Clamp(p, 0.5f);
             if (inside != p) { Body.enabled = false; transform.position = inside; Body.enabled = true; }
             // Safety net: never left falling under the world, or standing in the sea at the island.
-            float floor = game.Diving ? world.seabedY - 3 : world.waterY - 1.5f;
+            float floor = world.seabedY - 3;
             if (transform.position.y < floor) game.Respawn();
         }
 

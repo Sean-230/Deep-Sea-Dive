@@ -23,6 +23,7 @@ public static partial class GameVerify
     {
         if (ui.Current == UIScreenId.Confirm) ui.Do(UIAction.ConfirmYes);
         yield return Wait(2);
+        yield return Until(() => !game.Diving, "the ferry sails home", 40, true);     // the return shot plays before the day ends
     }
 
     static IEnumerator HomeChecks()

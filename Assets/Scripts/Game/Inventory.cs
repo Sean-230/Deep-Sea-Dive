@@ -5,11 +5,11 @@ using UnityEngine;
 
 namespace DeepSeaDive.Game
 {
-    // Three slots for tools, the bag for junk by weight, the two-handed carry (the Ocean Fragment) and the ferry cargo (GDD 4.3, 17.2).
+    // Four slots for tools, the bag for junk by weight, the two-handed carry (the Ocean Fragment) and the ferry cargo (GDD 4.3, 17.2).
     public class Inventory : MonoBehaviour
     {
         public GameDirector game;
-        public readonly WorldItem[] slots = new WorldItem[3];
+        public readonly WorldItem[] slots = new WorldItem[4];
         public WorldItem twoHanded;
         public readonly List<WorldItem> cargo = new List<WorldItem>();
         public readonly List<WorldItem> bag = new List<WorldItem>();
@@ -112,13 +112,16 @@ namespace DeepSeaDive.Game
             var player = game.player;
             if (game.AtCargo(player.transform.position) && !player.Swimming && (CarriesJunk || twoHanded))
             {
+                int added = 0;
                 foreach (var junk in Carried.Where(i => i.data.junk || i == twoHanded).ToList())
                 {
+                    added += game.Worth(junk);
                     Forget(junk);
                     Stow(junk, false);
                 }
                 game.sound.Play("sfx_simpan");
                 Show();
+                game.ShowQuota(added);
                 return;
             }
             var item = Held ? Held : bag.LastOrDefault();

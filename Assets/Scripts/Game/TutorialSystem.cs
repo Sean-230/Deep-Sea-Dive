@@ -11,7 +11,7 @@ namespace DeepSeaDive.Game
     {
         public enum Step { Off, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21 }
         const int Move = 0, Swim = 1, NearJunk = 2, Bag = 3, LowOxygen = 4, Alerted = 5;    // UIStrings.Tutorial
-        const float HintSeconds = 5, SwarmSeconds = 0.6f, DeathSeconds = 1.4f;     // the swarm takes hold in 0.6 s, then the screen goes black
+        const float HintSeconds = 5, SwarmSeconds = 2.2f, DeathSeconds = 6.2f, BiteAt = 3.2f, SharkScale = 4;     // the mixed swarm of sea creatures attacks for 2.2 s, then the screen goes dark red and black
 
         public GameDirector game;
         public Step Current { get; private set; }
@@ -25,17 +25,26 @@ namespace DeepSeaDive.Game
         public bool Dying => Current == Step.T19 || Current == Step.T20;
         // Seconds since the swarm took hold; the darkening and the roll run over the whole death (about 2 s).
         float DeathClock => Current == Step.T19 ? time : SwarmSeconds + time;
-        public float DeathFade => Dying ? Mathf.Clamp01(DeathClock / (SwarmSeconds + DeathSeconds)) : 0;
-        // The camera rolls slowly over and wobbles while the diver goes under.
+        // Dark red only once the shark has closed its jaws (BiteAt seconds into T20), then black.
+        public float DeathFade => Dying ? Mathf.Clamp01((DeathClock - SwarmSeconds - BiteAt) / (DeathSeconds - BiteAt)) : 0;
+        // The end shot (T20): from the side, a shark far bigger than the diver swims in and swallows it.
+        Transform shark;
+        GameObject prey;
+        Vector3 preyAt, axis, side, shotLook;
+        float sharkLength;
+        // The first-person camera rolls slowly over and wobbles while the swarm tears at the diver.
         public float DeathRoll
         {
             get
             {
-                if (!Dying) return 0;
-                float k = Mathf.Clamp01(DeathClock / (SwarmSeconds + DeathSeconds));
-                return 30 * k * k + 6 * k * Mathf.Sin(DeathClock * 9);
+                if (Current != Step.T19) return 0;
+                float k = Mathf.Clamp01(time / SwarmSeconds);
+                return 30 * k * k + 6 * k * Mathf.Sin(time * 9);
             }
         }
+        public bool Cinematic => Current == Step.T20 && shark;
+        public Vector3 ShotEye { get; private set; }
+        public Vector3 ShotLook => shotLook;
         public bool AwaitingMap => (Current == Step.T4 || Current == Step.T15) && !MapChosen;   // the Map terminal's first card is highlighted
         // The new signal is announced until the player raises the radar or moves on.
         public bool RadarHintDue => Current == Step.T17 && !radarSeen;
@@ -58,6 +67,8 @@ namespace DeepSeaDive.Game
             Fragment = null;
             MapChosen = FightDone = DayTwo = bought = upgradeBought = radarSeen = cutHeard = false;
             mapSeen = boardSeen = sailing = bagHinted = dayTwoSaid = false;
+            shark = null;
+            bitten = false;
             time = swimTime = hintLeft = 0;
             hints.Clear();
             given.Clear();
@@ -89,6 +100,32 @@ namespace DeepSeaDive.Game
         }
 
         public void EnemyAlerted() => HintNow(Alerted);
+
+        // The Tutorial is a script: each place works only in its own step, so the diver cannot wander off the course.
+        public bool Allows(PointId id)
+        {
+            if (Current == Step.Off) return true;
+            switch (id)
+            {
+                case PointId.TerminalShop: return Current == Step.T2;
+                case PointId.TerminalUpgrade: return Current == Step.T3;
+                case PointId.TerminalMap: return Current == Step.T4 || Current == Step.T15;
+                case PointId.TerminalSell: return Current == Step.T14;
+                case PointId.GearRack: return Current >= Step.T6;
+                default: return true;
+            }
+        }
+
+        float nudge;
+        // Not following the arrow for a while: the radio line comes back (the arrow itself is always on).
+        void Nudge(float dt)
+        {
+            if ((nudge -= dt) > 0 || Current >= Step.T18 || game.Filming || game.Travelling) return;
+            nudge = 25;
+            var arrows = new List<Vector3>();
+            Targets(arrows);
+            if (time > 15 && arrows.Count > 0) game.ui.ShowMessage(UIStrings.FollowArrow, 4);
+        }
 
         void Hint(int index)
         {
@@ -133,6 +170,7 @@ namespace DeepSeaDive.Game
         {
             Current = step;
             time = 0;
+            nudge = 20;
             sailing = false;
             switch (step)
             {
@@ -158,6 +196,7 @@ namespace DeepSeaDive.Game
                     }
                     break;
                 case Step.T13: Say(UIStrings.RadioHeadBack); break;
+                case Step.T14: Say(UIStrings.RadioSellJunk); break;
                 case Step.T15:
                     Say(UIStrings.RadioSell);
                     MapChosen = false;
@@ -185,10 +224,56 @@ namespace DeepSeaDive.Game
                     Say(UIStrings.RadioFlee);
                     game.sound.Play("sfx_heart");
                     break;
-                case Step.T20:
-                    game.vitals.hp = 0;
-                    game.sound.Play("sfx_mati");
-                    break;
+                case Step.T20: SpawnShark(); break;
+            }
+        }
+
+        // The small fish scatter and a shark comes out of the murk: the end of the tutorial dive, filmed from the side.
+        void SpawnShark()
+        {
+            bitten = false;
+            game.swarm.Scatter();
+            game.sound.Play("sfx_heart");
+            var stats = game.data.Enemy("enemy_hiu");
+            if (!stats || !stats.prefab) { game.vitals.hp = 0; game.sound.Play("sfx_mati"); return; }
+            var view = game.view.transform;
+            Vector3 Flat(Vector3 v, Vector3 fallback) { v = Vector3.ProjectOnPlane(v, Vector3.up); return v.sqrMagnitude > 0.01f ? v.normalized : fallback; }
+            axis = Flat(view.right, Vector3.right);
+            side = Flat(view.forward, Vector3.forward);
+            preyAt = game.player.Chest;
+            shark = Object.Instantiate(stats.prefab, preyAt - axis * 60, Quaternion.LookRotation(axis), game.World.transform).transform;
+            shark.localScale *= SharkScale;
+            var size = new Bounds(shark.position, Vector3.zero);
+            foreach (var r in shark.GetComponentsInChildren<Renderer>()) size.Encapsulate(r.bounds);
+            sharkLength = Mathf.Max(size.size.x, size.size.z, 6);
+            var animator = shark.GetComponentInChildren<Animator>();
+            if (animator && animator.HasState(0, Animator.StringToHash(stats.attackClip))) animator.CrossFadeInFixedTime(stats.attackClip, 0.4f);
+            if (game.data.diver)
+            {
+                prey = Object.Instantiate(game.data.diver, preyAt + Vector3.down * 0.9f, Quaternion.LookRotation(side), game.World.transform);
+                foreach (var body in prey.GetComponentsInChildren<Collider>()) body.enabled = false;
+            }
+            ShotEye = preyAt + side * (sharkLength * 1.6f) + Vector3.up * 2.5f;
+            SharkTick();
+        }
+
+        bool bitten;
+        void SharkTick()
+        {
+            if (!shark) { bitten = true; return; }
+            float k = Mathf.Clamp01(time / BiteAt);
+            // Out of the murk slowly, then the lunge; after the bite it swims on through where the diver was.
+            float head = time < BiteAt ? -sharkLength * 2.5f * (1 - Mathf.Pow(k, 2.4f)) : (time - BiteAt) * 6;
+            shark.position = preyAt + axis * (head - sharkLength * 0.42f) + Vector3.up * (0.4f * Mathf.Sin(time * 1.6f));
+            shark.rotation = Quaternion.LookRotation(axis);
+            var wobble = time > BiteAt ? Random.insideUnitSphere * Mathf.Max(0, 0.5f - (time - BiteAt) * 0.25f) : Vector3.zero;
+            shotLook = preyAt + axis * Mathf.Clamp(head * 0.55f, -sharkLength, sharkLength * 0.5f) + Vector3.up * 0.5f + wobble;
+            if (time >= BiteAt && !bitten)
+            {
+                bitten = true;
+                if (prey) Object.Destroy(prey);
+                game.vitals.hp = 0;
+                game.sound.Play("sfx_mati");
             }
         }
 
@@ -220,6 +305,7 @@ namespace DeepSeaDive.Game
             var inventory = game.inventory;
             if (ui.Hud.RadarOpen && Current >= Step.T16) radarSeen = true;
             if (player.Swimming) swimTime += dt;
+            Nudge(dt);
             Hints(dt);
 
             switch (Current)
@@ -277,7 +363,7 @@ namespace DeepSeaDive.Game
                 case Step.T16:
                     var offset = game.World.ferry.position - SteerTarget;
                     offset.y = 0;
-                    if (!game.Steering && offset.magnitude < 6) Enter(Step.T17);
+                    if (offset.magnitude < 8) { game.LeaveHelm(); Enter(Step.T17); }   // arriving lets go of the wheel itself
                     break;
                 case Step.T17: if (Fragment && inventory.twoHanded == Fragment) Enter(Step.T18); break;
                 case Step.T18: if (time >= game.data.fragmentSeconds) Enter(Step.T19); break;
@@ -286,6 +372,7 @@ namespace DeepSeaDive.Game
                 case Step.T20:
                     // The Fragment sinks out of the diver's hands.
                     if (Fragment && inventory.twoHanded == Fragment) Fragment.transform.position += Vector3.down * (0.2f * dt);
+                    SharkTick();
                     if (time >= DeathSeconds) ui.Show(UIScreenId.SignalLost);
                     break;
             }

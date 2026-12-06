@@ -15,7 +15,7 @@ namespace DeepSeaDive.Game
         Quaternion handleTurn;
         public GameDirector game;
         Animator animator;
-        Transform grip, leftTip, rightTip;      // the right hand and both middle fingers, if the model has them
+        Transform grip, leftTip, rightTip, leftArm, rightArm;      // the right hand and both middle fingers, if the model has them
         string playing;
         float radar, radarLength = 0.5f, once;
 
@@ -37,6 +37,8 @@ namespace DeepSeaDive.Game
             grip = Bone("RightHand");
             leftTip = Bone("LeftMiddle2");
             rightTip = Bone("RightMiddle2");
+            leftArm = Bone("LeftLowerArm");
+            rightArm = Bone("RightLowerArm");
             var clips = animator.runtimeAnimatorController.animationClips;
             var look = clips.FirstOrDefault(c => c.name == "lihat_radar");
             if (look) radarLength = Mathf.Max(0.2f, look.length);
@@ -77,6 +79,7 @@ namespace DeepSeaDive.Game
         // the fingers of both hands (and stays put while the left arm is away showing the radar).
         void LateUpdate()
         {
+            Pose();
             if (Gun && grip)
             {
                 var camera = game.view.transform;
@@ -97,6 +100,23 @@ namespace DeepSeaDive.Game
                 ? (leftTip.position + rightTip.position) / 2 + view.TransformVector(new Vector3(0, -0.02f, 0))
                 : grip.position + view.TransformVector(new Vector3(-0.01f, 0.02f, 0.09f));
             item.transform.position += wanted - item.Bounds.center;
+        }
+
+        // Like the hands of Subnautica: open and apart in the lower corners of the view, and a swim that paddles the arms in turn.
+        // Turned about the camera's own axes on top of the clip, so it does not depend on how the bones are laid out.
+        float spread, paddle, strokeAt;
+        void Pose()
+        {
+            if (!leftArm || !rightArm || !animator.gameObject.activeInHierarchy) return;
+            bool free = playing == "idle" || playing == "renang";
+            bool swim = playing == "renang";
+            spread = Mathf.MoveTowards(spread, free ? 1 : 0, Time.deltaTime * 4);
+            paddle = Mathf.MoveTowards(paddle, swim ? (game.player.Moving ? 1 : 0.35f) : 0, Time.deltaTime * 3);
+            if (swim) strokeAt += Time.deltaTime * (game.player.Fast ? 6.5f : game.player.Moving ? 4f : 1.8f);
+            var view = game.view.transform;
+            float pull = Mathf.Sin(strokeAt) * 22 * paddle, push = Mathf.Sin(strokeAt + Mathf.PI) * 22 * paddle;
+            leftArm.rotation = Quaternion.AngleAxis(-22 * spread, view.up) * Quaternion.AngleAxis(pull, view.right) * Quaternion.AngleAxis(-pull * 0.4f, view.up) * leftArm.rotation;
+            rightArm.rotation = Quaternion.AngleAxis(22 * spread, view.up) * Quaternion.AngleAxis(push, view.right) * Quaternion.AngleAxis(-push * 0.4f, view.up) * rightArm.rotation;
         }
 
         public void Tick(float dt)

@@ -17,6 +17,7 @@ namespace DeepSeaDive.Game
         public IEnumerable<Vector3> Alive { get { for (int i = 0; i < fish.Count; i++) if (health[i] > 0) yield return fish[i].position; } }
         readonly List<Animator> animators = new List<Animator>();
         readonly List<float> health = new List<float>(), fled = new List<float>();
+        readonly List<string[]> clips = new List<string[]>();      // each fish's swim and bite clip names
         float spawn, bite;
 
         public void Begin(bool small = false)
@@ -35,6 +36,7 @@ namespace DeepSeaDive.Game
             animators.Clear();
             health.Clear();
             fled.Clear();
+            clips.Clear();
             Active = Small = false;
         }
 
@@ -68,7 +70,11 @@ namespace DeepSeaDive.Game
         void Add()
         {
             var from = game.player.Chest + Quaternion.Euler(Random.Range(-25f, 35f), Random.Range(0f, 360f), 0) * Vector3.forward * Random.Range(6f, 10f);
-            var go = Instantiate(game.data.mutantFish, from, Quaternion.identity, game.World.transform);
+            // The Tutorial's swarm is a mix: every second fish is another creature of the sea (the small ones that swim).
+            var kinds = Small || fish.Count % 2 == 0 ? null : System.Array.FindAll(game.data.enemies, e => e.prefab && !e.floor && e.radius <= 1);
+            var kind = kinds != null && kinds.Length > 0 ? kinds[Random.Range(0, kinds.Length)] : null;
+            var go = Instantiate(kind ? kind.prefab : game.data.mutantFish, from, Quaternion.identity, game.World.transform);
+            clips.Add(kind ? new[] { kind.swimClip, kind.attackClip } : new[] { "renang", "gigit" });
             fish.Add(go.transform);
             animators.Add(go.GetComponentInChildren<Animator>());
             health.Add(FishHp);
@@ -94,7 +100,7 @@ namespace DeepSeaDive.Game
                     fish[i].rotation = Quaternion.Slerp(fish[i].rotation, Quaternion.LookRotation(away), dt * 8);
                     if ((fled[i] += dt) < FleeSeconds) continue;
                     Destroy(fish[i].gameObject);
-                    fish.RemoveAt(i); animators.RemoveAt(i); health.RemoveAt(i); fled.RemoveAt(i);
+                    fish.RemoveAt(i); animators.RemoveAt(i); health.RemoveAt(i); fled.RemoveAt(i); clips.RemoveAt(i);
                     continue;
                 }
                 // Each fish circles on its own ring and darts in to bite.
@@ -112,8 +118,8 @@ namespace DeepSeaDive.Game
                 if (heading.sqrMagnitude > 1e-5f) fish[i].rotation = Quaternion.Slerp(fish[i].rotation, Quaternion.LookRotation(heading), dt * 8);
                 if (animators[i])
                 {
-                    var clip = Animator.StringToHash(Vector3.Distance(fish[i].position, center) < 1.2f ? "gigit" : "renang");
-                    if (animators[i].GetCurrentAnimatorStateInfo(0).shortNameHash != clip && !animators[i].IsInTransition(0))
+                    var clip = Animator.StringToHash(clips[i][Vector3.Distance(fish[i].position, center) < 1.2f ? 1 : 0]);
+                    if (animators[i].GetCurrentAnimatorStateInfo(0).shortNameHash != clip && !animators[i].IsInTransition(0) && animators[i].HasState(0, clip))
                         animators[i].CrossFadeInFixedTime(clip, 0.1f);
                 }
             }

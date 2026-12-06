@@ -105,7 +105,7 @@ namespace DeepSeaDive.UI
             HintBag = "Heavier trash fills your bag faster and slows you down.",
             RadioHeadBack = "That will do for today. Head back from the chart table.",
             RadioSell = "Each credit sold counts toward the quota. Miss it after day three and the station explodes.",
-            RadioDayTwo = "Day two. Pick a site and set sail.", RadioHelm = "Take the helm and steer toward the signal.";
+            FollowArrow = "Follow the arrow to continue", HeadingHome = "Heading back to the island...", QuotaProgress = "Cargo worth {cargo} credits. Quota: {have} / {quota}", RadioSellJunk = "Head Back and sell junk at the Sell terminal.", RadioDayTwo = "Day two. Pick a site and set sail.", RadioHelm = "Take the helm and steer toward the signal.";
         public const string HintDeath = "You lost what you were carrying. Two minutes of the day are gone.",
             HintStoreBag = "Empty your bag in the ferry cargo area with [G].", HintUnlock = "You can buy {map} at Map & Progress.",
             RadioSubmit = "Day three is over. Submit the quota to sell all trash on the ferry.";
@@ -114,8 +114,8 @@ namespace DeepSeaDive.UI
         // Bag, containers, chart table and helm (GDD 4.3, 5, 18.1)
         public const string Bag = "Bag {load}/{max}", BagFull = "Your bag is full", SturdyBag1 = "Sturdy Bag 1", SturdyBag2 = "Sturdy Bag 2";
         // Ship storage: the ferry cargo beside your own slots and bag (Tab in the cargo area).
-        public const string OpenStorage = "Press [TAB] to open the ship storage", ShipStorage = "Ship Storage", YourInventory = "Your Inventory";
-        public const string StorageHint = "Click an item to move it across. Esc or Tab closes.", StorageLegend = "Brown: trash     Blue: tools", FragmentSafe = "The Ocean Fragment stays safe in the cargo";
+        public const string OpenStorage = "Press [E] to open the ship storage", Hotbar = "Hotbar", TrashToCargo = "Trash goes in the cargo pen: stand there and press G", CannotShelve = "That cannot go on the rack", ShipStorage = "Ship Storage", YourInventory = "Your Inventory";
+        public const string StorageHint = "Click an item to move it across (tools only; trash goes in the cargo).   Esc or Tab closes.", StorageLegend = "Brown: trash     Blue: tools", FragmentSafe = "The Ocean Fragment stays safe in the cargo";
         public static readonly string[] Containers = { "Trash Bin", "Wooden Crate", "Old Fridge", "Small Container" };
         public const string ChartTable = "[E] Chart Table", TakeHelm = "[E] Take the helm",
             SteerHint = "[W] [S] Speed   [A] [D] Steer   [E] Leave the helm   [M] Map", FerryBlocked = "The ferry can't go any further.";

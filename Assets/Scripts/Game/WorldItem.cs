@@ -15,9 +15,10 @@ namespace DeepSeaDive.Game
 
         public Vector3 GripPoint { get; private set; }     // where a weapon is held, in the model's own space
         public bool Focused;            // the one under the crosshair or in reach: its halo is stronger
-        public Light Halo { get; private set; }
+        public Glower Halo { get; private set; }
 
         // Teal for trash, gold for tools and loot: readable in the murky Plastic Cove water.
+        const float JunkSize = 1.4f;
         public static readonly Color TrashGlow = new Color(0.3f, 1f, 0.75f), LootGlow = new Color(1f, 0.8f, 0.25f);
 
         Transform home;
@@ -33,28 +34,22 @@ namespace DeepSeaDive.Game
             var item = go.AddComponent<WorldItem>();
             item.data = data;
             item.home = parent;
+            if (data.junk) go.transform.localScale *= JunkSize;     // a little bigger, so a piece is easy to spot in the water
             item.homeScale = go.transform.localScale;
             // The Fragment has its own glow (GameDirector.SpawnFragment).
-            if (data.id != "map_ocean_fragment") item.Halo = AddHalo(go.transform, data.junk ? TrashGlow : LootGlow, 1.2f);
+            if (data.id != "map_ocean_fragment") item.Halo = AddHalo(go.transform, data.junk ? TrashGlow : LootGlow);
             // The weapons point along +Z; the hand closes a fifth of the way up from the back end.
             var b = item.Bounds;
             item.GripPoint = Vector3.forward * Mathf.Min(0, b.min.z - go.transform.position.z + 0.2f * b.size.z);
             return item;
         }
 
-        public static Light AddHalo(Transform parent, Color color, float range)
+        public static Glower AddHalo(Transform root, Color color)
         {
-            var light = new GameObject("Halo").AddComponent<Light>();
-            light.transform.SetParent(parent, false);
-            light.transform.localPosition = Vector3.up * 0.2f;
-            light.type = LightType.Point;
-            light.color = color;
-            light.range = range;
-            return light;
+            var glow = root.gameObject.AddComponent<Glower>();
+            glow.color = color;
+            return glow;
         }
-
-        // The halo breathes; the one in focus shines about three times as bright.
-        public static float Pulse(bool focused) => (focused ? 1.6f : 0.5f) * (0.8f + 0.2f * Mathf.Sin(Time.time * 4));
 
         public void Glow(bool on)
         {
@@ -109,12 +104,43 @@ namespace DeepSeaDive.Game
 
         void Update()
         {
-            if (Halo && Halo.enabled) Halo.intensity = Pulse(Focused);
+            if (Halo) Halo.focused = Focused;
             if (sinkSpeed <= 0 || Time.deltaTime <= 0) return;
             var p = transform.position;
             p.y = Mathf.MoveTowards(p.y, sinkTo, sinkSpeed * Time.deltaTime);
             transform.position = p;
             if (p.y == sinkTo) sinkSpeed = 0;
+        }
+    }
+
+    // A soft pulse on the model's own materials, not a light: a point light paints a big blob on the seabed.
+    public class Glower : MonoBehaviour
+    {
+        public Color color;
+        public bool focused;        // the one under the crosshair or in reach shines about four times as bright
+        Material[] mats;
+        float phase;       // so the pieces do not all pulse together
+
+        void Awake()
+        {
+            phase = Random.value * 6.28f;
+            var all = new System.Collections.Generic.List<Material>();
+            foreach (var r in GetComponentsInChildren<MeshRenderer>(true))
+                foreach (var m in r.materials)      // own copies, so one item does not light up all of its kind
+                {
+                    m.EnableKeyword("_EMISSION");
+                    if (m.HasProperty("_BaseMap") && m.GetTexture("_BaseMap")) m.SetTexture("_EmissionMap", m.GetTexture("_BaseMap"));   // the glow follows the paint, so it is not a flat fill
+                    all.Add(m);
+                }
+            mats = all.ToArray();
+        }
+
+        void Update() => Set(color.linear * ((focused ? 3f : 1.1f) * (0.75f + 0.25f * Mathf.Sin(Time.time * 3 + phase))));
+        void OnDisable() => Set(Color.black);
+
+        void Set(Color c)
+        {
+            if (mats != null) foreach (var m in mats) if (m) m.SetColor("_EmissionColor", c);
         }
     }
 }

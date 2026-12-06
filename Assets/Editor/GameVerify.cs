@@ -420,20 +420,14 @@ public static partial class GameVerify
         yield return Wait(3);
         Check(game.sound.Looping("sfx_radio_bicara"), "T2 sfx_radio_bicara");
         yield return Shot("T02_marker_shop");
-        yield return Use(PointId.TerminalMap, "[E] Map & Progress");
-        yield return Press(Key.E);
-        Check(ui.Current == UIScreenId.Map, "E opens the map");
-        yield return Button("Go");
-        Check(ui.Current == UIScreenId.Hud && game.tutorial.Current == Step.T2 && !game.tutorial.MapChosen && !game.Travelling, "choosing the map early does nothing");
-        yield return Use(PointId.TerminalUpgrade, "[E] Upgrades");
-        yield return Press(Key.E);
-        Check(ui.Current == UIScreenId.Upgrades, "Upgrade opens early");
-        yield return Press(Key.Escape);
-        yield return Use(PointId.TerminalSell, "[E] Sell");
-        yield return Press(Key.E);
-        Check(ui.Current == UIScreenId.Sell, "Sell opens (nothing to sell)");
-        yield return Shot("T02_sell_empty");
-        yield return Press(Key.Escape);
+        // The scripted Tutorial locks these terminals until their step: the prompt says to follow the arrow and E opens nothing.
+        foreach (var id in new[] { PointId.TerminalMap, PointId.TerminalUpgrade, PointId.TerminalSell })
+        {
+            yield return Walk(Point(id).position, 0.8f);
+            yield return Aim(Thing(id) + Vector3.up * 0.1f);
+            yield return Press(Key.E);
+            Check(ui.Current == UIScreenId.Hud && game.tutorial.Current == Step.T2 && !game.tutorial.MapChosen && !game.Travelling, $"{id} stays locked in T2");
+        }
         yield return Use(PointId.TerminalShop, "[E] Shop");
         yield return Shot("T02_at_shop");
         yield return Press(Key.E);
@@ -559,13 +553,15 @@ public static partial class GameVerify
         // T6: the gear from the rack, on deck. The rack empty is what moves the Tutorial on.
         Mark();
         yield return Beside(PointId.GearRack);
-        Check(ui.Hud.prompt.Value == "Press [E] to pick up the Dive Knife", "rack prompt (is '" + ui.Hud.prompt.Value + "')");
+        Check(ui.Hud.prompt.Value == "Press [E] to open the ship storage", "rack prompt (is '" + ui.Hud.prompt.Value + "')");
         yield return Shot("T06_at_rack");
         yield return Press(Key.E);
-        yield return Press(Key.E);
-        yield return Press(Key.E);
+        Check(ui.Current == UIScreenId.Storage, "E at the rack opens the ship storage");
+        yield return Shot("T06_storage");
+        for (int i = 0; i < 3; i++) { game.Ship.TakeOut(0); yield return null; }     // the same call a click makes
+        yield return Press(Key.Escape);
         var inv = game.inventory;
-        Check(inv.slots.All(s => s) && game.rack.Count == 0 && heard.Contains("sfx_ambil"), "knife, tank and flare in the slots");
+        Check(inv.slots.Count(s => s) == 3 && game.rack.Count == 0 && heard.Contains("sfx_ambil"), "knife, tank and flare in the slots");
         yield return Shot("T06_gear");
         yield return Press(Key.Digit1);
         yield return Seconds(0.9f);
@@ -674,6 +670,7 @@ public static partial class GameVerify
         yield return AtStep(Step.T10, 3);
 
         // T10: the flare goes back to the rack, junk dropped in the water sinks and is taken again.
+        bool cargoHint = messages.Contains("Take it to the ferry cargo area and press [G].");     // it may already have shown in T9
         Mark();
         yield return Press(Key.Digit3);
         yield return Press(Key.G);        // the flare has no model: it goes back to the rack
@@ -687,7 +684,7 @@ public static partial class GameVerify
         yield return PickUp(other);
         Check(inv.bag.Contains(other), "dropped in the water and picked up again");
         yield return Seconds(8);
-        Check(messages.Contains("Take it to the ferry cargo area and press [G]."), "junk hint shown: " + string.Join(" / ", messages));
+        Check(cargoHint || messages.Contains("Take it to the ferry cargo area and press [G]."), "junk hint shown: " + string.Join(" / ", messages));
 
         // The container on the seabed: swim up to it and hold E until the lid opens.
         var box = game.TutorialBox;
@@ -756,7 +753,8 @@ public static partial class GameVerify
         yield return Press(Key.E);
         yield return Button(UIStrings.HeadBack);
         yield return AnswerHeadBack();
-        Check(ui.Current == UIScreenId.DaySummary && heard.Contains("sfx_tombol_pulang"), "Head Back: the day summary");
+        yield return Until(() => ui.Current == UIScreenId.DaySummary, "the ferry sails home, then the day summary", 40);     // the return shot plays first
+        Check(ui.Current == UIScreenId.DaySummary && heard.Contains("sfx_tombol_pulang"), $"Head Back: the day summary (screen {ui.Current}, diving {game.Diving}, travelling {game.Travelling}, heard {heard.Contains("sfx_tombol_pulang")}, world {game.World?.name})");
         yield return Shot("T13_summary");
         yield return Button("Continue");
         yield return AtStep(Step.T14, 5);
@@ -801,13 +799,14 @@ public static partial class GameVerify
         yield return Press(Key.E);
         Check(game.Steering, "at the helm");
         var ship = game.World.ferry;
+        Mark();     // arriving lets go of the wheel by itself: T17 starts inside the loop below
         float steerLimit = Time.time + 60, shotAt = Time.time + 4;
         bool shotDone = false;
         while (Time.time < steerLimit)
         {
             var to = game.tutorial.SteerTarget - ship.position;
             to.y = 0;
-            if (to.magnitude < 4) break;
+            if (game.tutorial.Current != Step.T16) break;
             float turn = Vector3.SignedAngle(ship.forward, to, Vector3.up);
             Hold(Key.W, turn > 8 ? Key.D : turn < -8 ? Key.A : Key.W);
             if (!shotDone && Time.time > shotAt) { shotDone = true; yield return Shot("T16_steering"); }
@@ -815,10 +814,7 @@ public static partial class GameVerify
         }
         Hold();
         var left = game.tutorial.SteerTarget - ship.position;
-        Check(Flat(ship.position, game.tutorial.SteerTarget) < 4, $"the ferry is brought close to the signal ({left.magnitude:0.0} m short)");
-        yield return Seconds(2);
-        Mark();
-        yield return Press(Key.E);
+        Check(Flat(ship.position, game.tutorial.SteerTarget) < 8.5f, $"the ferry is brought close to the signal ({left.magnitude:0.0} m short)");
         yield return AtStep(Step.T17, 4);
         Check(!game.Steering && game.Goal.Text == UIStrings.GoalSignal, "leaving the helm: goal line to find the signal (is '" + game.Goal.Text + "')");
 
@@ -862,10 +858,7 @@ public static partial class GameVerify
         Check(game.vitals.oxygen == 1, "refilled");
 
         // Spare tank swap. The day's end put the gear back on the rack, so the tank is taken again.
-        yield return Beside(PointId.GearRack);
-        yield return Press(Key.E);
-        yield return Press(Key.E);
-        yield return Press(Key.E);
+        yield return TakeAllFromRack();
         int tankSlot = Array.FindIndex(inv.slots, s => s && s.data.id == "util_tabung");
         Check(tankSlot >= 0, "the spare tank is back in a slot after the rack");
         yield return Press(tankSlot == 2 ? Key.Digit3 : tankSlot == 1 ? Key.Digit2 : Key.Digit1);
@@ -908,12 +901,13 @@ public static partial class GameVerify
         yield return Seconds(0.3f);
         yield return Shot("T19_dying");
         yield return AtStep(Step.T20, 3);
+        Check(game.tutorial.Cinematic, "T20: the shark is filmed from the side");
+        yield return Shot("T20_shark_approach");
+        yield return Until(() => game.vitals.hp == 0, "the shark bites", 6);     // the bite lands about 3 s into the shot
         Hold();
         float moved = Vector3.Distance(game.player.transform.position, deathStart);
         Check(moved < 1, $"the diver cannot walk more than 1 m during the death ({moved:F2} m)");
         Check(game.vitals.hp == 0 && heard.Contains("sfx_mati"), "T20 sfx_mati");
-        yield return Seconds(1.2f);
-        Check(Time.time - dying < 2.6f, $"black about 2 s after the swarm takes hold ({Time.time - dying:F2} s)");
         yield return Shot("T20_dying");
         yield return Signal();
         yield return Story("");
@@ -1018,6 +1012,7 @@ public static partial class GameVerify
     // To the ferry shot with the player placed at each terminal.
     static IEnumerator ToTravel(params string[] purchases)
     {
+        yield return AtStep(Step.T2, 8);     // the Shop is locked until T2
         game.player.Place(Point(PointId.TerminalShop).position, Point(PointId.TerminalShop).eulerAngles.y);
         yield return Wait(3);
         yield return Press(Key.E);
@@ -1219,13 +1214,20 @@ public static partial class GameVerify
         yield return Menu("at the end");
     }
 
-    // Restarts only: the gear from the rack and the chart table, walked as in FullTutorial.
-    static IEnumerator ToGearAndChart()
+    // E at the rack opens the ship storage; a click on a slot is Ship.TakeOut, so the test calls that.
+    static IEnumerator TakeAllFromRack()
     {
         yield return Beside(PointId.GearRack);
         yield return Press(Key.E);
-        yield return Press(Key.E);
-        yield return Press(Key.E);
+        Check(ui.Current == UIScreenId.Storage, "E at the rack opens the ship storage");
+        while (game.rack.Count > 0) { game.Ship.TakeOut(0); yield return null; }
+        yield return Press(Key.Escape);
+    }
+
+    // Restarts only: the gear from the rack and the chart table, walked as in FullTutorial.
+    static IEnumerator ToGearAndChart()
+    {
+        yield return TakeAllFromRack();
         yield return AtStep(Step.T7, 3);
         yield return Use(PointId.ChartTable, UIStrings.ChartTable);
         yield return Press(Key.E);

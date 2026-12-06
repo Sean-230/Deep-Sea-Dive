@@ -21,6 +21,7 @@ namespace DeepSeaDive.Game
         float fovBase;     // the lens setting before swimming widens it
         public PlayerController player;
         public Inventory inventory;
+        SwimWind wind;
         public ShipStorage Ship { get; private set; }     // Tab in the cargo area: the ship's storage screen
         public Interaction interaction;
         public Vitals vitals;
@@ -41,14 +42,15 @@ namespace DeepSeaDive.Game
         float sail, reveal = -1;
         public const float RevealSeconds = 6;
         public bool Revealing => reveal >= 0;          // the arrival shot is running
-        public bool Filming => Travelling || Revealing || Steering || Base && Base.Revealing;     // the camera is elsewhere: no body, hands or aiming dot
+        public bool Filming => Travelling || Revealing || Steering || tutorial.Cinematic || Base && Base.Revealing;     // the camera is elsewhere: no body, hands or aiming dot
         public Mode CurrentMode { get; private set; }
         public WorldRoot World { get; private set; }
         public bool Diving { get; private set; }
+        public bool AtBase => Base != null;
         BaseUpgrades Base => World ? World.GetComponent<BaseUpgrades>() : null;      // only the island has it
         public bool Travelling { get; private set; }
         public Enemy enemy { get; private set; }        // the Tutorial's puffer
-        public Vector3 SafeCenter => Point(PointId.FerrySpawn).position;
+        public Vector3 SafeCenter { get { var t = Point(PointId.FerrySpawn); return t ? t.position : Vector3.zero; } }     // none while a map unloads
         public bool basicGear, fins, expertGear, betterTorch, grappling;
         public int spears, batonUses;           // harpoon ammo and baton charges (GDD 17.5)
         public float battery;                   // scooter seconds left today (GDD 17.5)
@@ -59,7 +61,7 @@ namespace DeepSeaDive.Game
 
         readonly Dictionary<PointId, Transform> points = new Dictionary<PointId, Transform>();
         readonly List<Vector3> targets = new List<Vector3>();
-        readonly HudView.Slot[] hudSlots = new HudView.Slot[3];
+        readonly HudView.Slot[] hudSlots = new HudView.Slot[4];
         static readonly HudView.Slot[] NoSlots = new HudView.Slot[0];
         float black, ping, travelled;
         Light glow;                     // of the Ocean Fragment
@@ -81,8 +83,10 @@ namespace DeepSeaDive.Game
             ui.ActionRequested += OnAction;
             var model = Instantiate(data.hands, view.transform);
             // Further out and lower than the Blender preview camera, so the hands stay clear of the view and the text lines.
-            model.transform.localPosition = new Vector3(0, -0.25f, 0.62f);
-            model.transform.localRotation = Quaternion.Euler(-6, 0, 0);
+            // Like most first-person diving games: smaller, low in the lower part of the view, tipped forward a little.
+            model.transform.localPosition = new Vector3(0, -0.27f, 0.62f);
+            model.transform.localRotation = Quaternion.Euler(-10, 0, 0);
+            model.transform.localScale *= 1.3f;
             hands.Bind(model.GetComponentInChildren<Animator>(), model.transform);
             hands.Show(false);
             Torch = MakeTorch(view.transform);     // after the hands, which stay the camera's first child
@@ -173,6 +177,8 @@ namespace DeepSeaDive.Game
             ui.SetMoney(credits);
             ui.View<SellView>().SetCargo(new SellView.Item[0]);
             var hud = ui.Hud;
+            home = 0;
+            arriving = false;
             hud.ClearEffects();
             hud.SetPrompt("");
             hud.SetTangled(false);
@@ -223,11 +229,23 @@ namespace DeepSeaDive.Game
             black = 0;
         }
 
-        void Load(GameObject prefab, bool dive, PointId spawn)
+        void Load(GameObject prefab, bool dive, PointId spawn, bool cover = true)
         {
             Unload();
             World = Instantiate(prefab).GetComponent<WorldRoot>();
+            // The island has no fence: the whole map can be explored, and stepping into the sea means swimming.
+            var fence = World.transform.Find("InvisibleWalls");
+            if (fence && World.GetComponent<BaseUpgrades>() && CurrentMode == Mode.Rowan) fence.gameObject.SetActive(false);
             Mood = World.GetComponent<MapMood>();
+            if (dive && Mood && Mood.music == "mus_teluk")      // Plastic Cove: the water is filthy, thick olive-brown and short of sight
+            {
+                var murk = World.water;
+                murk.fogColor = murk.background = new Color(0.30f, 0.37f, 0.22f);
+                murk.fogStart = 1.5f;
+                murk.fogEnd = 19;
+                murk.ambient = Color.Lerp(murk.ambient, new Color(0.42f, 0.46f, 0.32f), 0.6f);
+                World.water = murk;
+            }
             places = World.GetComponentsInChildren<WorldSign>();
             Diving = dive;
             foreach (var p in World.GetComponentsInChildren<WorldPoint>(true).OrderByDescending(p => p.name, System.StringComparer.Ordinal))
@@ -237,7 +255,7 @@ namespace DeepSeaDive.Game
             var at = Point(spawn);
             player.Place(at.position + Vector3.up * 0.05f, at.eulerAngles.y);
             black = 1;
-            ui.Cover(dive ? Destination : UIStrings.Base);     // the loading screen replaces the bare fade-in
+            if (cover) ui.Cover(dive ? Destination : UIStrings.Base);     // the loading screen replaces the bare fade-in
         }
 
         public Transform Point(PointId id) => points.TryGetValue(id, out var t) ? t : null;
@@ -361,13 +379,14 @@ namespace DeepSeaDive.Game
         public GameObject ShotDiver { get; private set; }     // the diver on deck during the sail-off shot
 
         // T5: the docked ferry sails off, seen from the island side.
-        public void BeginTravel()
+        public void BeginTravel(Vector3? sailTo = null)
         {
             Travelling = true;
             travelled = 0;
             var ferry = World.ferry;
             ferryFrom = ferry.position;
-            ferryTo = Point(PointId.FerryDepartTarget).position;
+            var depart = Point(PointId.FerryDepartTarget);      // the dive maps have none: the ferry just sails straight on
+            ferryTo = sailTo ?? (depart ? depart.position : ferryFrom + ferry.forward * 80);
             ferryTo.y = ferryFrom.y;
             var renderers = ferry.GetComponentsInChildren<Renderer>();
             var bounds = renderers.Length > 0 ? renderers[0].bounds : new Bounds(ferryFrom, Vector3.one);
@@ -722,6 +741,7 @@ namespace DeepSeaDive.Game
             if (Base) Base.Tick(frozen ? 0 : dt, this);     // before the Tutorial, so T3 sees the shot
             if (CurrentMode == Mode.Tutorial) tutorial.Tick(dt);
             else if (CurrentMode == Mode.Rowan && !frozen) Sail(dt);
+            HomeTick(frozen ? 0 : dt);
             ui.View<MapView>().Highlight(ui.Current == UIScreenId.Map && CurrentMode == Mode.Tutorial && tutorial.AwaitingMap);
             if (CurrentMode == Mode.Rowan) RunTick(dt, frozen);
             GuideTick(dt, frozen);
@@ -754,7 +774,7 @@ namespace DeepSeaDive.Game
             if (!frozen) Sounds();
             sound.Loop("sfx_radio_bicara", !frozen && ui.Radio.Playing && ui.Radio.text.text.Contains(UIStrings.Voss + ":"));
 
-            float travelOut = Travelling ? Mathf.InverseLerp(0.88f, 1, travelled) : 0;
+            float travelOut = Travelling ? (arriving ? 1 - Mathf.InverseLerp(0, 0.12f, travelled) : Mathf.InverseLerp(0.88f, 1, travelled)) : 0;
             fade.alpha = Mathf.Max(Mathf.Clamp01(black), vitals.Darkness, tutorial.DeathFade, travelOut);
             if (tutorial.Dying) fadeImage.color = new Color(0.3f, 0, 0);     // the diver goes under in red, then black
         }
@@ -860,6 +880,8 @@ namespace DeepSeaDive.Game
                 view.transform.position = travelEye;
                 view.transform.rotation = Quaternion.LookRotation(World.ferry.position + ferryCenter - travelEye);
             }
+            else if (tutorial.Cinematic)
+                view.transform.SetPositionAndRotation(tutorial.ShotEye, Quaternion.LookRotation(tutorial.ShotLook - tutorial.ShotEye));
             else if (Steering) SteerCamera();
             else if (Revealing)
             {
@@ -878,6 +900,8 @@ namespace DeepSeaDive.Game
                 if (fovBase == 0) fovBase = view.fieldOfView;
                 float wide = player.Swimming && (player.Fast || player.Scooting) ? 5 : 0;
                 view.fieldOfView = Mathf.MoveTowards(view.fieldOfView, fovBase + wide, Time.deltaTime * 5 / 0.3f);
+                if (!wind) wind = SwimWind.Create(ui.Hud.transform);
+                wind.Target = wide > 0 ? 1 : 0;     // water streaks rush past, like wind, while swimming fast
             }
             bool under = Diving && view.transform.position.y < World.waterY;
             var a = under ? World.water : World.air;
