@@ -48,10 +48,13 @@ namespace DeepSeaDive.Game
         // Range
         Vector3[] home, scale0;     // where the targets stand, read once per world
         Quaternion[] upright;
-        float[] down;
-        float clock, flown;
+        float[] down, tilt, hitPop;
+        float clock, flown, goldenTimer;
+        int streak, goldenIndex = -1;
+        bool flying, frenzyAnnounced;
+        MaterialPropertyBlock targetTint;
+        static readonly Color GoldTint = new Color(1f, 0.82f, 0.18f), SplashColor = new Color(0.75f, 0.95f, 1f, 0.85f);
         Vector3 bolt, aim;
-        bool flying;
         // Fishing
         Vector3 water;
         GameObject caught;
@@ -168,7 +171,11 @@ namespace DeepSeaDive.Game
             Prompt = "";
             if (!active) return;
             if (active.kind == MiniGameKind.Range)
-                Prompt = UIStrings.RangePlay.Replace("{time}", Mathf.CeilToInt(Left).ToString()).Replace("{score}", Score.ToString());
+            {
+                string baseLine = UIStrings.RangePlay.Replace("{time}", Mathf.CeilToInt(Left).ToString()).Replace("{score}", Score.ToString());
+                int mult = StreakMultiplier;
+                Prompt = streak >= 2 ? $"{baseLine}   Streak {streak}" + (mult > 1 ? $" (x{mult})" : "") : baseLine;
+            }
             else if (active.kind == MiniGameKind.Fishing) Prompt = Step == 2 ? UIStrings.FishingBite : Step == 3 ? UIStrings.FishingReel : Step == 4 ? "" : UIStrings.FishingWait;
             else Prompt = UIStrings.SortAsk.Replace("{item}", Data.Item(Item).displayName);
         }
@@ -179,7 +186,9 @@ namespace DeepSeaDive.Game
             if (!active) return;
             if (active.kind == MiniGameKind.Range)
             {
+                bool newBest = Score > 0 && Score > Best;
                 Best = Mathf.Max(Best, Score);
+                if (newBest) game.sound.Play("sfx_kuota_lolos");
                 game.ui.ShowMessage(UIStrings.RangeEnd.Replace("{score}", Score.ToString()).Replace("{best}", Best.ToString()), 5);
             }
             else if (active.kind == MiniGameKind.Sorting && round > 0)
@@ -202,21 +211,74 @@ namespace DeepSeaDive.Game
             if (spot.extra) spot.extra.SetActive(false);
             // the range targets go back to where they stand, then away
             if (spot.kind == MiniGameKind.Range)
+            {
+                ClearGolden();
                 for (int i = 0; i < spot.models.Length; i++)
                 {
                     spot.models[i].transform.SetPositionAndRotation(home[i], upright[i]);
                     spot.models[i].transform.localScale = scale0[i];
                 }
+            }
             foreach (var model in spot.models) model.SetActive(false);
         }
 
         // ---------------------------------------------------------------- shooting range
+
+        int StreakMultiplier => streak >= 6 ? 3 : streak >= 3 ? 2 : 1;
+
+        static float EaseOutBack(float t)
+        {
+            const float c1 = 1.70158f, c3 = c1 + 1f;
+            float u = Mathf.Clamp01(t) - 1f;
+            return 1f + c3 * u * u * u + c1 * u * u;
+        }
+
+        void SetTargetTint(int index, Color? tint)
+        {
+            if (active == null || index < 0 || index >= active.models.Length) return;
+            targetTint ??= new MaterialPropertyBlock();
+            foreach (var r in active.models[index].GetComponentsInChildren<Renderer>(true))
+            {
+                if (tint.HasValue)
+                {
+                    r.GetPropertyBlock(targetTint);
+                    targetTint.SetColor("_BaseColor", tint.Value);
+                    r.SetPropertyBlock(targetTint);
+                }
+                else r.SetPropertyBlock(null);
+            }
+        }
+
+        void ClearGolden()
+        {
+            if (goldenIndex >= 0) SetTargetTint(goldenIndex, null);
+            goldenIndex = -1;
+            goldenTimer = 0;
+        }
+
+        void PickGolden()
+        {
+            ClearGolden();
+            var standing = new List<int>();
+            for (int i = 0; i < down.Length; i++) if (down[i] <= 0) standing.Add(i);
+            if (standing.Count == 0) return;
+            goldenIndex = standing[Random.Range(0, standing.Count)];
+            goldenTimer = 6.5f;
+            SetTargetTint(goldenIndex, GoldTint);
+            var pos = active.models[goldenIndex].transform.TransformPoint(0, TargetHeight, 0);
+            Enemy.Burst(pos, 10, 0.1f, GoldTint, 1.4f);
+            game.sound.Play("sfx_radar_ping");
+        }
 
         void StartRange()
         {
             Left = Data.rangeSeconds;
             clock = 0;
             flying = false;
+            streak = 0;
+            frenzyAnnounced = false;
+            goldenIndex = -1;
+            goldenTimer = 7.5f;     // first golden bonus target appears shortly into the round
             int n = active.models.Length;
             if (home == null)
             {
@@ -231,11 +293,14 @@ namespace DeepSeaDive.Game
                 }
             }
             down = new float[n];
-            // The targets pop up one after another (GDD 18.2).
+            tilt = new float[n];
+            hitPop = new float[n];
+            // The targets pop up one after another with spring overshoot.
             for (int i = 0; i < n; i++)
             {
                 active.models[i].SetActive(true);
                 active.models[i].transform.localScale = Vector3.zero;
+                SetTargetTint(i, null);
             }
             active.tool.SetActive(true);
             game.hands.Gun = active.tool.transform;
@@ -247,20 +312,58 @@ namespace DeepSeaDive.Game
             reload -= dt;
             clock += dt;
             if (quit || Left <= 0) { Finish(); return; }
+
+            bool frenzy = Left <= 15f;
+            if (frenzy && !frenzyAnnounced)
+            {
+                frenzyAnnounced = true;
+                game.ui.ShowMessage("FINAL 15 SECONDS! Targets speed up!", 2.5f);
+                game.sound.Play("sfx_waspada");
+            }
+
+            // Periodically highlight one standing target in gold for bonus points.
+            goldenTimer -= dt;
+            if (goldenIndex >= 0 && (goldenTimer <= 0 || down[goldenIndex] > 0))
+            {
+                ClearGolden();
+                goldenTimer = frenzy ? 5.5f : 8.5f;
+            }
+            else if (goldenIndex < 0 && goldenTimer <= 0)
+            {
+                PickGolden();
+            }
+
+            float speedBoost = frenzy ? 1.35f : 1f;
             for (int i = 0; i < down.Length; i++)
             {
+                bool wasDown = down[i] > 0;
                 down[i] -= dt;
+                hitPop[i] = Mathf.Max(0, hitPop[i] - dt);
+                if (wasDown && down[i] <= 0) hitPop[i] = 0.22f;     // fresh pop-up bounce
                 var t = active.models[i].transform;
-                // Floating targets drift sideways; a hit one lies flat for a moment.
-                t.position = home[i] + upright[i] * Vector3.right * (Mathf.Sin(clock * (0.6f + 0.17f * i) + i) - Mathf.Sin(i)) * 1.2f;
-                t.rotation = upright[i] * Quaternion.Euler(down[i] > 0 ? -85 : 0, 0, 0);
-                float pop = Mathf.Clamp01((clock - 0.15f * i) / 0.25f);
-                t.localScale = scale0[i] * Mathf.Max(0.001f, 1 - Mathf.Pow(1 - pop, 3));
+                bool isGold = i == goldenIndex;
+                float driftSpeed = (0.6f + 0.17f * i) * speedBoost * (isGold ? 1.25f : 1f);
+                float driftAmp = isGold ? 1.65f : 1.2f;
+                float bob = Mathf.Sin(clock * 2.4f + i * 1.3f) * 0.08f;
+                t.position = home[i] + upright[i] * Vector3.right * (Mathf.Sin(clock * driftSpeed + i) - Mathf.Sin(i)) * driftAmp + Vector3.up * bob;
+
+                // Smooth spring tilt instead of instant snap.
+                float goalTilt = down[i] > 0 ? -85f : 0f;
+                tilt[i] = Mathf.Lerp(tilt[i], goalTilt, 1f - Mathf.Exp(-14f * dt));
+                float rollBob = Mathf.Cos(clock * 2.1f + i) * 3.5f;
+                t.rotation = upright[i] * Quaternion.Euler(tilt[i], 0, rollBob);
+
+                float intro = Mathf.Clamp01((clock - 0.15f * i) / 0.28f);
+                float baseScale = intro < 1f ? EaseOutBack(intro) : 1f;
+                float pulse = hitPop[i] > 0 ? 1f + Mathf.Sin((hitPop[i] / 0.22f) * Mathf.PI) * 0.18f : (isGold ? 1.08f + Mathf.Sin(clock * 8f) * 0.04f : 1f);
+                t.localScale = scale0[i] * Mathf.Max(0.001f, baseScale * pulse);
             }
+
             var view = game.view.transform;
             if (mouse != null && mouse.leftButton.wasPressedThisFrame && reload <= 0)
             {
-                reload = Data.rangeReload;
+                // Hot streaks shave a little off the reload so chains feel snappy.
+                reload = Mathf.Max(0.55f, Data.rangeReload - (streak >= 3 ? 0.2f : 0f));
                 bolt = view.position;
                 aim = view.forward;
                 flying = true;
@@ -268,6 +371,7 @@ namespace DeepSeaDive.Game
                 active.extra.SetActive(true);
                 game.hands.Once("tembak");
                 game.sound.Play("sfx_harpoon");
+                game.vitals.AddTrauma(0.14f);
             }
             if (!flying) return;
             float step = Data.boltSpeed * dt;
@@ -278,16 +382,55 @@ namespace DeepSeaDive.Game
                 var center = active.models[i].transform.TransformPoint(0, TargetHeight, 0);
                 // The closest point of this frame's flight to the middle of the target.
                 var closest = bolt + aim * Mathf.Clamp(Vector3.Dot(center - bolt, aim), 0, step);
-                if ((center - closest).magnitude > TargetRadius) continue;
-                down[i] = 2;
-                Score++;
+                float off = (center - closest).magnitude;
+                if (off > TargetRadius) continue;
+
+                bool isGold = i == goldenIndex;
+                bool bullseye = off <= 0.18f;
+                streak++;
+                int mult = StreakMultiplier;
+                int gained = (isGold ? 3 : bullseye ? 2 : 1) * mult;
+                Score += gained;
+                down[i] = frenzy ? 1.25f : 2f;
+                hitPop[i] = 0.22f;
                 flying = false;
+
+                if (isGold)
+                {
+                    ClearGolden();
+                    goldenTimer = frenzy ? 5f : 8f;
+                    Enemy.Burst(closest, 18, 0.13f, GoldTint, 1.8f);
+                    game.ui.Hud.HitMarker(true, true);
+                    game.sound.Play("sfx_ambil");
+                    game.ui.ShowMessage($"GOLDEN TARGET! +{gained}", 1.6f);
+                }
+                else if (bullseye)
+                {
+                    Enemy.Burst(closest, 14, 0.1f, GoldTint, 1.5f);
+                    game.ui.Hud.HitMarker(true, true);
+                    game.ui.ShowMessage($"BULLSEYE! +{gained}", 1.3f);
+                }
+                else
+                {
+                    Enemy.Burst(closest, 10, 0.08f, SplashColor, 1.2f);
+                    game.ui.Hud.HitMarker(false, false);
+                }
+                game.vitals.AddTrauma(isGold || bullseye ? 0.24f : 0.16f);
                 game.sound.Play("sfx_pukul_kena");
                 break;
             }
             bolt = next;
             flown += step;
-            if (flown > BoltRange || bolt.y < game.World.waterY) flying = false;
+            if (flying && (flown > BoltRange || bolt.y < game.World.waterY))
+            {
+                if (bolt.y < game.World.waterY)
+                {
+                    Enemy.Burst(new Vector3(bolt.x, game.World.waterY + 0.05f, bolt.z), 10, 0.09f, SplashColor, 1.1f);
+                    game.sound.Play("sfx_cebur");
+                }
+                streak = 0;
+                flying = false;
+            }
             active.extra.SetActive(flying);
             active.extra.transform.SetPositionAndRotation(bolt, Quaternion.LookRotation(aim));
         }

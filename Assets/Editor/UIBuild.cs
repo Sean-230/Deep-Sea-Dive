@@ -1045,7 +1045,8 @@ public static class UIBuild
         Value(p, UIValue.Time, 60, 0, -70, 700, 80);
         Value(p, UIValue.Quota, 46, 0, 50, 740, 64);
         QuotaBar(p, 0, 120, 640);
-        TextButton(p, UIStrings.HeadBack, UIAction.HeadBack, 0, 0, 245, 480, 100, 40, true);
+        TextButton(p, UIStrings.HeadBack, UIAction.HeadBack, 0, -185, 245, 340, 96, 38, true);
+        TextButton(p, UIStrings.HeadBackNo, UIAction.Back, 0, 185, 245, 340, 96, 38);
     }
 
     static RadarView Radar(Transform hud)

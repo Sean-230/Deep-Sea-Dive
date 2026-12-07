@@ -217,6 +217,7 @@ namespace DeepSeaDive.Game
             cargoQuota = null;     // destroyed with the ferry
             if (quotaBoard) quotaBoard.HideReceipt();
             interaction.ResetState();
+            cargoChartHint = false;
             enemy = null;
             enemies.Clear();
             lateEnemies.Clear();
@@ -648,8 +649,7 @@ namespace DeepSeaDive.Game
                 case UIAction.SubmitQuota: SubmitQuota(); break;
                 case UIAction.SummaryContinue: NextDay(); break;
                 case UIAction.HeadBack:
-                    bool tutorialHome = CurrentMode == Mode.Tutorial && tutorial.Current == TutorialSystem.Step.T13;
-                    if (!(CurrentMode == Mode.Rowan || tutorialHome) || !Diving || FerryLeft) { sound.PlayUI("sfx_ui_gagal"); break; }
+                    if (!CanHeadBack) { sound.PlayUI("sfx_ui_gagal"); break; }
                     int left = Mission ? 0 : TrashInSea();
                     if (left > 0)       // the box asks first; No or Esc keeps the dive
                     {
@@ -681,18 +681,17 @@ namespace DeepSeaDive.Game
         public int KitCost => ui.View<ShopView>().entries.Where(e => e.name == "Dive Knife" && !rack.Any(i => i.id == "weapon_pisau")
             || e.name == "Basic Diving Gear" && !basicGear || e.name == "Swift Fins" && !fins).Sum(e => e.price);
 
-        // After a haul is stored (Rowan), and at the Tutorial's head-back step.
-        public void OfferHeadBack()
+        bool CanHeadBack => Diving && !FerryLeft &&
+            (CurrentMode == Mode.Rowan || CurrentMode == Mode.Tutorial && tutorial.Current == TutorialSystem.Step.T13);
+
+        public void OpenChartTable()
         {
-            bool allowed = CurrentMode == Mode.Rowan && !Mission || CurrentMode == Mode.Tutorial && tutorial.Current == TutorialSystem.Step.T13;
-            // shortcut: no box in batch mode, so the GameVerify runs are not blocked by it; add a test step to cover it.
-            if (!allowed || !Diving || FerryLeft || Application.isBatchMode) return;
-            ui.ShowMessage(UIStrings.HeadBackLater, 7);     // stays after the box: the chart table is where to leave from
-            ui.Ask(UIStrings.HeadBackOffer, UIStrings.HeadBack, UIStrings.HeadBackNo, () =>
-            {
-                sound.PlayUI("sfx_tombol_pulang");
-                EndDay(true);
-            });
+            var departure = ui.Screen(UIScreenId.FerryBoard).GetComponentsInChildren<UIButtonAction>(true)
+                .First(action => action.action == UIAction.HeadBack);
+            departure.GetComponent<Button>().interactable = CanHeadBack;
+            cargoChartHint = false;
+            sound.PlayUI("sfx_ui_klik");
+            ui.Open(UIScreenId.FerryBoard);
         }
 
         // GDD 6.3 and 6.4. Rack items wait on the ferry; passive gear switches on here (GDD 17.2).

@@ -204,7 +204,7 @@ namespace DeepSeaDive.Game
                     }
                     break;
                 case Step.T12: Say(UIStrings.RadioCargoQuota); break;
-                case Step.T13: Say(UIStrings.RadioHeadBack); game.OfferHeadBack(); break;
+                case Step.T13: Say(UIStrings.RadioHeadBack); break;
                 case Step.T14: Say(UIStrings.RadioSellJunk); break;
                 case Step.T15:
                     Say(UIStrings.RadioSell);

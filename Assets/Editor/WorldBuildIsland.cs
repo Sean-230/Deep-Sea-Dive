@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using DeepSeaDive.Game;
 using DeepSeaDive.UI;
+using TMPro;
 using UnityEngine;
 using M = WorldBuildMap;
 
@@ -121,6 +122,7 @@ public static class WorldBuildIsland
 
         MiniGameSpots(root.transform, data.spawns, targets.ToArray(), Ground);
         Signs(root.transform, data);
+        Signposts(root.transform, data, Ground);
         WorldBuildMood.ForIsland(root, world);
         WorldBuild.Save(root, WorldBuild.Prefabs + "BaseIsland.prefab");
     }
@@ -145,21 +147,119 @@ public static class WorldBuildIsland
         }
         return null;
     }
-    // A name tag over every building, in the colour of its roof.
+    // A name tag over every building (in its roof colour) and every island mini-game.
     static void Signs(Transform root, M.MapData data)
     {
         var group = new GameObject("Signs").transform; group.SetParent(root, false);
+        void AddSign(string title, Vector3 pos, string colour, float maxDistance = 0, bool compact = false)
+        {
+            var sign = new GameObject("Sign " + title).AddComponent<WorldSign>();
+            sign.transform.SetParent(group, false);
+            sign.transform.position = pos;
+            sign.title = title;
+            sign.color = M.Hex(colour);
+            sign.maxDistance = maxDistance;
+            sign.compact = compact;
+        }
         foreach (var (asset, title, colour) in new[] {
             ("struct_toko", UIStrings.Shop, "#B24A38"), ("struct_gudang", UIStrings.Sell, "#4C7C34"), ("struct_bengkel", UIStrings.Upgrades, "#46649A"),
             ("struct_pos_peta", UIStrings.Map, "#D6A43C"), ("struct_lab", UIStrings.VossLab, "#E4E0D2"), ("struct_barak", UIStrings.Barracks, "#966272") })
         {
             var house = data.objects.First(o => o.asset == asset);
-            var sign = new GameObject("Sign " + title).AddComponent<WorldSign>();
-            sign.transform.SetParent(group, false);
-            sign.transform.position = M.U(house.pos) + Vector3.up * 4.9f;
-            sign.title = title;
-            sign.color = M.Hex(colour);
+            AddSign(title, M.U(house.pos) + Vector3.up * 4.9f, colour);
         }
+        // Mini-game tags: compact and proximity-only so they appear subtly when approaching.
+        foreach (var (asset, title, colour) in new[] {
+            ("struct_lapangan_tembak", "Shooting Range", "#E07A38"),
+            ("struct_pancing_magnet", "Magnet Fishing", "#3FA7D6"),
+            ("struct_meja_pilah", "Trash Sorting", "#8BC34A") })
+        {
+            var prop = data.objects.First(o => o.asset == asset);
+            AddSign(title, M.U(prop.pos) + Vector3.up * 2.2f, colour, 13f, true);
+        }
+        var garden = data.spawns.Where(s => s.id.StartsWith("mg_garden_") && !s.id.EndsWith("_soil")).Select(s => M.U(s.pos)).ToArray();
+        if (garden.Length > 0) AddSign("Vegetable Garden", garden.Aggregate(Vector3.zero, (a, b) => a + b) / garden.Length + Vector3.up * 2.2f, "#5FAF52", 13f, true);
+        var nursery = data.spawns.Where(s => s.id.StartsWith("mg_nursery_") && !s.id.EndsWith("_water")).Select(s => M.U(s.pos)).ToArray();
+        if (nursery.Length > 0) AddSign("Mangrove Nursery", nursery.Aggregate(Vector3.zero, (a, b) => a + b) / nursery.Length + Vector3.up * 2.2f, "#26A69A", 13f, true);
+    }
+
+    // Wooden directional signposts at the main island crossroads, with arrow planks pointing to each location.
+    static void Signposts(Transform root, M.MapData data, Func<Vector3, Vector3> ground)
+    {
+        var group = new GameObject("Signposts").transform; group.SetParent(root, false);
+        Vector3 AtAsset(string asset) => M.U(data.objects.First(o => o.asset == asset).pos);
+        Vector3 AtSpawn(string id) => M.U(data.spawns.First(s => s.id == id).pos);
+        Vector3 AvgSpawns(string prefix, string excludeSuffix)
+        {
+            var pts = data.spawns.Where(s => s.id.StartsWith(prefix) && !s.id.EndsWith(excludeSuffix)).Select(s => M.U(s.pos)).ToArray();
+            return pts.Aggregate(Vector3.zero, (a, b) => a + b) / pts.Length;
+        }
+
+        void AddText(Transform plank, string label, float zOffset, float rotY)
+        {
+            var go = new GameObject("Label");
+            go.transform.SetParent(plank, false);
+            go.transform.localPosition = new Vector3(-0.46f, 0f, zOffset);
+            go.transform.localRotation = Quaternion.Euler(0f, rotY, 0f);
+            var tmp = go.AddComponent<TextMeshPro>();
+            tmp.text = label;
+            tmp.color = new Color32(248, 240, 218, 255);
+            tmp.fontStyle = FontStyles.Bold;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.enableAutoSizing = true;
+            tmp.fontSizeMin = 0.45f;
+            tmp.fontSizeMax = 1.05f;
+            tmp.textWrappingMode = TextWrappingModes.NoWrap;
+            var rect = (RectTransform)go.transform;
+            rect.sizeDelta = new Vector2(0.84f, 0.18f);
+        }
+
+        void Post(string name, float bx, float by, params (string label, Vector3 target)[] arrows)
+        {
+            var post = WorldBuild.Spawn("struct_papan_arah", group, name);
+            var basePos = ground(M.U(bx, by, 0.8f));
+            post.transform.position = basePos;
+            M.Collide(post);
+            M.Static(post);
+            float height = 2.08f;
+            foreach (var (label, target) in arrows)
+            {
+                var plank = WorldBuild.Spawn("struct_papan_panah", post.transform, "Arrow_" + label);
+                plank.transform.localPosition = new Vector3(0f, height, 0f);
+                var dir = target - basePos;
+                dir.y = 0f;
+                if (dir.sqrMagnitude > 0.01f)
+                    plank.transform.localRotation = Quaternion.FromToRotation(Vector3.left, dir.normalized);
+                M.Static(plank);
+                AddText(plank.transform, label, -0.032f, 0f);
+                AddText(plank.transform, label, 0.032f, 180f);
+                height -= 0.29f;
+            }
+        }
+
+        var gardenPos = AvgSpawns("mg_garden_", "_soil");
+        var nurseryPos = AvgSpawns("mg_nursery_", "_water");
+
+        // 1. Main Plaza crossroads (near spawn & pier entrance)
+        Post("Signpost_Plaza", -11.2f, -3.5f,
+            ("Ferry & Fishing", AtSpawn("trigger_naik_feri")),
+            ("Shop & Mangrove", AtAsset("struct_toko")),
+            ("Sell & Sorting", AtAsset("struct_gudang")),
+            ("Garden & Range", gardenPos));
+
+        // 2. South crossroads (near Upgrades, Garden, Barracks & Shooting Range)
+        Post("Signpost_South", -4.8f, -21.8f,
+            ("Shooting Range", AtAsset("struct_lapangan_tembak")),
+            ("Vegetable Garden", gardenPos),
+            ("Upgrades", AtAsset("struct_bengkel")),
+            ("Pier & Sell", AtSpawn("spawn_player")));
+
+        // 3. North crossroads (near Map, Shop, Mangrove Nursery & Lab)
+        Post("Signpost_North", -11.8f, 11.2f,
+            ("Dr. Voss's Lab", AtAsset("struct_lab")),
+            ("Mangrove Nursery", nurseryPos),
+            ("Shop", AtAsset("struct_toko")),
+            ("Ferry & Pier", AtSpawn("mg_fishing")));
     }
 
     // The magnet only lifts things with iron in them.

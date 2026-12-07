@@ -215,11 +215,7 @@ namespace DeepSeaDive.Game
             // The helm steers the ferry; the chart table shows the map and the ferry board with Head Back (GDD 9, 18.1).
             bool rowan = game.CurrentMode == GameDirector.Mode.Rowan;
             if (rowan || game.CurrentMode == GameDirector.Mode.Tutorial && game.tutorial.Current >= TutorialSystem.Step.T7)
-                Place(PointId.ChartTable, UIStrings.ChartTable, () =>
-                {
-                    game.sound.PlayUI("sfx_ui_klik");
-                    game.ui.Open(UIScreenId.FerryBoard);
-                });
+                Place(PointId.ChartTable, UIStrings.ChartTable, game.OpenChartTable);
             if (rowan || game.CurrentMode == GameDirector.Mode.Tutorial && game.tutorial.Current == TutorialSystem.Step.T16)
                 Place(PointId.Helm, UIStrings.TakeHelm, game.TakeHelm);
             if (use != null) return;

@@ -33,6 +33,7 @@ public static class WorldBuild
             "struct_upgrade_kompresor", "struct_upgrade_rak", "veg_palem", "veg_pohon_01", "veg_pohon_02",
             "struct_lampu_jalan", "struct_pagar", "struct_bangku", "struct_peti", "struct_api_unggun", "struct_jemuran",
             "struct_lapangan_tembak", "struct_meja_pilah", "struct_pancing_magnet", "struct_bedeng_kebun", "struct_bak_semai",
+            "struct_papan_arah", "struct_papan_panah",
             "fx_bintang_pusing", "struct_meja_peta", "mg_target", "mg_magnet", "mg_tanaman_1", "mg_tanaman_2", "mg_tanaman_3", "mg_bakau_1", "mg_bakau_2", "mg_bakau_3" } },
         { "Structure Asset", new[] { "struct_feri", "struct_area_kargo", "struct_rak_feri", "struct_terminal", "struct_meja_analisis", "struct_perahu_karam", "struct_kapal_kargo" } },
         { "Map Asset", new[] { "map_batu_01", "map_batu_02", "map_batu_03", "map_dasar_laut", "map_gumpalan_plastik", "map_ocean_fragment",
@@ -112,7 +113,7 @@ public static class WorldBuild
         return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
     }
 
-    static void ImportModel(string name, string folder)
+    internal static void ImportModel(string name, string folder)
     {
         var path = Models + name + ".fbx";
         var mi = (ModelImporter)AssetImporter.GetAtPath(path);

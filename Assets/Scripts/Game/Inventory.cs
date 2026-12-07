@@ -131,7 +131,7 @@ namespace DeepSeaDive.Game
                 game.sound.Play("sfx_simpan");
                 Show();
                 game.ShowQuota(added);
-                game.OfferHeadBack();
+                if (added > 0) game.GuideToChartTable();
                 return;
             }
             // Carried trash all goes at once; a tool is dropped only when there is no trash.

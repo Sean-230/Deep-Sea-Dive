@@ -560,14 +560,14 @@
    "folder": "Base Asset",
    "object": "struct_lapangan_tembak",
    "pos": [
-    26.0,
-    -30.0,
-    0.8
+    34.0,
+    -33.5,
+    0.96
    ],
    "rot_deg": [
     0,
     0,
-    0
+    180.0
    ],
    "scale": [
     1.0,
@@ -582,14 +582,14 @@
    "folder": "Base Asset",
    "object": "mg_target",
    "pos": [
-    24.5,
-    -39.0,
+    31.5,
+    -42.0,
     0.02
    ],
    "rot_deg": [
     0,
     0,
-    -10.62
+    169.38
    ],
    "scale": [
     1.0,
@@ -604,14 +604,14 @@
    "folder": "Base Asset",
    "object": "mg_target",
    "pos": [
-    21.5,
-    -42.0,
+    34.0,
+    -45.0,
     0.02
    ],
    "rot_deg": [
     0,
     0,
-    -22.25
+    157.75
    ],
    "scale": [
     1.0,
@@ -626,14 +626,14 @@
    "folder": "Base Asset",
    "object": "mg_target",
    "pos": [
-    24.9,
-    -45.0,
+    36.8,
+    -43.0,
     0.02
    ],
    "rot_deg": [
     0,
     0,
-    -4.49
+    175.51
    ],
    "scale": [
     1.0,
@@ -648,14 +648,14 @@
    "folder": "Base Asset",
    "object": "mg_target",
    "pos": [
-    20.5,
+    32.5,
     -48.0,
     0.02
    ],
    "rot_deg": [
     0,
     0,
-    -17.93
+    162.07
    ],
    "scale": [
     1.0,
@@ -670,14 +670,14 @@
    "folder": "Base Asset",
    "object": "mg_target",
    "pos": [
-    19.3,
-    -40.5,
+    35.5,
+    -47.5,
     0.02
    ],
    "rot_deg": [
     0,
     0,
-    -35.19
+    144.81
    ],
    "scale": [
     1.0,
@@ -6618,9 +6618,9 @@
    "id": "mg_range",
    "type": "minigame",
    "pos": [
-    26.0,
-    -31.0,
-    0.83
+    34.0,
+    -32.5,
+    1.02
    ],
    "rot_z_deg": 180.0
   },

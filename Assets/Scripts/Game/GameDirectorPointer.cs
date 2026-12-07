@@ -53,14 +53,14 @@ namespace DeepSeaDive.Game
                 return compressor.owned ? null : (RectTransform)compressor.card.button.transform;
             }
             if (ui.Current == UIScreenId.Map && tutorial.AwaitingMap) return (RectTransform)ui.View<MapView>().cards[0].transform;
-            if (ui.Current == UIScreenId.FerryBoard && step == TutorialSystem.Step.T7) return Button(UIAction.Back);
+            if (ui.Current == UIScreenId.FerryBoard && step == TutorialSystem.Step.T7) return Button(UIAction.Back, "Close");
             if (ui.Current == UIScreenId.FerryBoard && step == TutorialSystem.Step.T13) return Button(UIAction.HeadBack);
             if (ui.Current == UIScreenId.Sell && step == TutorialSystem.Step.T14) return Button(UIAction.SellAll);
             return null;
         }
 
-        RectTransform Button(UIAction action) => ui.Screen(ui.Current).GetComponentsInChildren<UIButtonAction>()
-            .Where(b => b.action == action).Select(b => (RectTransform)b.transform).FirstOrDefault();
+        RectTransform Button(UIAction action, string name = null) => ui.Screen(ui.Current).GetComponentsInChildren<UIButtonAction>()
+            .Where(b => b.action == action && (name == null || b.name == name)).Select(b => (RectTransform)b.transform).FirstOrDefault();
 
         bool Needed(string item) => item == "Dive Knife" ? !rack.Any(i => i.id == "weapon_pisau") && !inventory.slots.Any(s => s && s.data.id == "weapon_pisau")
             : item == "Basic Diving Gear" ? !basicGear : item == "Swift Fins" && !fins;

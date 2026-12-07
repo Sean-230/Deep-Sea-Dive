@@ -15,6 +15,7 @@ namespace DeepSeaDive.Game
         sealed class Hint { public string text; public bool radio; public float wait; }
         readonly List<Hint> hints = new List<Hint>();
         readonly HashSet<string> shown = new HashSet<string>();      // keys of the hints queued this run
+        bool cargoChartHint;
         float hintDelay;                                             // gap after each hint so they never overlap
 
         void CreateGuide() => Goal = GoalLine.Create(ui.Radio.text.font);
@@ -108,7 +109,14 @@ namespace DeepSeaDive.Game
             hints.Add(new Hint { text = text, radio = radio, wait = wait });
         }
 
-        // Arrows for Rowan's first day; added after the Tutorial's own targets. At most one.
+        public void GuideToChartTable()
+        {
+            if (CurrentMode != Mode.Rowan || !Diving || Mission || FerryLeft) return;
+            cargoChartHint = true;
+            ui.ShowMessage(UIStrings.TrashStoredChart, 6);
+        }
+
+        // Rowan's directions for the island, the first dive and a freshly stowed haul.
         void GuideTargets(List<Vector3> into)
         {
             if (CurrentMode != Mode.Rowan) return;
@@ -119,10 +127,14 @@ namespace DeepSeaDive.Game
                     into.Add(Point(PointId.TerminalMap).position + Point(PointId.TerminalMap).forward * Interaction.ThingAhead + Vector3.up * 2.05f);
                 return;
             }
-            if (ui.cycle != 1 || ui.day != 1) return;
-            if (player.Swimming || player.Climbing) return;
-            if (inventory.CarriesJunk) into.Add(Point(PointId.CargoArea).position + Vector3.up * 1.7f);
-            else if (inventory.CargoJunk > 0) into.Add(Point(PointId.ChartTable).position + Point(PointId.ChartTable).forward + Vector3.up * 1.7f);
+            if (player.Swimming || player.Climbing || FerryLeft || ui.Current == UIScreenId.FerryBoard) return;
+            if (cargoChartHint && inventory.CargoJunk > 0)
+            {
+                var table = Point(PointId.ChartTable);
+                into.Add(table.position + table.forward + Vector3.up * 1.7f);
+            }
+            else if (ui.cycle == 1 && ui.day == 1 && inventory.CarriesJunk)
+                into.Add(Point(PointId.CargoArea).position + Vector3.up * 1.7f);
         }
     }
 }
