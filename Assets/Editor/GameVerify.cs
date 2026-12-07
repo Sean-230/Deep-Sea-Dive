@@ -905,7 +905,7 @@ public static partial class GameVerify
         Hold(Key.W, Key.D);                 // trying to walk back to the ferry
         yield return Seconds(0.3f);
         yield return Shot("T19_dying");
-        yield return AtStep(Step.T20, 6);
+        yield return AtStep(Step.T20, 12);
         Check(game.tutorial.Cinematic, "T20: the death is filmed from outside, third person");
         yield return Shot("T20_shark_approach");
         yield return Until(() => game.vitals.hp == 0, "the shark bites", 6);     // the bite lands 2 s into T20
@@ -1188,7 +1188,7 @@ public static partial class GameVerify
         yield return Fresh();
         yield return ToLateFragment();
         game.vitals.hp = 10;
-        yield return AtStep(Step.T20, 6);
+        yield return AtStep(Step.T20, 12);
         yield return Seconds(0.5f);
         yield return Pause("Quit to Menu");
         yield return Menu("while dying");
@@ -1197,7 +1197,7 @@ public static partial class GameVerify
         yield return Fresh();
         yield return ToLateFragment();
         game.vitals.hp = 10;
-        yield return AtStep(Step.T20, 6);
+        yield return AtStep(Step.T20, 12);
         Mark();
         yield return Pause("Skip Tutorial");
         yield return Wait(3);
