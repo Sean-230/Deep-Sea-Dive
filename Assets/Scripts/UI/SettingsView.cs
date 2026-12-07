@@ -28,6 +28,33 @@ namespace DeepSeaDive.UI
         }
         public static string CameraName => ThirdPerson ? UIStrings.ThirdPerson : UIStrings.FirstPerson;
 
+        // The control list at the bottom left of the HUD.
+        public static bool ShowKeys
+        {
+            get => PlayerPrefs.GetInt("ui.keys", 1) == 1;
+            set => PlayerPrefs.SetInt("ui.keys", value ? 1 : 0);
+        }
+
+        // A second checkbox beside Fullscreen, copied from it so the prefab needs no rebuild.
+        void AddKeysToggle()
+        {
+            foreach (var label in fullscreen.transform.parent.GetComponentsInChildren<TMP_Text>(true))
+            {
+                if (label.text != UIStrings.Fullscreen) continue;
+                var copy = Instantiate(label, label.transform.parent);
+                copy.text = UIStrings.ShowKeys;
+                copy.rectTransform.anchoredPosition += new Vector2(470, 0);
+                break;
+            }
+            var box = Instantiate(fullscreen, fullscreen.transform.parent);
+            box.name = UIStrings.ShowKeys;
+            ((RectTransform)box.transform).anchoredPosition += new Vector2(470, 0);
+            box.onValueChanged = new Toggle.ToggleEvent();
+            box.SetIsOnWithoutNotify(ShowKeys);
+            box.graphic.canvasRenderer.SetAlpha(ShowKeys ? 1 : 0);
+            box.onValueChanged.AddListener(on => ShowKeys = on);
+        }
+
         public void ShowCamera() => cameraLabel.text = CameraName;
 
         void OnEnable()
@@ -51,6 +78,7 @@ namespace DeepSeaDive.UI
                     Changed?.Invoke();
                 });
             }
+            AddKeysToggle();
             fullscreen.SetIsOnWithoutNotify(Screen.fullScreen);
             fullscreen.onValueChanged.AddListener(on =>
             {

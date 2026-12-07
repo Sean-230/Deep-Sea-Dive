@@ -48,7 +48,7 @@ namespace DeepSeaDive.Game
         public bool RadarHintFirst => Current == Step.T17 && time < 6;
 
         float time, swimTime, startDistance, hintLeft;
-        bool bought, upgradeBought, radarSeen, cutHeard, mapSeen, boardSeen, sailing, bagHinted, dayTwoSaid;
+        bool upgradeBought, radarSeen, cutHeard, mapSeen, boardSeen, sailing, bagHinted, dayTwoSaid;
         readonly Queue<int> hints = new Queue<int>();
         readonly HashSet<int> given = new HashSet<int>();
 
@@ -68,7 +68,7 @@ namespace DeepSeaDive.Game
         {
             Current = Step.Off;
             Fragment = null;
-            MapChosen = FightDone = DayTwo = bought = upgradeBought = radarSeen = cutHeard = false;
+            MapChosen = FightDone = DayTwo = upgradeBought = radarSeen = cutHeard = false;
             mapSeen = boardSeen = sailing = bagHinted = dayTwoSaid = false;
             shark = null;
             prey = null;
@@ -78,8 +78,6 @@ namespace DeepSeaDive.Game
             hints.Clear();
             given.Clear();
         }
-
-        public void Bought() => bought = true;
 
         // T3 ends once the Oxygen Compressor is bought and its reveal shot is over (GameDirector.Filming).
         public void UpgradeBought() => upgradeBought = true;
@@ -206,7 +204,7 @@ namespace DeepSeaDive.Game
                     }
                     break;
                 case Step.T12: Say(UIStrings.RadioCargoQuota); break;
-                case Step.T13: Say(UIStrings.RadioHeadBack); break;
+                case Step.T13: Say(UIStrings.RadioHeadBack); game.OfferHeadBack(); break;
                 case Step.T14: Say(UIStrings.RadioSellJunk); break;
                 case Step.T15:
                     Say(UIStrings.RadioSell);
@@ -372,7 +370,7 @@ namespace DeepSeaDive.Game
             var ship = game.World.ferry.position;
             var offset = Fragment.transform.position - ship;
             offset.y = 0;
-            var target = ship + offset.normalized * Mathf.Min(20, Mathf.Max(0, offset.magnitude - 10));
+            var target = ship + offset.normalized * Mathf.Min(55, Mathf.Max(0, offset.magnitude - 10));
             target = game.Clamp(target, 12);
             target.y = ship.y;
             return target;
@@ -400,13 +398,16 @@ namespace DeepSeaDive.Game
             switch (Current)
             {
                 case Step.T1: if (time > 4.5f) Enter(Step.T2); break;
-                case Step.T2: if (bought && time > 3) Enter(Step.T3); break;     // the welcome can be read first
+                case Step.T2:
+                    if (!game.HasKit && ui.money < game.KitCost) ui.SetMoney(game.KitCost);     // spent elsewhere: never stuck
+                    if (game.HasKit && time > 7) Enter(Step.T3);     // the welcome can be read first
+                    break;
                 case Step.T3:
                     // Credits already spent in the Shop never leave the diver stuck here.
                     if (!upgradeBought && ui.money < 150) ui.SetMoney(150);
                     if (upgradeBought && !game.Filming) Enter(Step.T4); break;
                 case Step.T5: if (Sailed(dt)) Enter(Step.T6); break;
-                case Step.T6: if (game.rack.Count == 0 || time > 25) Enter(Step.T7); break;
+                case Step.T6: if (!game.rack.Any(i => i.id == "weapon_pisau")) Enter(Step.T7); break;     // the knife has to be taken
                 case Step.T7: if (boardSeen && ui.Current == UIScreenId.Hud) Enter(Step.T8); break;
                 case Step.T8:
                     if (player.Swimming) HintNow(Swim);
@@ -510,7 +511,6 @@ namespace DeepSeaDive.Game
                     break;
                 case Step.T6:
                     if (game.rack.Count > 0) At(into, PointId.GearRack, 1.7f, Interaction.ThingAhead * 0.8f);
-                    At(into, PointId.ChartTable, 1.7f, Interaction.ThingAhead);
                     break;
                 case Step.T7: At(into, PointId.ChartTable, 1.7f, Interaction.ThingAhead); break;
                 case Step.T8:

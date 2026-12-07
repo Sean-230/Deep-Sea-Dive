@@ -20,6 +20,9 @@ namespace DeepSeaDive.Game
         public bool Finale => finale >= 0;
         Vector3 heartCenter;
         Color murk;
+        public Enemy Boss { get; private set; }
+        const float BossScale = 2.5f;
+        Light finaleLight;
         float murkEnd, finale = -1;
 
         public static bool IsFragment(WorldItem item) => item.data.id == "map_ocean_fragment";
@@ -61,6 +64,8 @@ namespace DeepSeaDive.Game
             Beat();
             for (int i = Planted; i < UIManager.AllFragments; i++)
                 inventory.Stow(WorldItem.Make(data.Item("map_ocean_fragment"), World.transform, Point(PointId.CargoArea).position), false);
+            SummonBoss();
+            ui.ShowRadio(UIStrings.Voss, UIStrings.BossComes);
         }
 
         Transform[] Sockets() => Enumerable.Range(1, UIManager.AllFragments)
@@ -116,12 +121,49 @@ namespace DeepSeaDive.Game
             Beat();
             sound.Play("sfx_fragment_pasang");
             if (Planted < UIManager.AllFragments) { Guards(); return; }
+            BeginFinale();
+        }
+
+        // A giant shark guards the Heart: it comes for a diver who gets near and does not give up easily.
+        void SummonBoss()
+        {
+            var stats = Instantiate(data.Enemy("enemy_hiu"));     // a copy: the real shark keeps its numbers
+            stats.hp *= 5;
+            stats.radius *= BossScale;
+            stats.attackRange = Mathf.Max(stats.attackRange * 2, stats.radius + 1);
+            stats.detectRange = 22;
+            stats.giveUpRange = stats.leash = 60;
+            var at = heartCenter + (SafeCenter - heartCenter).normalized * 7 + Vector3.up * 2;
+            Boss = AddEnemy(stats, at, Quaternion.LookRotation(SafeCenter - at), BossScale);
+        }
+
+        // The shot at the Heart: from the diver's eyes out to where the whole Heart and the wave can be seen.
+        void FinaleCamera()
+        {
+            float k = Mathf.SmoothStep(0, 1, finale / 3);
+            var away = SafeCenter - heartCenter;
+            away.y = 0;
+            var end = heartCenter + Quaternion.Euler(0, finale * 6, 0) * away.normalized * 16 + Vector3.up * 6;
+            var eye = Vector3.Lerp(player.EyePosition, end, k);
+            view.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(heartCenter - eye));
+        }
+
+        void BeginFinale()
+        {
             finale = 0;
             murk = World.water.fogColor;
             murkEnd = World.water.fogEnd;
             vitals.hp = vitals.maxHp;
             foreach (var e in enemies) if (e) e.enabled = false;
             sound.Play("sfx_heart_hidup");
+            Boss = null;
+            ui.Radio.Hide();
+            ui.Hud.gameObject.SetActive(false);
+            MakeRings(World.transform);
+            finaleLight = new GameObject("FinaleLight").AddComponent<Light>();
+            finaleLight.transform.SetParent(World.transform, false);
+            finaleLight.transform.position = heartCenter + Vector3.up * 3;
+            finaleLight.color = Glow;
         }
 
         // The water clears and the creatures swim off, then the Restoration ending.
@@ -129,6 +171,11 @@ namespace DeepSeaDive.Game
         {
             finale += dt;
             float t = Mathf.Clamp01(finale / (FinaleSeconds - 2));
+            // Two heartbeats of light sweep out across the sea floor.
+            DrawRings(heartCenter + Vector3.down * 3, Mathf.Repeat(Mathf.Max(0, finale - 1.5f), 3) * (WaveReach / 3));
+            finaleLight.range = Mathf.Lerp(10, 80, t);
+            finaleLight.intensity = Mathf.Lerp(5, 120, t);
+            if (Random.value < dt * 12) Enemy.Burst(heartCenter + Random.insideUnitSphere * 12, 8, 0.25f, Glow, 1.5f);
             World.water.fogColor = Color.Lerp(murk, new Color(0.16f, 0.55f, 0.66f), t);
             World.water.fogEnd = Mathf.Lerp(murkEnd, murkEnd * 2.5f, t);
             foreach (var e in enemies)
@@ -142,6 +189,7 @@ namespace DeepSeaDive.Game
             if (finale < FinaleSeconds) return;
             Unload();
             sound.StopAll();
+            if (!Application.isBatchMode) { BeginMontage(); return; }
             sound.Music("mus_menang");
             ui.Show(UIScreenId.EndingRestoration);
         }

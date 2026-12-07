@@ -388,7 +388,7 @@ public static partial class GameVerify
         Check(game.fade.alpha < 0.01f, "the island has faded in");
         Check(!ui.Hud.diveOnly[0].activeInHierarchy && !ui.Hud.slots[0].gameObject.activeInHierarchy, "no HP, oxygen or slots on the island");
         Check(Cursor.lockState == CursorLockMode.Locked || Application.isBatchMode, "cursor locked while walking");
-        Check(game.Goal.Text == UIStrings.GoalTutorial, "goal line on the island (is '" + game.Goal.Text + "')");
+        Check(game.Goal.Text == UIStrings.GoalShop, "goal line on the island (is '" + game.Goal.Text + "')");
         yield return Shot("T01_island");
 
         // Look: mouse movement times sensitivity.
@@ -469,9 +469,14 @@ public static partial class GameVerify
         yield return Buy("Flare");
         Check(ui.money == 300 && heard.Contains("sfx_beli") && game.rack.Count == 3, "bought knife, tank and flare (money " + ui.money + ")");
         yield return Shot("T02_shop_bought");
+        Check(game.PointerTarget, "an arrow marks what to buy next");
+        yield return Buy("Basic Diving Gear");
+        yield return Buy("Swift Fins");
         Check(game.tutorial.Current == Step.T2, "T2 waits until the Shop closes");
         yield return Button("Close");
         yield return AtStep(Step.T3, 3);
+        // The swim and oxygen numbers below are measured without the fins T2 now makes the diver buy.
+        game.fins = game.basicGear = false;
         Check(Radio(Voss(UIStrings.RadioUpgradeBuy)), "T3 Voss line");
         yield return Wait(3);
         Check(heard.Contains("sfx_beli") && game.sound.Looping("sfx_radio_bicara"), "T3 sfx_beli and sfx_radio_bicara");
@@ -548,7 +553,7 @@ public static partial class GameVerify
         Check(game.sound.AmbienceName == "amb_teluk_atas" && game.sound.MusicName == "mus_teluk" && game.sound.Looping("sfx_radio_bicara"),
             "T6 Plastic Cove surface sound and song, sfx_radio_bicara");
         Check(ui.Hud.message.Value == "[W][A][S][D] to move. Take your gear from the rack.", "move hint (is '" + ui.Hud.message.Value + "')");
-        Check(game.markers.arrows.Count(a => a.gameObject.activeSelf) == 2, "rack and chart table are marked");
+        Check(game.markers.arrows.Count(a => a.gameObject.activeSelf) == 1, "the gear rack is marked");
         Check(ui.Hud.diveOnly[0].activeInHierarchy && ui.Hud.slots[0].gameObject.activeInHierarchy, "dive HUD shown");
         Check(Loose().Count(i => i.data.junk) >= 10 && game.enemy && !game.tutorial.Fragment, "junk and one puffer are in; no Fragment yet");
         yield return Seconds(1.5f);
@@ -777,7 +782,7 @@ public static partial class GameVerify
         yield return Shot("T14_sell");
         yield return Press(Key.Escape);
         yield return AtStep(Step.T15, 3);
-        Check(game.Goal.Text == UIStrings.GoalRun.Replace("{sold}", ui.sold.ToString()).Replace("{quota}", ui.quota.ToString()), "goal line with the numbers (is '" + game.Goal.Text + "')");
+        Check(game.Goal.Text == UIStrings.GoalPickMap, "goal line with the numbers (is '" + game.Goal.Text + "')");
 
         // T15: day two. The radio asks for a site; the Map terminal, then the ferry.
         Check(radios.Contains(Voss(UIStrings.RadioSell)), "T15 Voss line about the quota");
@@ -822,7 +827,7 @@ public static partial class GameVerify
         var left = game.tutorial.SteerTarget - ship.position;
         Check(Flat(ship.position, game.tutorial.SteerTarget) < 8.5f, $"the ferry is brought close to the signal ({left.magnitude:0.0} m short)");
         yield return AtStep(Step.T17, 4);
-        Check(!game.Steering && game.Goal.Text == UIStrings.GoalSignal, "leaving the helm: goal line to find the signal (is '" + game.Goal.Text + "')");
+        Check(!game.Steering && game.Goal.Text == UIStrings.GoalFragment, "leaving the helm: goal line to find the signal (is '" + game.Goal.Text + "')");
 
         // T17: the radar (M) shows the signal; the arm raises, then lowers.
         Hold(Key.M);
@@ -1023,7 +1028,7 @@ public static partial class GameVerify
         game.player.Place(Point(PointId.TerminalShop).position, Point(PointId.TerminalShop).eulerAngles.y);
         yield return Wait(3);
         yield return Press(Key.E);
-        foreach (var item in purchases) yield return Buy(item);
+        foreach (var item in purchases.Union(new[] { "Dive Knife", "Basic Diving Gear", "Swift Fins" })) yield return Buy(item);
         yield return Press(Key.Escape);
         yield return AtStep(Step.T3, 8);
         game.player.Place(Point(PointId.TerminalUpgrade).position, Point(PointId.TerminalUpgrade).eulerAngles.y);

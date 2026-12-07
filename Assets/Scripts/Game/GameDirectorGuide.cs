@@ -70,15 +70,7 @@ namespace DeepSeaDive.Game
 
         string GoalText()
         {
-            if (CurrentMode == Mode.Tutorial)
-            {
-                // steps of the 21-step Tutorial (GDD 15.9 v2)
-                int step = (int)tutorial.Current;
-                if (tutorial.Current == TutorialSystem.Step.T3) return UIStrings.GoalUpgrade;
-                if (step <= 13) return UIStrings.GoalTutorial;
-                if (step < 16) return RunGoal();
-                return UIStrings.GoalSignal;
-            }
+            if (CurrentMode == Mode.Tutorial) return TutorialGoal();
             if (Mission) return UIStrings.GoalHeart.Replace("{n}", Planted.ToString());
             if (ui.quotaDue) return UIStrings.GoalSubmit;
             return Fragments >= UIManager.AllFragments && !Diving ? UIStrings.GoalMission : RunGoal();

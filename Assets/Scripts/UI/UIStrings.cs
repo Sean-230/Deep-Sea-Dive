@@ -113,7 +113,7 @@ namespace DeepSeaDive.UI
             HintBag = "Heavier trash fills your bag faster and slows you down.",
             RadioHeadBack = "That will do for today. Head back from the chart table.",
             RadioSell = "Each credit sold counts toward the quota. Miss it after day three and the station explodes.",
-            FollowArrow = "Follow the arrow to continue", HeadingHome = "Heading back to the island...", QuotaProgress = "Cargo worth {cargo} credits. Quota: {have} / {quota}", RadioSellJunk = "Head Back and sell junk at the Sell terminal.", RadioDayTwo = "Day two. Pick a site and set sail.", RadioHelm = "Take the helm and steer toward the signal.";
+            FollowArrow = "Follow the arrow to continue", HeadingHome = "Heading back to the island...", QuotaProgress = "Cargo worth {cargo} credits. Quota: {have} / {quota}", RadioSellJunk = "Head Back and sell junk at the Sell terminal.", RadioDayTwo = "Day two. Pick a site and set sail.", RadioHelm = "Take the helm and press E. W and S set the speed, A and D steer. Follow the arrow to the signal, then press M to see the sea map.";
         public const string HintDeath = "You lost what you were carrying. Two minutes of the day are gone.",
             HintStoreBag = "Empty your bag in the ferry cargo area with [G].", HintUnlock = "You can buy {map} at Map & Progress.",
             RadioSubmit = "Day three is over. Submit the quota to sell all trash on the ferry.";
@@ -175,6 +175,17 @@ namespace DeepSeaDive.UI
             "Old engines can hold leftover fuel and oil that pollute the water.",
             "Things lost in the deep sea are very hard to find, and so is trash."
         };
+
+        public const string Keys = "[W A S D] Move\n[Shift] Run / swim fast\n[Space] [Ctrl] Swim up / down\n[E] Interact\n[G] Drop all trash\n[1-4] [Scroll] Pick a slot\n[Left Click] Use item\n[M] Radar / map\n[F] Flashlight\n[Esc] Pause";
+        public const string BossComes = "Something huge guards the Heart. Get past it and place the shards!", Cleaned = "{map} is clean again.";
+        public const string HeadBackOffer = "Trash stored. Head back to the island, or keep collecting?";
+        public const string GoalPickMap = "Goal: pick Plastic Cove at Map & Progress", GoalBoard = "Goal: board the ferry", GoalSail = "Goal: sail to Plastic Cove",
+            GoalKnife = "Goal: take your Dive Knife from the gear rack [E]", GoalChart = "Goal: open the chart table, then close it", GoalDive = "Goal: dive into the water",
+            GoalPickUp = "Goal: pick up trash {n}/2 [E]", GoalContainer = "Goal: open the container (hold [E])", GoalCreature = "Goal: strike the creature or swim away",
+            GoalStore = "Goal: store trash in the ferry cargo area [G]", GoalHeadBack = "Goal: head back at the chart table when ready", GoalHome = "Goal: return to the island",
+            GoalSell = "Goal: sell your trash at the Sell terminal", GoalHelm = "Goal: take the helm [E]", GoalSteer = "Goal: steer to the arrow", GoalFragment = "Goal: dive and take the glowing signal";
+        public const string HeadBackLater = "To leave later, use the chart table (the map) on the ferry.", ShowKeys = "Key list";
+        public const string GoalShop = "Goal: buy the Dive Knife, Diving Gear and Fins at the Shop";
 
         public static readonly string[] Maps = { "Plastic Cove", "Dead Reef", "Ship Graveyard", "Waste Trench" };
 

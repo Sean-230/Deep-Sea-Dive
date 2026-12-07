@@ -256,9 +256,10 @@ namespace DeepSeaDive.Game
             }
         }
 
-        Enemy AddEnemy(EnemyData stats, Vector3 at, Quaternion facing)
+        Enemy AddEnemy(EnemyData stats, Vector3 at, Quaternion facing, float scale = 1)
         {
             var fish = Instantiate(stats.prefab, at, facing, World.transform).AddComponent<Enemy>();
+            fish.transform.localScale *= scale;
             fish.Init(this, stats);
             enemies.Add(fish);
             return fish;

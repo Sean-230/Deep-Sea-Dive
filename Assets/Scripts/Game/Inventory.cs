@@ -131,9 +131,18 @@ namespace DeepSeaDive.Game
                 game.sound.Play("sfx_simpan");
                 Show();
                 game.ShowQuota(added);
+                game.OfferHeadBack();
                 return;
             }
-            var item = Held ? Held : bag.LastOrDefault();
+            // Carried trash all goes at once; a tool is dropped only when there is no trash.
+            var trash = Carried.Where(i => i.data.junk).ToList();
+            foreach (var junk in trash) DropOne(junk);
+            if (trash.Count == 0) DropOne(Held ? Held : bag.LastOrDefault());
+        }
+
+        void DropOne(WorldItem item)
+        {
+            var player = game.player;
             if (!item) return;
             if (!item.data.prefab)      // nothing to show in the world: back to the ferry rack
             {

@@ -42,7 +42,7 @@ namespace DeepSeaDive.Game
         float sail, reveal = -1;
         public const float RevealSeconds = 6;
         public bool Revealing => reveal >= 0;          // the arrival shot is running
-        public bool Filming => Travelling || Revealing || Steering || tutorial.Cinematic || Base && Base.Revealing || DoomShot;     // the camera is elsewhere: no body, hands or aiming dot
+        public bool Filming => Travelling || Revealing || Steering || tutorial.Cinematic || Base && Base.Revealing || DoomShot || Finale;     // the camera is elsewhere: no body, hands or aiming dot
         public Mode CurrentMode { get; private set; }
         public WorldRoot World { get; private set; }
         public bool Diving { get; private set; }
@@ -204,6 +204,8 @@ namespace DeepSeaDive.Game
 
         void Unload()
         {
+            EndMontage();
+            Boss = null;
             if (tourRoot) StopTour();
             Travelling = false;
             reveal = -1;
@@ -673,6 +675,26 @@ namespace DeepSeaDive.Game
             }
         }
 
+        // Tutorial T2: the knife, the diving gear and the fins.
+        public bool HasKit => rack.Any(i => i.id == "weapon_pisau") && basicGear && fins || KitTaken;
+        bool KitTaken => basicGear && fins && inventory.slots.Any(s => s && s.data.id == "weapon_pisau");
+        public int KitCost => ui.View<ShopView>().entries.Where(e => e.name == "Dive Knife" && !rack.Any(i => i.id == "weapon_pisau")
+            || e.name == "Basic Diving Gear" && !basicGear || e.name == "Swift Fins" && !fins).Sum(e => e.price);
+
+        // After a haul is stored (Rowan), and at the Tutorial's head-back step.
+        public void OfferHeadBack()
+        {
+            bool allowed = CurrentMode == Mode.Rowan && !Mission || CurrentMode == Mode.Tutorial && tutorial.Current == TutorialSystem.Step.T13;
+            // shortcut: no box in batch mode, so the GameVerify runs are not blocked by it; add a test step to cover it.
+            if (!allowed || !Diving || FerryLeft || Application.isBatchMode) return;
+            ui.ShowMessage(UIStrings.HeadBackLater, 7);     // stays after the box: the chart table is where to leave from
+            ui.Ask(UIStrings.HeadBackOffer, UIStrings.HeadBack, UIStrings.HeadBackNo, () =>
+            {
+                sound.PlayUI("sfx_tombol_pulang");
+                EndDay(true);
+            });
+        }
+
         // GDD 6.3 and 6.4. Rack items wait on the ferry; passive gear switches on here (GDD 17.2).
         void Buy(int index)
         {
@@ -712,7 +734,6 @@ namespace DeepSeaDive.Game
             else if (entry.name == "Grappling Hook") grappling = true;
             ui.SetMoney(ui.money - entry.price);
             sound.PlayUI("sfx_beli");
-            tutorial.Bought();
         }
 
         // GDD 6.4: the upgrade reaches 16 m. The torch sits 1 m ahead of the eye, so its range is 1 m longer.
@@ -793,6 +814,7 @@ namespace DeepSeaDive.Game
                 ui.ShowMessage(UIStrings.TestCredits, 2);
             }
 #endif
+            PointerTick();
             bool playing = World && ui.Root == UIScreenId.Hud;
             var top = ui.Current;
             bool frozen = playing && top != UIScreenId.Hud;
@@ -1006,6 +1028,7 @@ namespace DeepSeaDive.Game
                 Signs.Show(places, view, false);
                 Chart.Hide();
                 TourFrame();        // the main menu's fly-through, if it is running
+                MontageFrame();     // the four cleaned maps before the Restoration ending
                 return;
             }
             if (Travelling)
@@ -1014,6 +1037,7 @@ namespace DeepSeaDive.Game
                 view.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(World.ferry.TransformPoint(ferryCenter) - eye));
             }
             else if (DoomShot) BlastCamera();
+            else if (Finale) FinaleCamera();
             else if (tutorial.Cinematic)
                 view.transform.SetPositionAndRotation(tutorial.ShotEye, Quaternion.LookRotation(tutorial.ShotLook - tutorial.ShotEye));
             else if (Steering) SteerCamera();

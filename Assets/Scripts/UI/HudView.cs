@@ -82,7 +82,18 @@ namespace DeepSeaDive.UI
             alertText = Label("ReturnAlert", -170, 54, Red, TextAlignmentOptions.Center, new Vector2(0.5f, 1), 0);
             alertText.rectTransform.sizeDelta = new Vector2(900, 80);
             BuildCombat();
+            BuildKeys();
             clockPanel.SetActive(false);
+        }
+
+        // The controls, bottom left, on the island and at sea (outside clockPanel, which is dive only).
+        TMP_Text keys;
+        void BuildKeys()
+        {
+            keys = Label("Keys", 130, 22, new Color(1, 1, 1, 0.85f), TextAlignmentOptions.BottomLeft, Vector2.zero, 24);
+            keys.transform.SetParent(transform, false);
+            keys.rectTransform.sizeDelta = new Vector2(420, 330);
+            keys.text = UIStrings.Keys;
         }
 
         // One real second is one in-game minute: 12:00 PM at the start of an expedition, 7:00 PM when the ship leaves.
@@ -312,6 +323,7 @@ namespace DeepSeaDive.UI
 
         void Update()
         {
+            if (keys) keys.enabled = SettingsView.ShowKeys;
             float now = Time.unscaledTime;
             CombatTick(now);
             var c = oxygenFill.color;
