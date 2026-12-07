@@ -89,6 +89,8 @@ public static partial class GameVerify
                     : SessionState.GetBool(Flag + ".combat", false) ? CombatChecks() : Checks());
             }
             Observe();
+            // The day is 7 minutes of game time and a long check can outlast it: keep the evening (the attack) away unless a check owns the clock.
+            if (keepClock && game && game.CurrentMode == Mode.Rowan && game.Diving && !game.Mission && game.Clock < 90) game.Clock = 300;
             if (work.Count == 0) return;
             var step = work.Peek();
             if (!step.MoveNext()) work.Pop();
@@ -101,6 +103,8 @@ public static partial class GameVerify
             Finish();
         }
     }
+
+    static bool keepClock = true;       // false in the checks that test the end of the day
 
     static void Finish()
     {
@@ -655,9 +659,9 @@ public static partial class GameVerify
         var tire = Nearest(i => i.data.id == "junk_ban");
         yield return SwimTo(tire);
         yield return PickUp(tire);
-        Check(inv.bag.Contains(tire) && !inv.twoHanded && inv.Load == tire.data.weight, $"junk goes into the bag (load {inv.Load})");
+        Check(inv.bag.Contains(tire) && !inv.twoHanded && inv.Load == 1, $"junk goes into the bag (load {inv.Load})");
         Check(messages.Contains("Press [E] to pick it up."), "the junk hint shows near a piece in the water");
-        Check(ui.Hud.itemStatusText.text == $"Bag {inv.Load}/20", "bag shown on the HUD: " + ui.Hud.itemStatusText.text);
+        Check(ui.Hud.itemStatusText.text == $"Bag {inv.Load}/{game.BagCapacity}", "bag shown on the HUD: " + ui.Hud.itemStatusText.text);
         yield return Seconds(0.8f);
         game.player.pitch = 10;
         yield return Wait(2);
@@ -895,15 +899,16 @@ public static partial class GameVerify
         yield return AtStep(Step.T19, 6);
         Check(Radio(Voss("Diver, get out of there!")), "T19 Voss line");
         Check(game.sound.MusicName == "mus_kejar" && game.sound.Looping("sfx_ikan_kroyok") && game.tutorial.Dying, "T19 mus_kejar, sfx_ikan_kroyok and no control");
+        Check(game.tutorial.Cinematic && game.Filming && game.swarm.Count >= 15, $"T19 is third person with a thick swarm ({game.swarm.Count} fish)");
         var deathStart = game.player.transform.position;
         float dying = Time.time;
         Hold(Key.W, Key.D);                 // trying to walk back to the ferry
         yield return Seconds(0.3f);
         yield return Shot("T19_dying");
-        yield return AtStep(Step.T20, 3);
-        Check(game.tutorial.Cinematic, "T20: the shark is filmed from the side");
+        yield return AtStep(Step.T20, 6);
+        Check(game.tutorial.Cinematic, "T20: the death is filmed from outside, third person");
         yield return Shot("T20_shark_approach");
-        yield return Until(() => game.vitals.hp == 0, "the shark bites", 6);     // the bite lands about 3 s into the shot
+        yield return Until(() => game.vitals.hp == 0, "the shark bites", 6);     // the bite lands 2 s into T20
         Hold();
         float moved = Vector3.Distance(game.player.transform.position, deathStart);
         Check(moved < 1, $"the diver cannot walk more than 1 m during the death ({moved:F2} m)");

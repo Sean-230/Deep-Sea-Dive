@@ -179,7 +179,7 @@ namespace DeepSeaDive.Game
                 ui.ShowRadio(UIStrings.Voss, UIStrings.QuotaMet);
                 return;
             }
-            // Shutdown protocol: five seconds of alarm, then the station goes up (GDD 15.9 S10).
+            // Shutdown protocol: the alarm, a camera lift-off and the island going up (GDD 15.9 S10, GameDirectorBlast).
             doom = 0;
             sound.Music(null);
             sound.Play("sfx_alarm");
@@ -378,23 +378,6 @@ namespace DeepSeaDive.Game
             if (before >= StoryVoss || story < StoryVoss) return;
             ui.ShowRadio(UIStrings.Rowan, UIStrings.RowanFirst, StoryRowan);
             story = -1;
-        }
-
-        void Shutdown(float dt)
-        {
-            float before = doom;
-            doom += dt;
-            if (before < 5 && doom >= 5)
-            {
-                sound.Play("sfx_ledakan");
-                fadeImage.color = Color.white;
-                black = 1.5f;
-            }
-            if (doom < 6.5f) return;
-            doom = -1;
-            Unload();
-            sound.StopAll();
-            ui.Show(UIScreenId.GameOver);
         }
 
         // GDD 17.3: everything carried is lost, back on deck with full HP, two minutes gone.

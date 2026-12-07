@@ -138,8 +138,8 @@ public static partial class GameVerify
         Check(InSea() == 1, "one piece left in the sea");
         yield return Button(UIStrings.HeadBack);
         Check(ui.Current == UIScreenId.Confirm && ui.View<ConfirmView>().message.text == UIStrings.HeadBackAskOne, "one piece: the box says 1 piece");
-        ui.Do(UIAction.ConfirmYes);
-        yield return Wait(2);
+        yield return AnswerHeadBack();      // the ferry shot plays first
+        yield return Until(() => ui.Current == UIScreenId.DaySummary, "the day summary after the ferry shot", 40);
         Check(ui.Current == UIScreenId.DaySummary && !game.Diving && heard.Contains("sfx_tombol_pulang"), "Head Back ends the day");
         yield return Button("Continue");
         yield return Seconds(2);
@@ -156,6 +156,9 @@ public static partial class GameVerify
         yield return Wait(3);
         Check(InSea() == 0, "no trash left in the sea");
         yield return Button(UIStrings.HeadBack);
+        Check(ui.Current != UIScreenId.Confirm, "with no trash in the sea, Head Back asks nothing");
+        yield return AnswerHeadBack();
+        yield return Until(() => ui.Current == UIScreenId.DaySummary, "the day summary after the ferry shot", 40);
         Check(ui.Current == UIScreenId.DaySummary && !game.Diving, "with no trash in the sea, Head Back ends the day without a question");
         yield return Button("Continue");
         yield return Seconds(2);

@@ -78,7 +78,7 @@ public static partial class GameVerify
         int loose = JunkInWorld(0), boxed = game.Containers.Sum(b => b.contents.Count);
         Check(game.Containers.Count >= 3 && game.Containers.Count <= 5 && boxed >= game.Containers.Count && boxed <= 9 && loose + boxed == 19,
             $"{game.Containers.Count} containers hold {boxed} pieces, {loose} lie loose (19 in all, at most 9 inside)");
-        Check(game.Enemies.Count == 9 && Mathf.Approximately(game.Clock, GameDirector.DaySeconds) == false && game.Clock > 890,
+        Check(game.Enemies.Count == 9 && Mathf.Approximately(game.Clock, GameDirector.DaySeconds) == false && game.Clock > GameDirector.DaySeconds - 30,
             $"9 creatures (GDD 17.4), the day clock runs ({game.Enemies.Count}, {game.Clock:0})");
         yield return Shot("cycle_arrive");
         yield return Stand(PointId.GearRack);
@@ -139,14 +139,16 @@ public static partial class GameVerify
         game.player.Place(dive.position + dive.forward * 3 + Vector3.down * 2, dive.eulerAngles.y);
         yield return Seconds(1);
         Mark();
-        game.Clock = 121;
+        keepClock = false;
+        game.Clock = 61;
         yield return Seconds(1.5f);
-        Check(messages.Contains(UIStrings.TwoMinutes) && heard.Contains("sfx_feri_peringatan"), "two-minute warning");
+        Check(messages.Contains(UIStrings.ReturnToShip) && heard.Contains("sfx_feri_peringatan"), "6 PM warning: return to the ship");
         game.Clock = 31;
         yield return Seconds(1.5f);
         Check(messages.Contains(UIStrings.ThirtySeconds), "thirty-second warning");
         game.Clock = 0.5f;
-        yield return Until(() => ui.Current == UIScreenId.DaySummary, "time up", 3);
+        // 7 PM: the giant fish hits the ship, then the island and the Day Summary.
+        yield return Until(() => ui.Current == UIScreenId.DaySummary, "time up: the attack, washed ashore, the Day Summary", 40);
         Check(ui.View<SummaryView>().lost.childCount == 1 && ui.View<SummaryView>().brought.childCount == 0 && game.hold.Count == 0, "the junk in hand is lost");
         yield return Button("Continue");
         yield return Seconds(1);
@@ -157,12 +159,13 @@ public static partial class GameVerify
         float hpMax = game.vitals.maxHp;
         game.vitals.Hit(500);
         yield return Seconds(1);
-        Check(game.player.transform.position.y > 0 && game.vitals.hp == hpMax && !game.inventory.Carried.Any() && game.Clock < GameDirector.DaySeconds - 115
-            && messages.Contains(UIStrings.Died), $"died: back on deck, hands empty, two minutes gone ({game.Clock:0})");
+        Check(game.player.transform.position.y > 0 && game.vitals.hp == hpMax && !game.inventory.Carried.Any() && game.Clock < GameDirector.DaySeconds - GameDirector.DeathCost + 5
+            && messages.Contains(UIStrings.Died), $"died: back on deck, hands empty, a minute gone ({game.Clock:0})");
         yield return Seconds(1);       // past the moment of immunity after a hit
-        game.Clock = 100;
+        game.Clock = 50;
         game.vitals.Hit(500);
-        yield return Until(() => ui.Current == UIScreenId.DaySummary, "dying with under two minutes left ends the day", 4);
+        yield return Until(() => ui.Current == UIScreenId.DaySummary, "dying with under a minute left ends the day", 4);
+        keepClock = true;
         Check(ui.View<SummaryView>().lost.childCount == 1, "the junk lost in the first death is listed");
         yield return Button("Continue");
         yield return Seconds(1);
@@ -179,10 +182,10 @@ public static partial class GameVerify
         yield return Seconds(2);
         Check(heard.Contains("sfx_alarm") && game.Doom > 0, "the alarm sounds");
         yield return Shot("cycle_alarm");
-        yield return Until(() => heard.Contains("sfx_ledakan"), "the station explodes", 5);
+        yield return Until(() => heard.Contains("sfx_ledakan"), "the station explodes", 7);
         yield return Wait(4);
         yield return Shot("cycle_explosion");
-        yield return Until(() => ui.Current == UIScreenId.GameOver, "Game Over", 4);
+        yield return Until(() => ui.Current == UIScreenId.GameOver, "Game Over", 8);
         Check(!game.World, "nothing left of the world");
         yield return Wait(3);
         yield return Shot("cycle_gameover");

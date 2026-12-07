@@ -67,9 +67,12 @@ namespace DeepSeaDive.Game
             return true;
         }
 
-        void Add()
+        // A thick cloud at once, close to the diver (the Tutorial's death shot).
+        public void Burst(int count) { for (int i = 0; i < count; i++) Add(2.5f, 5); }
+
+        void Add(float near = 6, float far = 10)
         {
-            var from = game.player.Chest + Quaternion.Euler(Random.Range(-25f, 35f), Random.Range(0f, 360f), 0) * Vector3.forward * Random.Range(6f, 10f);
+            var from = game.player.Chest + Quaternion.Euler(Random.Range(-25f, 35f), Random.Range(0f, 360f), 0) * Vector3.forward * Random.Range(near, far);
             // The Tutorial's swarm is a mix: every second fish is another creature of the sea (the small ones that swim).
             var kinds = Small || fish.Count % 2 == 0 ? null : System.Array.FindAll(game.data.enemies, e => e.prefab && !e.floor && e.radius <= 1);
             var kind = kinds != null && kinds.Length > 0 ? kinds[Random.Range(0, kinds.Length)] : null;
@@ -106,7 +109,7 @@ namespace DeepSeaDive.Game
                 // Each fish circles on its own ring and darts in to bite.
                 float a = Time.time * (1.2f + i % 5 * 0.25f) + i * 2.4f, ring = 0.7f + 1.3f * Mathf.Abs(Mathf.Sin(a * 0.7f));
                 var goal = center + new Vector3(Mathf.Cos(a) * ring, Mathf.Sin(a * 1.7f + i) * 0.6f, Mathf.Sin(a) * ring);
-                if (i % 3 == 0)     // some stay in front of the mask, so the swarm is seen wherever the diver looks
+                if (i % 3 == 0 && !game.tutorial.Cinematic)     // some stay in front of the mask, so the swarm is seen wherever the diver looks
                 {
                     var view = game.view.transform;
                     goal = view.position + view.forward * (1.3f + 0.4f * Mathf.Sin(a * 0.9f)) + view.right * (Mathf.Cos(a) * 0.9f)

@@ -13,17 +13,17 @@ public static partial class GameVerify
     {
         var inv = game.inventory;
         Note("the bag");
-        Check(game.BagCapacity == 20, "the bag holds 20");
+        Check(game.BagCapacity == GameDirector.StartBag, "the bag starts at " + GameDirector.StartBag + " pieces");
         game.netBag = true;
         var sturdy = ui.View<UpgradeView>().entries.First(e => e.name == UIStrings.SturdyBag2);
         sturdy.owned = true;
-        Check(game.BagCapacity == 40, "Net Bag and Sturdy Bag 2 make it 40: " + game.BagCapacity);
+        Check(game.BagCapacity == GameDirector.StartBag + 2 + 2, "Net Bag and Sturdy Bag 2 add 4 pieces: " + game.BagCapacity);
         game.netBag = sturdy.owned = false;
-        var anchors = Enumerable.Range(0, 5).Select(_ => WorldItem.Make(game.data.Item("junk_jangkar"), game.World.transform, game.SafeCenter)).ToList();
+        var anchors = Enumerable.Range(0, GameDirector.StartBag + 1).Select(_ => WorldItem.Make(game.data.Item("junk_jangkar"), game.World.transform, game.SafeCenter)).ToList();
         Mark();
         int taken = anchors.Count(a => inv.PickUp(a));
         yield return Wait(2);
-        Check(taken == 4 && inv.Load == 20 && messages.Contains(UIStrings.BagFull), $"four anchors of 5 fill it; the fifth is refused ({taken}, load {inv.Load})");
+        Check(taken == GameDirector.StartBag && inv.Load == GameDirector.StartBag && messages.Contains(UIStrings.BagFull), $"five pieces fill the bag; the sixth is refused ({taken}, load {inv.Load})");
         Check(Mathf.Abs(inv.SpeedFactor - 0.75f) < 0.01f, "a full bag swims at 75%: " + inv.SpeedFactor);
         foreach (var a in anchors) if (a) inv.Consume(a);
         Check(inv.Load == 0 && Mathf.Approximately(inv.SpeedFactor, 1), "empty again");

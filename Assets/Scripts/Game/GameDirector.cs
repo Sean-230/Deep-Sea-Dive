@@ -42,7 +42,7 @@ namespace DeepSeaDive.Game
         float sail, reveal = -1;
         public const float RevealSeconds = 6;
         public bool Revealing => reveal >= 0;          // the arrival shot is running
-        public bool Filming => Travelling || Revealing || Steering || tutorial.Cinematic || Base && Base.Revealing || home == 4;     // the camera is elsewhere: no body, hands or aiming dot
+        public bool Filming => Travelling || Revealing || Steering || tutorial.Cinematic || Base && Base.Revealing || home == 4 || DoomShot;     // the camera is elsewhere: no body, hands or aiming dot
         public Mode CurrentMode { get; private set; }
         public WorldRoot World { get; private set; }
         public bool Diving { get; private set; }
@@ -99,6 +99,7 @@ namespace DeepSeaDive.Game
             foreach (var button in ui.GetComponentsInChildren<Button>(true))
                 button.onClick.AddListener(() => sound.PlayUI("sfx_ui_klik"));
             sound.Music("mus_menu");
+            if (!Application.isBatchMode) BootSplash.Create(ui.Radio.text.font, UIStrings.Title);     // bubbles and the title; the menu tour runs behind it
         }
 
         void OnDestroy()
@@ -482,7 +483,7 @@ namespace DeepSeaDive.Game
             Travel((sail += dt) / data.travelSeconds);
             if (sail < data.travelSeconds) return;
             EndSailOff();
-            Load(data.mapSites[Mathf.Min(Visit, data.mapSites.Length - 1)], true, PointId.FerrySpawn);
+            Load(data.mapSites[Mathf.Clamp(Visit, 0, data.mapSites.Length - 1)], true, PointId.FerrySpawn);
             Expedition();
             ui.ShowMessage("", 0);
             Greet();
@@ -781,8 +782,9 @@ namespace DeepSeaDive.Game
             sound.Loop("sfx_radio_bicara", !frozen && ui.Radio.Playing && ui.Radio.text.text.Contains(UIStrings.Voss + ":"));
 
             float travelOut = Travelling ? (arriving ? 1 - Mathf.InverseLerp(0, 0.12f, travelled) : Mathf.InverseLerp(0.88f, 1, travelled)) : 0;
-            fade.alpha = Mathf.Max(Mathf.Clamp01(black), vitals.Darkness, tutorial.DeathFade, travelOut);
+            fade.alpha = Mathf.Max(Mathf.Clamp01(black), vitals.Darkness, tutorial.DeathFade, travelOut, BlastFade);
             if (tutorial.Dying) fadeImage.color = new Color(0.3f, 0, 0);     // the diver goes under in red, then black
+            if (doom >= 0) fadeImage.color = BlastColor;
         }
 
         void Hud(bool control)
@@ -926,6 +928,7 @@ namespace DeepSeaDive.Game
                 view.transform.rotation = Quaternion.LookRotation(World.ferry.position + ferryCenter - travelEye);
             }
             else if (home == 4) view.transform.SetPositionAndRotation(ShoreEye, ShoreLook);
+            else if (DoomShot) BlastCamera();
             else if (tutorial.Cinematic)
                 view.transform.SetPositionAndRotation(tutorial.ShotEye, Quaternion.LookRotation(tutorial.ShotLook - tutorial.ShotEye));
             else if (Steering) SteerCamera();
@@ -937,11 +940,11 @@ namespace DeepSeaDive.Game
             }
             else
             {
-                var shake = (swarm.Active && !tutorial.Dead || tutorial.Dying || doom > 0) && Time.deltaTime > 0 ? Random.insideUnitSphere * (doom > 4 ? 0.09f : 0.035f) : Vector3.zero;
+                var shake = (swarm.Active && !tutorial.Dead || tutorial.Dying || doom > 0) && Time.deltaTime > 0 ? Random.insideUnitSphere * (doom > 1 ? 0.07f : 0.035f) : Vector3.zero;
                 var bob = hands.Sway;     // the head dips with every footstep and leans from side to side
                 var step = Quaternion.Euler(0, player.yaw, 0) * new Vector3(bob.x * 0.015f, -bob.y * 0.035f, 0);
                 view.transform.SetPositionAndRotation(player.EyePosition + shake + vitals.PosShake + step + Vector3.up * (0.03f * player.SwimSway.y),
-                    Quaternion.Euler(player.pitch, player.yaw, player.Roll + tutorial.DeathRoll + vitals.RollShake));
+                    Quaternion.Euler(player.pitch, player.yaw, player.Roll + vitals.RollShake));
                 // Swimming fast (Shift or the scooter) widens the view by 5 degrees, eased over 0.3 s.
                 if (fovBase == 0) fovBase = view.fieldOfView;
                 float wide = player.Swimming && (player.Fast || player.Scooting) ? 5 : 0;
@@ -959,7 +962,7 @@ namespace DeepSeaDive.Game
             RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogColor = a.fogColor * tint;
             RenderSettings.fogStartDistance = a.fogStart;
-            RenderSettings.fogEndDistance = a.fogEnd;
+            RenderSettings.fogEndDistance = a.fogEnd * (tutorial.Cinematic ? 2.5f : 1);     // the shark has to be seen in the death shot
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight = a.ambient * tint;
             view.backgroundColor = a.background * tint;

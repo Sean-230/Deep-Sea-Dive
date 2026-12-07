@@ -123,8 +123,9 @@ public static class UIVerify
         var buttons = ui.GetComponentsInChildren<Button>(true);
         var bare = buttons.Where(b => !b.TryGetComponent(out UIButtonAction a) || a.action == UIAction.None).Select(b => b.name).ToList();
         Check(bare.Count == 0, $"all {buttons.Length} buttons have a UIButtonAction with an action" + string.Join(",", bare));
-        Check(ui.GetComponentsInChildren<UIScreen>(true).Select(s => s.id).Distinct().Count() == Enum.GetValues(typeof(UIScreenId)).Length,
-            "every UIScreenId has a screen");
+        // The ship storage screen is built when the ferry loads (ShipStorage), so the scene has every other one.
+        Check(ui.GetComponentsInChildren<UIScreen>(true).Select(s => s.id).Distinct().Count() == Enum.GetValues(typeof(UIScreenId)).Length - 1,
+            "every UIScreenId but the runtime Storage has a screen");
 
         yield return Reachability(false);
         yield return Reachability(true);
@@ -262,7 +263,7 @@ public static class UIVerify
             }
         }
         var reached = new HashSet<UIScreenId>(paths.Keys.Select(k => k.top));
-        var missing = Enum.GetValues(typeof(UIScreenId)).Cast<UIScreenId>().Where(id => !reached.Contains(id)).ToList();
+        var missing = Enum.GetValues(typeof(UIScreenId)).Cast<UIScreenId>().Where(id => id != UIScreenId.Storage && !reached.Contains(id)).ToList();      // Storage is built at runtime, in the game checks
         if (withPreview)
             Check(missing.Count == 0, $"with the preview list: {reached.Count} screens reachable from the main menu; missing: {string.Join(", ", missing)}");
         else
