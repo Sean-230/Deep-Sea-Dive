@@ -24,10 +24,17 @@ namespace DeepSeaDive.UI
         public const string TotalTrash = "Total Trash Removed", GameOver = "Game Over", Voss = "Voss";
 
         public const string PickUp = "Press [E] to pick up the {item}", Drop = "Press [G] to drop", Refill = "Press [E] to refill your tank ({price} Credits)", RefillFree = "Press [E] to refill your tank (free)";
+        public const string PickUpJunk = PickUp + "  ·  Est. {value} Credits";
+        public const string LightFlare = "Press [LEFT CLICK] to light the flare";
+        public const string ThrowFlare = "Press [LEFT CLICK] to throw the flare";
+        public const string LitFlareStorage = "Throw or drop the lit flare first.";
         public const string Guarded = "The {item} is being guarded", Tangled = "You're tangled! Wait, or hold a Dive Knife and [LEFT CLICK]";
         public const string Poison = "Toxic water!";
         public const string SlotsFull = "Your slots are full", TwoHands = "You need both hands for this";
-        public const string TwoMinutes = "The ferry leaves in 2 minutes!", ReturnToShip = "RETURN TO SHIP!", ShipAttacked = "A giant fish is attacking the ship!", WashedUp = "You wash up on the island. Everything from the dive is lost.", ThirtySeconds = "Something huge is coming. Get back to the ship!";
+        public const string TwoMinutes = "The ferry leaves in 2 minutes!";
+        public const string ReturnToShip = "RETURN TO SHIP!", ThirtySeconds = "The ferry leaves in 30 seconds. Get aboard!";
+        public const string PredatorsGathering = "More predators are moving in. Start making your way back to the ferry.";
+        public const string MissedFerry = "THE FERRY HAS LEFT";
         public const string NoOxygen = "Out of oxygen! Reach the ferry!", Died = "You blacked out", PlaceFragment = "Hold [E] to place the fragment";
         public const string UnknownSignal = "Unknown signal detected", RadarSignal = "Ocean Fragment signal detected", RadarHint = "Press [M] to check your radar", OpenLoot = "Hold [E] to open the {item}";
 
@@ -42,6 +49,7 @@ namespace DeepSeaDive.UI
         public const string RadioPickSite = "Pick today's site at Map & Progress.";
         public const string RadioArrive = "Collect the trash and bring it to the cargo area. Watch your oxygen.";
         public const string RadioCreature = "Mutated creature. Strike it or swim away.";
+        public const string RadioCargoQuota = "Press G in the cargo pen. The sign shows what your haul is worth and how close you'll be to quota once you sell it.";
         public const string RadioChart = "That is not on any chart. Take a look, carefully.";
         public const string DiverGlow = "It's glowing... and it's beating.";
         public const string RadioFlee = "Diver, get out of there!";

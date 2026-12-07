@@ -48,7 +48,7 @@ namespace DeepSeaDive.Game
         }
 
         // A weapon swing at the nearest fish in reach and in front. True if one was hit.
-        public bool Strike(Transform view, float reach, float damage)
+        public bool Strike(Vector3 origin, Vector3 forward, float reach, float damage)
         {
             if (!Active || !Small) return false;
             int best = -1;
@@ -56,8 +56,8 @@ namespace DeepSeaDive.Game
             for (int i = 0; i < fish.Count; i++)
             {
                 if (health[i] <= 0) continue;
-                var to = fish[i].position - view.position;
-                if (to.magnitude > reach + 0.3f || Vector3.Angle(view.forward, to) > 50 || to.sqrMagnitude >= near) continue;
+                var to = fish[i].position - origin;
+                if (to.sqrMagnitude >= near || !Interaction.InMeleeSweep(origin, forward, fish[i].position, 0.3f, reach)) continue;
                 near = to.sqrMagnitude;
                 best = i;
             }
@@ -77,6 +77,7 @@ namespace DeepSeaDive.Game
             var kinds = Small || fish.Count % 2 == 0 ? null : System.Array.FindAll(game.data.enemies, e => e.prefab && !e.floor && e.radius <= 1);
             var kind = kinds != null && kinds.Length > 0 ? kinds[Random.Range(0, kinds.Length)] : null;
             var go = Instantiate(kind ? kind.prefab : game.data.mutantFish, from, Quaternion.identity, game.World.transform);
+            if (!Small && game.tutorial.Dying) go.transform.localScale *= 0.58f;
             clips.Add(kind ? new[] { kind.swimClip, kind.attackClip } : new[] { "renang", "gigit" });
             fish.Add(go.transform);
             animators.Add(go.GetComponentInChildren<Animator>());
@@ -90,7 +91,7 @@ namespace DeepSeaDive.Game
             if (fish.Count == 0 || dt <= 0 || !game.World) return;
             if (Small && Active && game.InSafeZone(game.player.Chest)) Scatter();
             if (Active && !Small && fish.Count < game.data.swarmMax && (spawn -= dt) <= 0) { spawn = game.data.swarmGrowth; Add(); }
-            var center = game.player.EyePosition + Vector3.down * 0.2f;
+            var center = game.tutorial.Cinematic ? game.tutorial.SwarmCenter : game.player.EyePosition + Vector3.down * 0.2f;
             float speed = game.data.swimSpeed * (Small ? 0.9f : game.data.swarmSpeedFactor);
             for (int i = fish.Count - 1; i >= 0; i--)
             {

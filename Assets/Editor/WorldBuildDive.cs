@@ -38,6 +38,7 @@ public static class WorldBuildDive
         world.air = look.air;
         world.water = look.water;
         world.waterY = 0f; world.halfExtent = new Vector2(halfExtent, halfExtent);
+        world.preferOpenSeaDeparture = map == 1;  // Dead Reef has tall spires on the north horizon
         world.sun = M.Sun(root.transform, world.air);
 
         var env = new GameObject("Environment").transform; env.SetParent(root.transform, false);

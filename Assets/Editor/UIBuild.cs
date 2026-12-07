@@ -1183,7 +1183,7 @@ public static class UIBuild
         void Jump(string label, UIAction action, int arg) => TextButton(grid.transform, label, action, arg, 0, 0, 224, 44, 20);
         foreach (UIScreenId id in Enum.GetValues(typeof(UIScreenId)))
         {
-            if (id == UIScreenId.Confirm || id == UIScreenId.Hud) continue;
+            if (id == UIScreenId.Confirm || id == UIScreenId.Hud || id == UIScreenId.Developer) continue;
             bool overlay = id == UIScreenId.Pause || id == UIScreenId.Settings || id == UIScreenId.FerryBoard
                 || id == UIScreenId.Sell || id == UIScreenId.Shop || id == UIScreenId.Upgrades || id == UIScreenId.Map;
             Jump(id.ToString(), overlay ? UIAction.OpenScreen : UIAction.ShowScreen, (int)id);

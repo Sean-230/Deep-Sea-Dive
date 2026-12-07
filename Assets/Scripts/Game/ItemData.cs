@@ -7,7 +7,7 @@ namespace DeepSeaDive.Game
     {
         public string id, displayName;
         public Sprite icon;
-        public GameObject prefab;           // null for items without a world model (Flare)
+        public GameObject prefab;           // null for items without a world model
         public bool junk, twoHanded;
         public int maxStack = 1;
         public int price, rarity, weight;   // junk: base price, 0 Common .. 3 Legendary, weight 1..5 in the bag (GDD 5)

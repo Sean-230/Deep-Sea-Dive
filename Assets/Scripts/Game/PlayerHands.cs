@@ -15,7 +15,7 @@ namespace DeepSeaDive.Game
         Quaternion handleTurn;
         public GameDirector game;
         Animator animator;
-        Transform grip, leftTip, rightTip, leftArm, rightArm;      // the right hand and both middle fingers, if the model has them
+        Transform grip, leftGrip, leftTip, rightTip, leftArm, rightArm;      // the right hand and both middle fingers, if the model has them
         string playing;
         float radar, radarLength = 0.5f, once;
 
@@ -35,6 +35,7 @@ namespace DeepSeaDive.Game
             animator.applyRootMotion = false;
             Transform Bone(string name) => hands.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == name);
             grip = Bone("RightHand");
+            leftGrip = Bone("LeftHand");
             leftTip = Bone("LeftMiddle2");
             rightTip = Bone("RightMiddle2");
             leftArm = Bone("LeftLowerArm");
@@ -67,12 +68,17 @@ namespace DeepSeaDive.Game
             playing = null;
         }
 
-        public void Once(string clip, float seconds = 0.6f)
+        public void Once(string clip, float seconds = 0.6f, float blend = 0.15f)
         {
             if (string.IsNullOrEmpty(clip) || !animator.gameObject.activeInHierarchy) return;
             once = seconds;
             playing = null;
-            Play(clip);
+            Play(clip, blend);
+        }
+
+        public void CancelAction()
+        {
+            once = 0;
         }
 
         // A weapon sits in the fist; another one-handed item follows the right hand, so it swings with the attack clips; a two-handed one sits between
@@ -89,7 +95,19 @@ namespace DeepSeaDive.Game
             var item = game.inventory.Held;
             if (!grip || !leftTip || !rightTip || !item || !animator.gameObject.activeInHierarchy) return;
             var view = game.view.transform;
+            if (item.data.id == "util_scooter" && leftGrip)
+            {
+                PoseScooter(item, view);
+                return;
+            }
             if (item.data.twoHanded && radar > 0) return;
+            if (item.data.id == "util_flare")
+            {
+                item.transform.rotation = grip.rotation * handleTurn * Quaternion.Euler(0, 8, -12);
+                var center = grip.position + view.TransformVector(new Vector3(-0.015f, 0.045f, 0.055f));
+                item.transform.position += center - item.Bounds.center;
+                return;
+            }
             if (!item.data.twoHanded && item.data.damage > 0)
             {
                 item.transform.rotation = grip.rotation * handleTurn;
@@ -102,12 +120,32 @@ namespace DeepSeaDive.Game
             item.transform.position += wanted - item.Bounds.center;
         }
 
+        // Anchor the scooter's own rear grips to the palms in its authored two-hand clip.
+        static readonly Vector3 ScooterGripCenter = new Vector3(0, 0.037f, -0.38f);
+        const float ScooterGripSpan = 0.24f;
+
+        void PoseScooter(WorldItem item, Transform view)
+        {
+            bool visible = radar <= 0 && !game.ui.Hud.RadarOpen && !game.player.Climbing;
+            if (item.gameObject.activeSelf != visible) item.gameObject.SetActive(visible);
+            if (!visible) return;
+            var left = Vector3.Lerp(leftGrip.position, leftTip.position, 0.52f);
+            var right = Vector3.Lerp(grip.position, rightTip.position, 0.52f);
+            var across = right - left;
+            if (across.sqrMagnitude < 0.01f) return;
+            var rotation = Quaternion.LookRotation(Vector3.Cross(across, view.up), view.up) * Quaternion.Euler(15, 0, 0);
+            float scale = across.magnitude / ScooterGripSpan;
+            item.transform.localScale = Vector3.one * scale;
+            item.transform.SetPositionAndRotation((left + right) * 0.5f - rotation * (ScooterGripCenter * scale), rotation);
+        }
+
         // Like the hands of Subnautica: open and apart in the lower corners of the view, and a swim that paddles the arms in turn.
         // Turned about the camera's own axes on top of the clip, so it does not depend on how the bones are laid out.
         float spread, paddle, strokeAt;
         void Pose()
         {
             if (!leftArm || !rightArm || !animator.gameObject.activeInHierarchy) return;
+            if (playing == "scooter") { spread = paddle = 0; return; }
             // A weapon in the closed right hand stays put; the free left hand still opens and paddles.
             bool armed = playing != null && playing.EndsWith(" rest") && !Gun && radar <= 0;
             bool free = playing == "idle" || playing == "renang" || armed;
@@ -141,6 +179,8 @@ namespace DeepSeaDive.Game
             if ((once -= dt) > 0) return;
             if (Gun) { Rest("tembak"); return; }
             var held = game.inventory.Held;
+            if (held && held.data.id == "util_scooter" && !game.player.Climbing) { Play("scooter", 0.12f); return; }
+            if (held && held.data.id == "util_flare") { Rest("lempar_flare"); return; }
             if (held && !held.data.twoHanded && held.data.damage > 0) { Rest(held.data.handClip); return; }
             var player = game.player;
             string clip = game.inventory.twoHanded ? "bawa_2tangan" : player.Swimming ? "renang" : "idle";
@@ -178,12 +218,12 @@ namespace DeepSeaDive.Game
             animator.Play(clip, 0, 0);
         }
 
-        void Play(string clip)
+        void Play(string clip, float blend = 0.15f)
         {
             if (playing == clip) return;
             playing = clip;
             animator.speed = 1;
-            animator.CrossFadeInFixedTime(clip, 0.15f, 0, 0);
+            animator.CrossFadeInFixedTime(clip, blend, 0, 0);
         }
     }
 }

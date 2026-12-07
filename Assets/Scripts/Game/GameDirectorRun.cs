@@ -33,7 +33,7 @@ namespace DeepSeaDive.Game
         public WorldItem Fragment { get; private set; }
         public float Doom => doom;
         public List<Enemy> Enemies => enemies;
-        bool lastCycleHadOne, swarmCalled, signalShown, signalEver, swam, twoMinutes, thirtySeconds;
+        bool lastCycleHadOne, swarmCalled, signalShown, signalEver, swam, returnWarning, thirtySeconds;
         float story = -1, doom = -1;
         float radarHintTime = -1;       // seconds since the signal warning while M is unused; -1 when no hint is due (GDD 27.3)
         int shownSecond = -1;
@@ -85,11 +85,24 @@ namespace DeepSeaDive.Game
         public int Worth(WorldItem item) => item && item.data.junk ? Price(item.data, item.origin) : 0;
 
         // The quota counter: sold so far, what the cargo would bring, and the credits just put in.
-        QuotaBoard quotaBoard;
+        QuotaBoard quotaBoard, cargoQuota;
         public void ShowQuota(int added = 0, string what = "")
         {
-            if (!quotaBoard) quotaBoard = QuotaBoard.Create(ui.Hud.transform, ui.Radio.text.font);
+            if (!quotaBoard) quotaBoard = QuotaBoard.Create(ui.Hud, ui.Radio.text.font);
             quotaBoard.Show(ui.sold, inventory.cargo.Sum(Worth), ui.quota, added, what);
+        }
+
+        void CreateCargoQuota()
+        {
+            var area = Point(PointId.CargoArea);
+            if (!Diving || Mission || !area) return;
+            cargoQuota = QuotaBoard.CreateCargo(area, ui.Radio.text.font);
+            RefreshCargoQuota();
+        }
+
+        public void RefreshCargoQuota()
+        {
+            if (cargoQuota) cargoQuota.SetProgress(ui.sold, inventory.cargo.Sum(Worth), ui.quota);
         }
 
         int Price(ItemData item, int map)
@@ -193,8 +206,9 @@ namespace DeepSeaDive.Game
             vitals.hp = vitals.maxHp = MaxHp;
             Clock = DaySeconds;
             shownSecond = -1;
-            twoMinutes = thirtySeconds = swarmCalled = signalShown = swam = false;
-            nextMonster = 30;
+            returnWarning = thirtySeconds = swarmCalled = signalShown = swam = false;
+            spawnStage = 0;
+            nextMonster = 0;
             radarHintTime = -1;
             saveDue = 0;                    // and the save says so from the first moment
             ui.confirmQuit = true;          // quitting now uses up the day (GDD 15.2)
@@ -242,11 +256,12 @@ namespace DeepSeaDive.Game
             }
         }
 
-        void AddEnemy(EnemyData stats, Vector3 at, Quaternion facing)
+        Enemy AddEnemy(EnemyData stats, Vector3 at, Quaternion facing)
         {
             var fish = Instantiate(stats.prefab, at, facing, World.transform).AddComponent<Enemy>();
             fish.Init(this, stats);
             enemies.Add(fish);
+            return fish;
         }
 
         void LoadHold()
@@ -272,20 +287,68 @@ namespace DeepSeaDive.Game
 
         public int RefillPrice => CurrentMode == Mode.Rowan ? ui.View<UpgradeView>().RefillPrice : 0;
 
-        // The expedition is the clock: 0 at 12:00 PM, 1 at 7:00 PM. Night makes the sea darker and its creatures bolder.
+        // One clock second is one in-game minute. Only spawn pressure changes as the light fades.
         public float DayProgress => Diving && CurrentMode == Mode.Rowan && !Mission ? Mathf.Clamp01(1 - Clock / DaySeconds) : 0;
-        public float NightBoost => 1 + 0.6f * DayProgress;
-        float nextMonster;      // when the next extra creature comes
+        readonly List<Enemy> lateEnemies = new List<Enemy>();
+        int spawnStage;
+        float nextMonster;
 
-        void NightSpawn()
+        void RampSpawns(float dt)
         {
-            if (enemies.Count(e => e) >= 4 + Mathf.RoundToInt(8 * DayProgress)) return;
+            int stage = Clock > 240 ? 0 : Clock > 120 ? 1 : Clock > 60 ? 2 : 3;
+            if (stage == 0) return;
+            if (stage != spawnStage)
+            {
+                spawnStage = stage;
+                nextMonster = 0;
+                if (stage == 2)
+                {
+                    sound.Play("sfx_radio_masuk");
+                    ui.ShowRadio(UIStrings.Voss, UIStrings.PredatorsGathering);
+                }
+            }
+            if ((nextMonster -= dt) > 0) return;
+            switch (stage)
+            {
+                case 1:
+                    nextMonster = Mathf.Lerp(32, 17, Mathf.InverseLerp(240, 120, Clock));
+                    NightSpawn(1, 5);
+                    break;
+                case 2:
+                    nextMonster = Mathf.Lerp(14, 10, Mathf.InverseLerp(120, 60, Clock));
+                    NightSpawn(1, 12);
+                    break;
+                case 3:
+                    nextMonster = Mathf.Lerp(8, 5, Mathf.InverseLerp(60, 0, Clock));
+                    NightSpawn(2, 22);
+                    break;
+            }
+        }
+
+        void NightSpawn(int count, int limit)
+        {
+            lateEnemies.RemoveAll(e => !e);
+            var diver = player.Chest;
             var spots = WorldPoint.All(World.gameObject, PointId.EnemySpawn)
-                .Where(p => !string.IsNullOrEmpty(p.what) && Vector3.Distance(p.transform.position, player.transform.position) > 30).ToList();
-            if (spots.Count == 0) return;
-            var spot = spots[Random.Range(0, spots.Count)];
-            var stats = data.Enemy(spot.what);
-            if (stats) AddEnemy(stats, spot.transform.position, spot.transform.rotation);
+                .Where(p => !string.IsNullOrEmpty(p.what))
+                .Select(p => (point: p.transform, stats: data.Enemy(p.what)))
+                .Where(p => p.stats && p.stats.chases && !p.stats.floor && p.stats.patrolRadius > 0)
+                .ToList();
+            for (int i = 0; i < count && lateEnemies.Count < limit; i++)
+            {
+                // Use the map's own predators and give the diver room to see the approach.
+                var options = spots.SelectMany(p => Enumerable.Range(0, 5).Select(_ => (p.stats, p.point.rotation,
+                    at: Clamp(p.point.position + Quaternion.Euler(0, Random.Range(0f, 360f), 0) *
+                        Vector3.forward * Random.Range(5f, 17f), 2))))
+                    .Where(p => Vector3.Distance(p.at, diver) >= 12 && Flat(p.at) >= data.safeZone + 5 &&
+                        enemies.All(e => !e || (e.Center - p.at).sqrMagnitude > 36))
+                    .OrderBy(p => Vector3.Distance(p.at, diver)).Take(3).ToList();
+                if (options.Count == 0) continue;
+                var pick = options[Random.Range(0, options.Count)];
+                var creature = AddEnemy(pick.stats, pick.at, pick.rotation);
+                lateEnemies.Add(creature);
+                if (spawnStage >= 3 || FerryLeft) creature.Approach(true);
+            }
         }
 
         void RunTick(float dt, bool frozen)
@@ -294,18 +357,18 @@ namespace DeepSeaDive.Game
             if (Finale) { if (!frozen) FinaleTick(dt); return; }
             if (story >= 0 && !frozen) Story(dt);
             if (!Diving || Travelling || Revealing || frozen || !World) return;      // the day runs on at the helm
-            bool dayRuns = CurrentMode != Mode.Tutorial;        // the Tutorial has no sunset
-            if (dayRuns) Clock -= dt;
-            if (dayRuns && !Mission && DayProgress > 0.25f && (nextMonster -= dt) <= 0)
+            if (FerryLeft)
             {
-                nextMonster = Mathf.Lerp(40, 10, DayProgress);
-                NightSpawn();
+                TickMissedFerry(dt);
+                return;
             }
+            Clock = Mathf.Max(0, Clock - dt);
+            if (!Mission && Clock > 0) RampSpawns(dt);
             if (ui.Hud.RadarOpen) radarHintTime = -1;     // M used: the hint is done
             else if (radarHintTime >= 0) radarHintTime += dt;
             int second = Mathf.CeilToInt(Mathf.Max(0, Clock));
             if (second != shownSecond) { shownSecond = second; ui.SetTime(second); }
-            if (!twoMinutes && Clock <= 60) { twoMinutes = true; Warn(UIStrings.ReturnToShip); }      // 6 PM
+            if (!returnWarning && Clock <= 60) { returnWarning = true; Warn(UIStrings.ReturnToShip); }      // 6 PM
             if (!thirtySeconds && Clock <= 30) { thirtySeconds = true; Warn(UIStrings.ThirtySeconds); }
 
             bool aboard = !player.Swimming && !player.Climbing;
@@ -336,15 +399,16 @@ namespace DeepSeaDive.Game
                 if (stowed) StoreFragment();
             }
             if (vitals.hp <= 0) { Die(); return; }
-            if (Clock <= 0 && !dayRuns) { EndDay(aboard); return; }
             if (Clock <= 0)
             {
-                // 7 PM: a giant fish attacks the ship, whoever is still out. Head Back before then to keep the haul.
                 ui.Hud.SetAlert("");
-                if (CanFilmHome) StartAttack(); else EndDay(aboard);
+                bool boarded = Steering || OnDeck;
+                if (Steering) LeaveHelm();
+                if (boarded || !CanFilmHome) EndDay(boarded);
+                else MissFerry();
                 return;
             }
-            ui.Hud.SetAlert(Clock <= 60 && !aboard ? UIStrings.ReturnToShip : "");
+            ui.Hud.SetAlert(Clock <= 60 && !Steering && !OnDeck ? UIStrings.ReturnToShip : "");
             // No air, no full tank and no money for a refill: the day is over (GDD 4.4).
             if (aboard && vitals.oxygen <= 0 && !AllOwnTanks.Any(t => t.charge > 0) && ui.money < RefillPrice) EndDay(true);
         }
@@ -433,15 +497,17 @@ namespace DeepSeaDive.Game
             foreach (var item in inventory.Carried.ToList())
             {
                 if (IsFragment(item)) continue;     // it waits on the map for the next expedition
-                if (item.data.junk) { if (aboard) Keep(item); else lost.Add(Row(new Stored { data = item.data, map = destination })); }
+                if (item.data.junk) { if (aboard) Keep(item); else lost.Add(Row(new Stored { data = item.data, map = item.origin >= 0 ? item.origin : destination })); }
                 // shortcut: a found tank is left behind instead of going back to the rack.
-                else if (!item.found) Shelve(item);
+                else if (!item.found && !FerryLeft) Shelve(item);
             }
             foreach (var item in inventory.cargo.Where(i => i && !IsFragment(i)))
             {
                 if (item.data.junk) Keep(item);
                 else if (!item.found) Shelve(item);
             }
+            // The manifest has moved to hold/rack. The models stay on deck for the return shot.
+            inventory.cargo.Clear();
             ui.View<SummaryView>().Set(brought, lost);
             if (aboard && CanFilmHome) { StartHome(); return; }       // the ferry sails home first
             FinishDay();

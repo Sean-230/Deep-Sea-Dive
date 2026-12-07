@@ -306,7 +306,9 @@ public static partial class GameVerify
             yield return Walk(item.transform.position, 1.2f);
         yield return Aim(item.Bounds.center);
         string name = item.data.displayName;
-        Check(ui.Hud.prompt.Value == "Press [E] to pick up the " + name, $"  prompt for {name} (is '{ui.Hud.prompt.Value}')");
+        var expected = "Press [E] to pick up the " + name;
+        if (item.data.junk) expected += $"  ·  Est. {game.Worth(item):N0} Credits";
+        Check(ui.Hud.prompt.Value == expected, $"  prompt for {name} (is '{ui.Hud.prompt.Value}')");
         yield return Press(Key.E);
     }
 

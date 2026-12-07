@@ -129,6 +129,7 @@ namespace DeepSeaDive.Game
         // Hand to rack: the tool goes back on the shelf (a spare tank keeps its charge).
         public void StoreAway(WorldItem item)
         {
+            if (game.interaction.IsLitFlare(item)) { Say(UIStrings.LitFlareStorage); return; }
             if (item.found || GameDirector.IsFragment(item)) { Say(UIStrings.CannotShelve); return; }
             game.inventory.Forget(item);
             game.Shelve(item);

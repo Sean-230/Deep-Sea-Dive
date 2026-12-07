@@ -10,6 +10,8 @@ namespace DeepSeaDive.Game
     {
         public const float EyeHeight = 1.55f, StepSeconds = 0.45f;
         const float SwimTop = 1.35f;        // feet stay this far under water, so the eyes just reach the surface
+        const float BaseSwimDepth = 0.3f;
+        const float BaseSwimHeight = 1.1f, BaseSwimEye = 1.05f, BaseSwimTop = 0.85f;
         const float ScooterFactor = 2, HookReach = 15, HookSpeed = 10, HookStop = 1.5f, HookCooldown = 6;     // GDD 6.4, 17.5
 
         public GameDirector game;
@@ -27,6 +29,9 @@ namespace DeepSeaDive.Game
         public Vector2 SwimSway { get; private set; }           // x: side lean, y: stroke bob, both -1..1 and zero on land
         public bool Airborne => !Swimming && !Climbing && fall > -1.9f && !Body.isGrounded;
         CharacterController body;
+        float standingHeight, standingStep;
+        Vector3 standingCenter;
+        bool tucked;
         float fall, step, climbed, hookReady;
         Vector3 swim, landed;       // swim: the swim velocity in m/s; landed: the walk's horizontal speed, carried into the water
         float stroke, strokeOn, bobWeight, bobT, bobLast, swimOn, side, spin;
@@ -38,8 +43,24 @@ namespace DeepSeaDive.Game
         float knockLeft;
 
         CharacterController Body => body ? body : body = GetComponent<CharacterController>();
-        public Vector3 EyePosition => transform.position + Vector3.up * EyeHeight;
-        public Vector3 Chest => transform.position + Vector3.up * 1.1f;
+        public Vector3 EyePosition => transform.position + Vector3.up * (tucked ? BaseSwimEye : EyeHeight);
+        public Vector3 Chest => transform.position + Vector3.up * (tucked ? 0.65f : 1.1f);
+
+        void Awake()
+        {
+            standingHeight = Body.height;
+            standingStep = Body.stepOffset;
+            standingCenter = Body.center;
+        }
+
+        void TuckForSwimming(bool tuck)
+        {
+            if (tucked == tuck) return;
+            tucked = tuck;
+            Body.height = tuck ? BaseSwimHeight : standingHeight;
+            Body.center = standingCenter + Vector3.up * ((Body.height - standingHeight) * 0.5f);
+            Body.stepOffset = tuck ? 0 : standingStep;
+        }
         int lastStep;
         // Sand and grass on the island, never the same clip twice in a row; metal on the ferry deck.
         void PlayStep()
@@ -52,13 +73,14 @@ namespace DeepSeaDive.Game
         public void Place(Vector3 position, float heading)
         {
             Body.enabled = false;       // a CharacterController overrides a direct move
+            TuckForSwimming(false);
             transform.position = position;
             Body.enabled = true;
             Climbing = false;
             yaw = heading;
             pitch = 0;
             fall = 0;
-            Swimming = Moving = Fast = false;
+            Swimming = Moving = Fast = Scooting = false;
             swim = Vector3.zero;
             knockLeft = 0;     // a placed diver is not still being pushed
         }
@@ -96,23 +118,17 @@ namespace DeepSeaDive.Game
             Sway(dt, move.x, turnRate);
 
             if (Climbing) { Climb(dt, keys); return; }
-            // The island has no ladder: at the surface, swimming (W) at the beach or the dock climbs out onto it.
-            if (Swimming && game.AtBase && keys != null && keys.wKey.isPressed && transform.position.y > world.waterY - SwimTop - 0.6f)
-            {
-                var ahead = transform.position + Quaternion.Euler(0, yaw, 0) * Vector3.forward * 1.1f + Vector3.up * 3.5f;
-                if (Physics.Raycast(ahead, Vector3.down, out var shore, 5f, ~0, QueryTriggerInteraction.Ignore)
-                    && shore.normal.y > 0.6f && shore.point.y > world.waterY - 0.3f && shore.point.y < world.waterY + 2.5f)
-                {
-                    float heading = yaw, look = pitch;
-                    Place(shore.point + Vector3.up * 0.05f, heading);
-                    pitch = look;
-                    game.sound.Play("sfx_tangga");
-                    return;
-                }
-            }
-            if (!Swimming && (game.Diving || game.AtBase) && transform.position.y < world.waterY - 0.9f)
+            bool atBase = game.AtBase;
+            bool divingDown = keys != null && (keys.leftCtrlKey.isPressed || keys.rightCtrlKey.isPressed);
+            if (Swimming && atBase && !Held && !divingDown && move.sqrMagnitude > 0
+                && transform.position.y > world.waterY - BaseSwimTop - 1.15f
+                && TryLeaveWater(transform.rotation * move.normalized, world.waterY)) return;
+
+            float swimDepth = atBase ? BaseSwimDepth : 0.9f;
+            if (!Swimming && (game.Diving || atBase) && transform.position.y < world.waterY - swimDepth)
             {
                 Swimming = true;
+                TuckForSwimming(atBase);
                 fall = Mathf.Max(fall, -4);
                 swim = landed;      // a jump keeps its horizontal speed into the water
                 landed = Vector3.zero;
@@ -123,11 +139,13 @@ namespace DeepSeaDive.Game
             Vector3 velocity, extra = Vector3.zero;     // extra: the push from outside the swim (splash, bob, sting)
             if (Swimming)
             {
-                float up = keys == null ? 0 : (keys.spaceKey.isPressed ? 1 : 0) - (keys.leftCtrlKey.isPressed || keys.rightCtrlKey.isPressed ? 1 : 0);
-                var wish = Vector3.ClampMagnitude(Quaternion.Euler(pitch, yaw, 0) * move + Vector3.up * up, 1);
+                float up = (keys != null && keys.spaceKey.isPressed ? 1 : 0) - (divingDown ? 1 : 0);
+                float swimPitch = atBase ? Mathf.Clamp(pitch, -62, 62) : pitch;
+                var wish = Vector3.ClampMagnitude(Quaternion.Euler(swimPitch, yaw, 0) * move + Vector3.up * up, 1);
                 Fast = keys != null && keys.leftShiftKey.isPressed && wish.sqrMagnitude > 0.01f;
                 // GDD 17.5: the scooter doubles the swim while the button is held and its battery lasts.
-                bool scooting = mouse != null && mouse.leftButton.isPressed && game.Holding("util_scooter") && game.battery > 0;
+                bool scooting = mouse != null && mouse.leftButton.isPressed && !Held && wish.sqrMagnitude > 0.01f &&
+                    !game.ui.Hud.RadarOpen && game.Holding("util_scooter") && game.battery > 0;
                 if (scooting) game.battery = Mathf.Max(0, game.battery - dt);
                 Scooting = scooting;
                 float speed = data.swimSpeed * load * (Fast ? data.fastFactor : 1) * (game.fins ? data.finFactor : 1) * (scooting ? ScooterFactor : 1) * (Held ? 0 : Slow);
@@ -153,7 +171,7 @@ namespace DeepSeaDive.Game
                 velocity.y += fall;
                 if (knockLeft > 0) { velocity += knock * (knockLeft / KnockSeconds); knockLeft -= dt; }
                 // Buoyancy: at rest the diver keeps its depth, and near the surface it bobs. The surface limit below still holds.
-                float limit = world.waterY - SwimTop, y = transform.position.y;
+                float limit = world.waterY - (atBase ? BaseSwimTop : SwimTop), y = transform.position.y;
                 bobWeight = Mathf.Lerp(bobWeight, still ? Mathf.Clamp01(1 - (limit - y) / 0.5f) : 0, 1 - Mathf.Exp(-4 * dt));
                 bobT += dt;
                 float bob = bobWeight * data.bobHeight * Mathf.Sin(2 * Mathf.PI * bobT / data.bobSeconds);
@@ -208,10 +226,56 @@ namespace DeepSeaDive.Game
 
             var p = transform.position;
             var inside = game.Clamp(p, 0.5f);
-            if (inside != p) { Body.enabled = false; transform.position = inside; Body.enabled = true; }
+            if (inside != p)
+            {
+                if (p.x != inside.x) swim.x = 0;
+                if (p.z != inside.z) swim.z = 0;
+                Body.enabled = false;
+                transform.position = inside;
+                Body.enabled = true;
+            }
             // Safety net: never left falling under the world, or standing in the sea at the island.
             float floor = world.seabedY - 3;
             if (transform.position.y < floor) game.Respawn();
+        }
+
+        // Step onto a beach or a low dock only when the landing and the route over the lip fit the diver.
+        bool TryLeaveWater(Vector3 direction, float waterY)
+        {
+            var feet = transform.position;
+            float radius = Body.radius - Body.skinWidth;
+            var lower = standingCenter + Vector3.up * (-standingHeight * 0.5f + radius);
+            var upper = standingCenter + Vector3.up * (standingHeight * 0.5f - radius);
+            var swimUpper = upper - Vector3.up * (standingHeight - Body.height);
+            int solids = Physics.DefaultRaycastLayers;
+            for (float distance = Body.radius + 0.35f; distance <= 2.6f; distance += 0.35f)
+            for (int ray = 0; ray < 3; ray++)
+            {
+                // A shoreline may follow the edge of a steep triangle instead of facing the swimmer squarely.
+                float angle = ray == 0 ? 0 : ray == 1 ? 20 : -20;
+                var approach = Quaternion.AngleAxis(angle, Vector3.up) * direction;
+                var probe = feet + approach * distance;
+                probe.y = waterY + 2.65f;
+                if (!Physics.Raycast(probe, Vector3.down, out var shore, 2.7f, solids, QueryTriggerInteraction.Ignore)
+                    || shore.normal.y < 0.65f) continue;
+                // Swim across the dock footprint by default. Look up at the deck edge to climb onto it.
+                if (shore.collider.name == "struct_dermaga" && pitch > -25) continue;
+                var landing = shore.point + Vector3.up * 0.12f;
+                if (game.Clamp(landing, 0.5f) != landing) continue;
+                var rise = Vector3.up * Mathf.Max(0, landing.y - feet.y);
+                if (rise.y > 2.4f || Physics.CapsuleCast(feet + lower, feet + swimUpper, radius, Vector3.up,
+                    rise.y, solids, QueryTriggerInteraction.Ignore)) continue;
+                var raised = feet + rise;
+                if (Physics.CapsuleCast(raised + lower, raised + swimUpper, radius, approach, distance, solids, QueryTriggerInteraction.Ignore)
+                    || Physics.OverlapCapsule(landing + lower, landing + upper, radius, solids, QueryTriggerInteraction.Ignore)
+                        .Any(collider => !collider.transform.IsChildOf(transform))) continue;
+                float look = pitch;
+                Place(landing, yaw);
+                pitch = look;
+                game.sound.Play("sfx_tangga");
+                return true;
+            }
+            return false;
         }
 
         // Camera lean: into A/D strafes and fast mouse turns, plus the stroke bob. It fades out on land and when not swimming.
@@ -282,7 +346,7 @@ namespace DeepSeaDive.Game
             {
                 var foot = game.Point(PointId.LadderBottom);
                 var top = game.Point(PointId.LadderTop);
-                if (!Swimming || !foot || !top) return false;
+                if (!Swimming || game.FerryLeft || !foot || !top) return false;
                 var d = foot.position - transform.position;
                 var up = top.position - transform.position;
                 return new Vector2(d.x, d.z).magnitude <= LadderReach && EyePosition.y > game.World.waterY - 2.5f && pitch <= LadderLookDown
@@ -293,12 +357,20 @@ namespace DeepSeaDive.Game
         void Grab()
         {
             Climbing = true;
-            Swimming = Fast = false;
+            Swimming = Fast = Scooting = false;
             fall = step = 0;
             swim = Vector3.zero;
             Body.enabled = false;       // the ladder, not physics, decides where the body goes
             climbed = Mathf.Max(0, transform.position.y - (game.World.waterY - SwimTop));
             game.sound.Play("sfx_tangga");
+        }
+
+        public void LetGoOfLadder()
+        {
+            if (!Climbing) return;
+            Climbing = false;
+            Swimming = true;
+            Body.enabled = true;
         }
 
         // W or Space goes up, S or Ctrl goes down: straight up the hull side, then over onto the deck.

@@ -14,6 +14,8 @@ namespace DeepSeaDive.Game
         public bool earlier;            // already in the cargo when the expedition began
 
         public Vector3 GripPoint { get; private set; }     // where a weapon is held, in the model's own space
+        Vector3 tip;
+        public Vector3 WeaponTip => transform.TransformPoint(tip);
         public bool Focused;            // the one under the crosshair or in reach: its halo is stronger
         public Glower Halo { get; private set; }
 
@@ -41,6 +43,7 @@ namespace DeepSeaDive.Game
             // The weapons point along +Z; the hand closes a fifth of the way up from the back end.
             var b = item.Bounds;
             item.GripPoint = Vector3.forward * Mathf.Min(0, b.min.z - go.transform.position.z + 0.2f * b.size.z);
+            if (data.damage > 0) item.tip = go.transform.InverseTransformPoint(new Vector3(b.center.x, b.center.y, b.max.z));
             return item;
         }
 

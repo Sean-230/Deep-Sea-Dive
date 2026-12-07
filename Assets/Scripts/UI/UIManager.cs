@@ -29,6 +29,7 @@ namespace DeepSeaDive.UI
         [NonSerialized] public bool tutorial;              // shows Skip Tutorial in Pause
         [NonSerialized] public bool radarBlocked;          // set by the game while steering: M goes to the sea chart
         public bool HasSave { get; private set; }
+        internal bool DeveloperSession { get; set; }
         bool eraseAgreed;       // Play was confirmed, so the end of the story does not ask again
         float shownAt;
 
@@ -37,6 +38,7 @@ namespace DeepSeaDive.UI
 
         public UIScreenId Current => stack.Count > 0 ? stack[stack.Count - 1] : startScreen;
         public UIScreenId Root => stack.Count > 0 ? stack[0] : startScreen;
+        public bool LoadingVisible => coverUntil > 0 || Root == UIScreenId.Loading;
 
         public T View<T>() where T : Component => GetComponentInChildren<T>(true);
         public HudView Hud => View<HudView>();
@@ -88,7 +90,7 @@ namespace DeepSeaDive.UI
             if (coverUntil > 0) visible.Add(UIScreenId.Loading);     // the loading cover is drawn over everything
             foreach (var pair in screens) pair.Value.SetActive(visible.Contains(pair.Key));
             for (int i = 0; i < visible.Count; i++) screens[visible[i]].transform.SetSiblingIndex(i);
-            Radio.Place(Root == UIScreenId.Hud, stack.Count <= 1);
+            Radio.Place(Root == UIScreenId.Hud, stack.Count <= 1 && !LoadingVisible);
 
             // Keyboard focus on menus; not where Space or E are used as game keys.
             if (!EventSystem.current) return;
@@ -146,6 +148,11 @@ namespace DeepSeaDive.UI
 
         public void StartStory()
         {
+            if (DeveloperSession)
+            {
+                Do(UIAction.DeveloperStart, 1);
+                return;
+            }
             eraseAgreed = false;
             View<IntroView>().Restart();
             Show(UIScreenId.Intro);
@@ -214,7 +221,7 @@ namespace DeepSeaDive.UI
                     break;
                 case UIAction.QuitToMenu:
                     // On an expedition quitting costs the day, so ask first (GDD 15.2).
-                    if (Root == UIScreenId.Hud && confirmQuit)
+                    if (Root == UIScreenId.Hud && confirmQuit && !DeveloperSession)
                     {
                         Ask(UIStrings.QuitConfirm, UIStrings.QuitToMenu, UIStrings.Resume, () =>
                         {
@@ -251,6 +258,8 @@ namespace DeepSeaDive.UI
                 case UIAction.PreviewToggle:
                 case UIAction.PreviewHud:
                 case UIAction.PreviewRadio:
+                case UIAction.DeveloperStart:
+                case UIAction.DeveloperTool:
                     break;      // decided by the listener
                 default:
                     Debug.LogError("UI button without a handler: " + action);
@@ -273,6 +282,13 @@ namespace DeepSeaDive.UI
         {
             View<LoadingView>().Begin(destination, CoverSeconds);
             coverUntil = Time.unscaledTime + CoverSeconds;
+            Apply();
+        }
+
+        public void DismissCover()
+        {
+            if (coverUntil <= 0) return;
+            coverUntil = 0;
             Apply();
         }
 

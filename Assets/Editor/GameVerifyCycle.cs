@@ -147,8 +147,8 @@ public static partial class GameVerify
         yield return Seconds(1.5f);
         Check(messages.Contains(UIStrings.ThirtySeconds), "thirty-second warning");
         game.Clock = 0.5f;
-        // 7 PM: the giant fish hits the ship, then the island and the Day Summary.
-        yield return Until(() => ui.Current == UIScreenId.DaySummary, "time up: the attack, washed ashore, the Day Summary", 40);
+        yield return Until(() => game.FerryLeft && game.player.Swimming, "7 PM: the ferry departs while the diver still controls their swim", 3);
+        yield return Until(() => ui.Current == UIScreenId.DaySummary, "the missed ferry ends the day after the final swim", 18);
         Check(ui.View<SummaryView>().lost.childCount == 1 && ui.View<SummaryView>().brought.childCount == 0 && game.hold.Count == 0, "the junk in hand is lost");
         yield return Button("Continue");
         yield return Seconds(1);
@@ -229,7 +229,7 @@ public static partial class GameVerify
             var target = game.swarm.Alive.OrderBy(p => Vector3.Distance(p, game.player.EyePosition)).First();
             game.player.LookAt(target);
             yield return Wait(1);
-            game.swarm.Strike(game.view.transform, 99, 10);
+            game.swarm.Strike(game.view.transform.position, game.view.transform.forward, 99, 10);
         }
         Check(!game.swarm.Active && game.swarm.Left == 0, "five hits beat them");
         yield return Stand(PointId.CargoArea);

@@ -4,14 +4,15 @@ using UnityEngine.UI;
 
 namespace DeepSeaDive.Game
 {
-    // The short cinematic title when the ferry arrives: black bars slide in and the map name fades up.
+    // The short cinematic title when the ferry arrives: black bars slide in and the location name types on.
     public class ArrivalCard : MonoBehaviour
     {
-        const float Seconds = 4.5f, Bar = 92;
+        const float Seconds = 4.5f, Bar = 92, TypeDelay = 0.32f, CharactersPerSecond = 19;
         Canvas canvas;
         TMP_Text label;
         RectTransform top, bottom;
         float age = Seconds;
+        int characters;
 
         public string Title => age < Seconds ? label.text : "";
 
@@ -60,6 +61,8 @@ namespace DeepSeaDive.Game
         public void Show(string title)
         {
             label.text = title;
+            label.ForceMeshUpdate(true);
+            characters = label.textInfo.characterCount;
             age = 0;
             Draw();
         }
@@ -82,7 +85,8 @@ namespace DeepSeaDive.Game
             canvas.enabled = age < Seconds;
             float bars = Mathf.SmoothStep(0, 1, Mathf.Min(age / 0.6f, (Seconds - age) / 0.9f));
             top.sizeDelta = bottom.sizeDelta = new Vector2(0, Bar * bars);
-            label.alpha = Mathf.Clamp01(Mathf.Min((age - 0.4f) / 0.8f, (Seconds - age) / 0.9f));
+            label.maxVisibleCharacters = Mathf.Clamp(Mathf.FloorToInt((age - TypeDelay) * CharactersPerSecond), 0, characters);
+            label.alpha = Mathf.Clamp01((Seconds - age) / 0.9f);
         }
     }
 }

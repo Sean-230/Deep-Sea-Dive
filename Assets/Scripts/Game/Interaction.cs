@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Linq;
 using DeepSeaDive.UI;
 using UnityEngine;
@@ -15,11 +16,16 @@ namespace DeepSeaDive.Game
         public string Prompt { get; private set; } = "";
         public bool PromptShowsMoney { get; private set; }
         Action use;
-        float cooldown, cooldownFull, swap;
-        WorldItem swapping;
+        // The forward stroke begins near these points in the authored knife and baton clips.
+        const float KnifeContact = 0.28f, BatonContact = 0.38f;
+        float cooldown, cooldownFull, swap, swingTime;
+        WorldItem swinging;
+        WorldItem swapping, litFlare;
+        Light heldFlareLight;
+        float flareExpires, flareReadyAt, flareThrowAt;
+        public bool FlareLit => litFlare && litFlare == game.inventory.Held;
+        public bool IsLitFlare(WorldItem item) => litFlare && litFlare == item;
         LootBox holdBox, opening;      // the container looked at, and the one whose lid E is working on
-        const float KickSeconds = 0.15f, HitStopSeconds = 0.05f;
-        float kick, kicked, hitStop;   // the view dip of a landed hit, the part of it applied to the pitch, time left at 5% speed
 
         public void ResetState()
         {
@@ -27,15 +33,13 @@ namespace DeepSeaDive.Game
             Prompt = "";
             use = null;
             cooldown = swap = 0;
-            swapping = null;
-            if (kicked != 0) game.player.pitch -= kicked;
-            kick = kicked = 0;
+            swapping = swinging = null;
         }
 
         public void Tick(float dt)
         {
             cooldown -= dt;
-            Kick(dt);
+            TickFlare();
             if (swapping && (swap -= dt) <= 0) FinishSwap();
             if (game.Mini.Busy)     // a running mini game has the keys and the prompt to itself
             {
@@ -54,7 +58,12 @@ namespace DeepSeaDive.Game
             {
                 for (int i = 0; i < inventory.slots.Length; i++)
                     if (keys[Key.Digit1 + i].wasPressedThisFrame) inventory.Select(i);
-                if (keys.gKey.wasPressedThisFrame) { swapping = null; inventory.Drop(); }
+                if (keys.gKey.wasPressedThisFrame)
+                {
+                    swapping = null;
+                    if (FlareLit) ReleaseFlare(false);
+                    else inventory.Drop();
+                }
                 else if (keys.eKey.wasPressedThisFrame) use?.Invoke();
                 if (keys.tabKey.wasPressedThisFrame && game.Diving && !game.player.Swimming && !game.player.Climbing) game.Ship.Open();
                 if (keys.qKey.wasPressedThisFrame) game.player.ToggleHook(game.view.transform);
@@ -72,10 +81,10 @@ namespace DeepSeaDive.Game
                 opening.Pop(game.World.GetComponentsInChildren<WorldItem>().Except(before).ToList());
                 opening = null;
             }
-            if (mouse == null) return;
-            float scroll = mouse.scroll.ReadValue().y;
+            float scroll = mouse == null ? 0 : mouse.scroll.ReadValue().y;
             if (scroll != 0) inventory.Select(inventory.selected - (int)Mathf.Sign(scroll));
-            if (mouse.leftButton.wasPressedThisFrame && !swapping) UseHeld();
+            TickSwing(dt);
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame && !swapping) UseHeld();
         }
 
         void Find()
@@ -108,7 +117,10 @@ namespace DeepSeaDive.Game
             {
                 var item = Target;
                 item.Focused = true;
-                Prompt = UIStrings.PickUp.Replace("{item}", item.data.displayName);
+                string prompt = item.data.junk
+                    ? UIStrings.PickUpJunk.Replace("{value}", game.Worth(item).ToString("N0"))
+                    : UIStrings.PickUp;
+                Prompt = prompt.Replace("{item}", item.data.displayName);
                 use = () => game.inventory.PickUp(item);
                 return;
             }
@@ -168,6 +180,7 @@ namespace DeepSeaDive.Game
 
             if (!game.Diving)
             {
+                if (player.Swimming) return;     // deck terminals and games require the diver to be out of the water
                 Terminal(PointId.TerminalShop, UIScreenId.Shop, UIStrings.Shop);
                 Terminal(PointId.TerminalUpgrade, UIScreenId.Upgrades, UIStrings.Upgrades);
                 Terminal(PointId.TerminalMap, UIScreenId.Map, UIStrings.Map);
@@ -229,70 +242,114 @@ namespace DeepSeaDive.Game
             }
             if (item.data.id == "util_flare") { Flare(item); return; }
             var data = item.data;
-            if (data.damage <= 0 || cooldown > 0 || game.inventory.twoHanded) return;
+            if (data.damage <= 0 || cooldown > 0 || game.inventory.twoHanded || game.player.Climbing || game.ui.Hud.RadarOpen) return;
             bool harpoon = data.id == "weapon_harpoon", baton = data.id == "weapon_stunbaton";
             if (harpoon && game.spears <= 0 || baton && game.batonUses <= 0) { game.sound.Play("sfx_ui_gagal"); return; }
             cooldown = cooldownFull = data.cooldown;
-            game.hands.Once(data.handClip);
+            bool heavySwing = data.handClip == "pukul";
+            game.hands.Once(data.handClip, heavySwing ? 0.8f : 0.67f, blend: 0.055f);
             game.sound.Play(data.swingSound);
-            var view = game.view.transform;
             if (harpoon)
             {
                 game.spears--;      // a spear is spent on a miss too (GDD 17.5)
-                var target = Aimed(view, data.range);
-                if (target) { target.Damage(data.damage, data.stagger, Vector3.zero); Impact(target.Stunned); }
+                FireSpear(item, game.view.transform);
                 return;
             }
-            // The closest creature in reach and in front: a puffer, or a fish of the swarm.
-            sneak = killed = false;
-            var enemy = game.Enemies.Append(game.enemy).Where(e => e && !e.Stunned)
-                .Where(e => (e.Center - view.position).magnitude - e.data.radius <= data.range && Vector3.Angle(view.forward, e.Center - view.position) <= 50)
-                .OrderBy(e => (e.Center - view.position).sqrMagnitude).FirstOrDefault();
+            swinging = item;
+            swingTime = heavySwing ? BatonContact : KnifeContact;
+        }
+
+        void TickSwing(float dt)
+        {
+            if (!swinging) return;
+            if (swinging != game.inventory.Held || game.inventory.twoHanded || game.player.Climbing || game.ui.Hud.RadarOpen)
+            {
+                swinging = null;
+                game.hands.CancelAction();
+                return;
+            }
+            if ((swingTime -= dt) > 0) return;
+
+            var item = swinging;
+            swinging = null;
+            var data = item.data;
+            var player = game.player;
+            var origin = player.EyePosition;
+            var forward = Quaternion.Euler(player.pitch, player.yaw, 0) * Vector3.forward;
+            var enemy = game.Enemies.Append(game.enemy)
+                .Where(e => e && !e.Stunned && InMeleeSweep(origin, forward, e.Center, e.data.radius, data.range))
+                .OrderBy(e => Vector3.Distance(origin, e.Center) - e.data.radius).FirstOrDefault();
+
+            bool baton = data.id == "weapon_stunbaton";
+            if (baton) WeaponEffects.Discharge(game.World.transform, item, enemy);
+            else WeaponEffects.Slash(game.World.transform, item);
+
             if (enemy)
             {
-                var to = enemy.Center - view.position;
-                // A sneak attack on a creature that has not noticed the diver hits half as hard again.
-                sneak = enemy.Unaware;
-                enemy.Damage(data.damage * (sneak ? 1.5f : 1), data.stagger, to.normalized * data.push);
+                if (enemy.data.immune)
+                {
+                    game.sound.Play("sfx_pukul_kena");
+                    return;
+                }
+                bool sneak = enemy.Unaware;
+                enemy.Damage(data.damage * (sneak ? 1.5f : 1), data.stagger, (enemy.Center - origin).normalized * data.push);
                 if (sneak) Enemy.Burst(enemy.Center, 10, 0.12f, new Color(1, 0.85f, 0.25f), 1.2f);
-                killed = enemy.Stunned;
+                Impact(enemy.Stunned, sneak);
             }
-            else if (!game.swarm.Strike(view, data.range, data.damage)) return;
+            else
+            {
+                if (!game.swarm.Strike(origin, forward, data.range, data.damage)) return;
+                Impact();
+            }
+
             if (baton) game.batonUses--;        // a miss costs no charge (GDD 17.5)
-            Impact(killed);
             game.sound.Play("sfx_pukul_kena");
         }
 
-        // A landed hit: the view dips and time holds for a moment. Not over a screen, which owns the time scale.
-        bool sneak, killed;
+        internal static bool InMeleeSweep(Vector3 origin, Vector3 forward, Vector3 center, float radius, float range)
+        {
+            var toward = center - origin;
+            return toward.magnitude <= range + radius && Vector3.Angle(forward, toward) <= 28 &&
+                ClearAttackLine(origin, center);
+        }
 
-        // The sword's charge, as in Minecraft: 0..1 while the weapon in hand recovers from a swing, 1 when it is ready.
+        internal static bool ClearAttackLine(Vector3 origin, Vector3 target)
+        {
+            var toward = target - origin;
+            return !Physics.RaycastAll(origin, toward.normalized, toward.magnitude, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+                .Any(hit => !hit.collider.GetComponentInParent<Enemy>());
+        }
+
+        void FireSpear(WorldItem gun, Transform view)
+        {
+            var data = gun.data;
+            var muzzle = gun.WeaponTip;
+            var target = Aimed(view, data.range);
+            var end = target ? target.Center : view.position + view.forward * data.range;
+            var line = end - muzzle;
+            var stop = Physics.RaycastAll(muzzle, line.normalized, line.magnitude, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+                .Where(hit => !hit.transform.IsChildOf(game.player.transform) && !hit.collider.GetComponentInParent<Enemy>())
+                .OrderBy(hit => hit.distance).FirstOrDefault();
+            WeaponEffects.Spear(game.World.transform, muzzle, stop.collider ? stop.point : end, stop.collider || target, at =>
+            {
+                if (!stop.collider && target && !target.Stunned && Vector3.Distance(target.Center, at) <= target.data.radius + 0.6f)
+                {
+                    target.Damage(data.damage, data.stagger, Vector3.zero);
+                    Impact(target.Stunned);
+                }
+                else if (!stop.collider) return;
+                Enemy.Burst(at, 9, 0.055f, new Color(0.67f, 0.91f, 1), 1.2f);
+                game.sound.Play("sfx_pukul_kena");
+            });
+        }
+
+        // 0..1 while the equipped weapon recovers from a swing, 1 when it is ready.
         public float Charge => cooldown > 0 && cooldownFull > 0 && game.inventory.Held && game.inventory.Held.data.damage > 0 ? 1 - cooldown / cooldownFull : 1;
 
-        void Impact(bool kill = false)
+        void Impact(bool stunned = false, bool sneak = false)
         {
-            game.ui.Hud.HitMarker(kill, sneak);
-            game.vitals.AddTrauma(kill ? 0.35f : 0.18f);
-            kick = KickSeconds;
-            if (game.ui.Current == UIScreenId.Hud) hitStop = HitStopSeconds;
-        }
-
-        // The view dips 1.5 degrees and comes back over KickSeconds. The pitch is only nudged, so the mouse still steers.
-        void Kick(float dt)
-        {
-            kick = Mathf.Max(0, kick - dt);
-            float want = -1.5f * kick / KickSeconds;
-            game.player.pitch += want - kicked;
-            kicked = want;
-        }
-
-        // Hit-stop: time runs at a twentieth for the hit's 0.05 s. Set after the director sets its own time scale each frame.
-        void LateUpdate()
-        {
-            if (hitStop <= 0) return;
-            hitStop -= Time.unscaledDeltaTime;
-            if (game.ui.Current != UIScreenId.Hud) { hitStop = 0; return; }
-            Time.timeScale = hitStop > 0 ? 0.05f : 1;
+            game.ui.Hud.HitMarker(stunned, sneak);
+            game.vitals.AddTrauma(stunned ? 0.35f : 0.18f);
         }
 
         // The first creature on the aim line within reach that nothing solid hides (GDD 6.3: a ray 0.6 m wide plus its radius).
@@ -306,44 +363,125 @@ namespace DeepSeaDive.Game
                 var to = e.Center - view.position;
                 float along = Vector3.Dot(to, view.forward);
                 if (along <= 0 || along > bestAlong || Vector3.Cross(view.forward, to).magnitude > 0.6f + e.data.radius) continue;
-                var line = to.normalized;
-                if (Physics.RaycastAll(view.position, line, to.magnitude, ~0, QueryTriggerInteraction.Ignore)
-                    .Any(h => !h.collider.transform.IsChildOf(game.player.transform) && !h.collider.GetComponentInParent<Enemy>())) continue;
+                if (!ClearAttackLine(view.position, e.Center)) continue;
                 best = e;
                 bestAlong = along;
             }
             return best;
         }
 
-        // GDD 6.4, 17.5: the flare lands up to 8 m ahead and burns 8 s; creatures that are alert or chasing within 15 m come to it.
+        const float FlareBurn = 8;
+        static readonly Color FlareColor = new Color(1, 0.36f, 0.11f);
+
         void Flare(WorldItem item)
         {
-            var view = game.view.transform;
-            var spot = view.position + view.forward * 8;
-            if (Physics.Raycast(view.position, view.forward, out var wall, 8, ~0, QueryTriggerInteraction.Ignore)
-                && !wall.collider.transform.IsChildOf(game.player.transform)) spot = wall.point - view.forward * 0.3f;
-            var lure = new GameObject("Flare");
-            lure.transform.SetParent(game.World.transform, true);
-            lure.transform.position = spot;
-            var glow = new Material(Shader.Find("Universal Render Pipeline/Lit")) { color = new Color(1, 0.5f, 0.15f) };
-            glow.EnableKeyword("_EMISSION");
-            glow.SetColor("_EmissionColor", new Color(1, 0.45f, 0.1f) * 2);
-            var ball = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            ball.transform.SetParent(lure.transform, false);
-            ball.transform.localScale = Vector3.one * 0.25f;
-            Destroy(ball.GetComponent<Collider>());
-            ball.GetComponent<Renderer>().sharedMaterial = glow;
-            var lamp = lure.AddComponent<Light>();
-            lamp.type = LightType.Point;
-            lamp.color = new Color(1, 0.5f, 0.15f);
-            lamp.intensity = 3;
-            lamp.range = 6;
-            Destroy(lure, 8);
-            foreach (var e in game.Enemies.Append(game.enemy))
-                if (e && (e.Current == Enemy.State.Alert || e.Current == Enemy.State.Chase) && Vector3.Distance(e.Center, spot) <= 15)
-                    e.Distract(spot, 8);
+            if (FlareLit)
+            {
+                if (flareThrowAt > 0 || Time.time < flareReadyAt) return;
+                flareThrowAt = Time.time + 0.18f;
+                game.hands.Once("lempar_flare");
+                return;
+            }
+            if (litFlare) SpendFlare();
+            litFlare = item;
+            flareReadyAt = Time.time + 0.35f;
+            flareThrowAt = 0;
+            flareExpires = Time.time + 12;
+            heldFlareLight = LightFlare(item.transform, 1.5f, 4);
+            game.hands.Once("ambil", 0.4f);
             game.sound.Play("sfx_flare");
-            if (--item.count <= 0) game.inventory.Consume(item);     // the stack holds up to three
+        }
+
+        void TickFlare()
+        {
+            if (!litFlare) return;
+            if (flareThrowAt > 0 && Time.time >= flareThrowAt && FlareLit) ReleaseFlare(true);
+            else if (!FlareLit || Time.time >= flareExpires) SpendFlare();
+        }
+
+        void SpendFlare()
+        {
+            var item = litFlare;
+            litFlare = null;
+            flareThrowAt = 0;
+            if (heldFlareLight) Destroy(heldFlareLight.gameObject);
+            SetFlareEmission(item.transform, null);
+            if (--item.count <= 0) game.inventory.Consume(item);
+        }
+
+        static void SetFlareEmission(Transform root, MaterialPropertyBlock glow)
+        {
+            foreach (var renderer in root.GetComponentsInChildren<MeshRenderer>(true))
+                renderer.SetPropertyBlock(glow);
+        }
+
+        Light LightFlare(Transform flare, float intensity, float range)
+        {
+            var tip = new GameObject("Flare Light");
+            tip.transform.SetParent(flare, false);
+            var mesh = flare.GetComponentInChildren<MeshFilter>(true);
+            if (mesh && mesh.sharedMesh)
+                tip.transform.position = mesh.transform.TransformPoint(mesh.sharedMesh.bounds.center) + flare.up * 0.11f;
+            var lamp = tip.AddComponent<Light>();
+            lamp.type = LightType.Point;
+            lamp.color = FlareColor;
+            lamp.intensity = intensity;
+            lamp.range = range;
+            var glow = new MaterialPropertyBlock();
+            glow.SetColor("_EmissionColor", FlareColor * 1.8f);
+            SetFlareEmission(flare, glow);
+            return lamp;
+        }
+
+        void ReleaseFlare(bool thrown)
+        {
+            var item = litFlare;
+            var view = game.view.transform;
+            var start = item.Bounds.center;
+            var direction = thrown ? view.forward : Vector3.ProjectOnPlane(view.forward, Vector3.up).normalized;
+            var end = view.position + direction * (thrown ? 8 : 1);
+            if (Physics.Raycast(view.position, direction, out var wall, thrown ? 8 : 1, ~0, QueryTriggerInteraction.Ignore)
+                && !wall.collider.transform.IsChildOf(game.player.transform))
+                end = wall.point - direction * 0.15f;
+            if (!game.player.Swimming || !thrown)
+                end.y = game.Ground(end + Vector3.up * 0.2f, game.World.waterY) + 0.07f;
+            var model = Instantiate(item.data.prefab, start, item.transform.rotation, game.World.transform);
+            model.name = "Flare";
+            foreach (var collider in model.GetComponentsInChildren<Collider>()) collider.enabled = false;
+            foreach (var renderer in model.GetComponentsInChildren<MeshRenderer>())
+            {
+                var material = renderer.material;
+                material.EnableKeyword("_EMISSION");
+                Destroy(material, FlareBurn + 1);
+            }
+            LightFlare(model.transform, 3, 6);
+            SpendFlare();
+            StartCoroutine(FlareFlight(model.transform, start, end, thrown));
+        }
+
+        IEnumerator FlareFlight(Transform model, Vector3 start, Vector3 end, bool thrown)
+        {
+            float flight = thrown ? 0.5f : 0.24f;
+            var rotation = model.rotation;
+            for (float elapsed = 0; model && elapsed < flight; elapsed += Time.deltaTime)
+            {
+                float t = elapsed / flight;
+                var next = Vector3.Lerp(start, end, t) + Vector3.up * ((thrown ? 0.5f : 0.12f) * 4 * t * (1 - t));
+                if (Physics.Linecast(model.position, next, out var hit, ~0, QueryTriggerInteraction.Ignore)
+                    && !hit.collider.transform.IsChildOf(game.player.transform))
+                {
+                    end = hit.point + hit.normal * 0.06f;
+                    break;
+                }
+                model.SetPositionAndRotation(next, rotation * Quaternion.Euler(0, 0, 270 * t));
+                yield return null;
+            }
+            if (!model) yield break;
+            model.SetPositionAndRotation(end, Quaternion.Euler(0, 0, 90));
+            foreach (var e in game.Enemies.Append(game.enemy))
+                if (e && (e.Current == Enemy.State.Alert || e.Chasing) && Vector3.Distance(e.Center, end) <= 15)
+                    e.Distract(end, FlareBurn);
+            Destroy(model.gameObject, FlareBurn);
         }
 
         // The old tank goes into the slot with what is left in it; an empty found tank is thrown away (GDD 17.2).

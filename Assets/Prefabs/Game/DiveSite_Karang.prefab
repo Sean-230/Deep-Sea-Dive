@@ -17242,17 +17242,18 @@ MonoBehaviour:
     sunIntensity: 0.7
     sunEuler: {x: 48, y: 170, z: 0}
   water:
-    fogColor: {r: 0.25882354, g: 0.4392157, b: 0.49411765, a: 1}
-    fogStart: 4
-    fogEnd: 40
-    ambient: {r: 0.56, g: 0.68, b: 0.74, a: 1}
-    background: {r: 0.25882354, g: 0.4392157, b: 0.49411765, a: 1}
-    sunColor: {r: 0.86, g: 0.94, b: 1, a: 1}
-    sunIntensity: 1.05
+    fogColor: {r: 0.38431373, g: 0.40784314, b: 0.41960785, a: 1}
+    fogStart: 3
+    fogEnd: 29
+    ambient: {r: 0.43, g: 0.46, b: 0.48, a: 1}
+    background: {r: 0.38431373, g: 0.40784314, b: 0.41960785, a: 1}
+    sunColor: {r: 0.8, g: 0.84, b: 0.86, a: 1}
+    sunIntensity: 0.78
     sunEuler: {x: 70, y: 20, z: 0}
   waterY: 0
   seabedY: -20.5478
   halfExtent: {x: 59.780003, y: 59.780003}
+  preferOpenSeaDeparture: 1
   sun: {fileID: 7593097766520065194}
   ferry: {fileID: 3499266332060407467}
 --- !u!114 &213291582830273314

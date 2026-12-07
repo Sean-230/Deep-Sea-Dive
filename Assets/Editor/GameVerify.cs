@@ -73,6 +73,7 @@ public static partial class GameVerify
                 };
                 work.Push(SessionState.GetBool(Flag + ".life", false) ? LifeChecks()
                     : SessionState.GetBool(Flag + ".save", false) ? SaveChecks()
+                    : SessionState.GetBool(Flag + ".developer", false) ? DeveloperChecks()
                     : SessionState.GetBool(Flag + ".map", false) ? MapChecks()
                     : SessionState.GetBool(Flag + ".guide", false) ? GuideChecks()
                     : SessionState.GetBool(Flag + ".cycle", false) ? CycleChecks()
@@ -149,8 +150,9 @@ public static partial class GameVerify
     static void Observe()
     {
         if (!ui) return;
-        // Only RunSave is about the save; every other test plays as if there were none.
-        if (!SessionState.GetBool(Flag + ".save", false) && ui.HasSave) ui.SetHasSave(false);
+        // Save and Developer Mode checks need the real Continue state.
+        if (!SessionState.GetBool(Flag + ".save", false) && !SessionState.GetBool(Flag + ".developer", false) && ui.HasSave)
+            ui.SetHasSave(false);
         if (keepAlive && game.vitals.hp > 0) game.vitals.hp = 100;
         var hud = ui.Hud;
         if (hud.message.gameObject.activeInHierarchy) messages.Add(hud.message.Value);
@@ -269,8 +271,8 @@ public static partial class GameVerify
             if (Vector3.Distance(puffer.Center, game.player.EyePosition) - 0.4f <= reach)
             {
                 yield return Click();
-                if (puffer.Hp < before) landed++;
                 yield return Seconds(game.inventory.Held.data.cooldown);
+                if (puffer.Hp < before) landed++;
             }
             else if (puffer.Chasing && Vector3.Distance(puffer.Center, game.player.EyePosition) > 1.4f)
             {

@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 
-// The hit feel (red tint, knock-back, hit-stop, a sting that pushes the diver off) and the crate's lid and pop-out (GDD 5, 7.3).
+// The hit feel (red tint, knock-back, attack timing, a sting that pushes the diver off) and the crate's lid and pop-out (GDD 5, 7.3).
 // Headless: -executeMethod GameVerify.RunCombat -gameOut <folder>
 public static partial class GameVerify
 {
@@ -48,6 +48,8 @@ public static partial class GameVerify
         // The press, then the picture within the 0.15 s tint (Click() alone waits too long for that).
         InputSystem.QueueStateEvent(mouse, new MouseState().WithButton(MouseButton.Left));
         yield return Wait(2);
+        Check(Mathf.Approximately(puffer.Hp, hp), "the target takes no damage during knife windup");
+        yield return Until(() => puffer.Hp < hp, "the knife deals damage as the blade sweeps forward", 0.6f);
         Check(puffer.Hp < hp, $"knife at 1.2 m: HP {hp} to {puffer.Hp}");
         Check(Tinted(puffer), "the puffer is tinted red right after the hit");
         yield return Shot("combat_hit");
@@ -58,7 +60,7 @@ public static partial class GameVerify
         Check(far - near >= 1.5f, $"the puffer is knocked back {far - near:F2} m within 0.4 s (from {near:F2} m)");
         Check(!Tinted(puffer), "the red tint is gone 0.4 s after the hit");
         yield return Seconds(0.3f);
-        Check(Time.timeScale == 1, $"time runs at normal speed again (timeScale {Time.timeScale})");
+        Check(Time.timeScale == 1, $"hits leave the controls and clock at normal speed (timeScale {Time.timeScale})");
 
         Note("sting: the screen flashes red and the diver is pushed off");
         yield return Lure(puffer.Center, 2.5f);

@@ -27248,13 +27248,13 @@ MonoBehaviour:
     sunIntensity: 0.45
     sunEuler: {x: 18, y: 190, z: 0}
   water:
-    fogColor: {r: 0.047058824, g: 0.18431373, b: 0.27058825, a: 1}
-    fogStart: 4
-    fogEnd: 37
-    ambient: {r: 0.4, g: 0.56, b: 0.68, a: 1}
-    background: {r: 0.047058824, g: 0.18431373, b: 0.27058825, a: 1}
-    sunColor: {r: 0.6, g: 0.8, b: 0.95, a: 1}
-    sunIntensity: 0.8
+    fogColor: {r: 0.02745098, g: 0.07450981, b: 0.11372549, a: 1}
+    fogStart: 3
+    fogEnd: 28
+    ambient: {r: 0.11, g: 0.15, b: 0.21, a: 1}
+    background: {r: 0.02745098, g: 0.07450981, b: 0.11372549, a: 1}
+    sunColor: {r: 0.62, g: 0.79, b: 0.91, a: 1}
+    sunIntensity: 0.19
     sunEuler: {x: 75, y: 15, z: 0}
   waterY: 0
   seabedY: -30.5477

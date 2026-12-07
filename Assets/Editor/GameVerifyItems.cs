@@ -66,6 +66,7 @@ public static partial class GameVerify
         yield return Standoff(puffer, 8);
         float hp = puffer.Hp;
         yield return Click();
+        yield return Until(() => puffer.Hp < hp, "the traveling spear reaches the puffer", 1);
         Check(Mathf.Approximately(puffer.Hp, hp - 35) && game.spears == 14, $"harpoon at 8 m: HP {hp} to {puffer.Hp}, spears 15 to {game.spears}");
         yield return Shot("items_harpoon");
 
@@ -88,6 +89,7 @@ public static partial class GameVerify
             float before = puffer.Hp;
             int charges = game.batonUses;
             yield return Click();
+            yield return Seconds(0.4f);
             if (swing <= 8)
                 Check(Mathf.Approximately(puffer.Hp, before - 30) && game.batonUses == charges - 1,
                     $"baton hit {swing} at 1.2 m: HP {before} to {puffer.Hp}, charges {charges} to {game.batonUses}");
@@ -99,6 +101,7 @@ public static partial class GameVerify
         yield return HeadHome();
         yield return Button(UIStrings.HeadBack);
         yield return AnswerHeadBack();
+        yield return Until(() => ui.Current == UIScreenId.DaySummary, "the ferry docks before the day summary", 32);
         yield return Button("Continue");
         yield return Seconds(1);
         Check(game.batonUses == 8 && game.battery == 60 && game.spears == 0, $"a new day: {game.batonUses} charges, {game.battery} s of scooter battery, {game.spears} spears");
@@ -187,8 +190,12 @@ public static partial class GameVerify
         p.pitch = 0;
         yield return Wait(3);
         yield return Click();
+        Check(game.interaction.FlareLit && !game.World.transform.Find("Flare"), "first click lights the flare in hand");
+        yield return Seconds(0.4f);
+        yield return Click();
+        yield return Seconds(0.75f);
         var lure = game.World.transform.Find("Flare");
-        Check(lure != null, "the flare is lit");
+        Check(lure != null && !game.interaction.FlareLit, "second click throws the flare");
         yield return Shot("items_flare");
         float hpAtThrow = game.vitals.hp, minHp = game.vitals.hp, closest = float.MaxValue;
         bool attacked = false, jellyChased = false;
@@ -216,6 +223,10 @@ public static partial class GameVerify
         game.rack.Insert(0, item);
         yield return Stand(PointId.GearRack);
         yield return Press(Key.E);
+        Check(ui.Current == UIScreenId.Storage, "gear rack opens ship storage");
+        if (ui.Current != UIScreenId.Storage) yield break;
+        game.Ship.TakeOut(0);
+        yield return Press(Key.Escape);
     }
 
     // The diver 'dist' m from the creature in open water, turned to it.

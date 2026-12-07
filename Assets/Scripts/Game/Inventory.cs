@@ -37,7 +37,7 @@ namespace DeepSeaDive.Game
                 if (!weapon)
                 {
                     bag.Add(item);
-                    cargo.Remove(item);
+                    RemoveFromCargo(item);
                     game.sound.Play("sfx_ambil");
                     game.hands.Once("ambil");
                     Show();
@@ -51,7 +51,7 @@ namespace DeepSeaDive.Game
                 if (stack)
                 {
                     stack.count += item.count;
-                    cargo.Remove(item);
+                    RemoveFromCargo(item);
                     Destroy(item.gameObject);
                     game.sound.Play("sfx_ambil");
                     Show();
@@ -62,11 +62,16 @@ namespace DeepSeaDive.Game
                 slots[free] = item;
                 selected = free;
             }
-            cargo.Remove(item);
+            RemoveFromCargo(item);
             game.sound.Play("sfx_ambil");
             game.hands.Once("ambil");
             Show();
             return true;
+        }
+
+        void RemoveFromCargo(WorldItem item)
+        {
+            if (cargo.Remove(item) && item.data.junk) game.RefreshCargoQuota();
         }
 
         bool Refuse(string why)
@@ -101,7 +106,11 @@ namespace DeepSeaDive.Game
             if (game.Diving && game.World.ferry) item.transform.SetParent(game.World.ferry, true);     // the ferry can be steered
             cargo.Add(item);
             item.Glow(false);
-            if (item.data.junk && !item.counted) { item.counted = true; CountTrash(); }
+            if (item.data.junk)
+            {
+                if (!item.counted) { item.counted = true; CountTrash(); }
+                game.RefreshCargoQuota();
+            }
             if (loud) game.sound.Play("sfx_simpan");
         }
 

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: util_flare
   displayName: Flare
   icon: {fileID: 21300000, guid: b5bd3e896be9b4c049e94ca9169d54ae, type: 3}
-  prefab: {fileID: 0}
+  prefab: {fileID: 1196571620020273598, guid: 9748aeee99ea44dc889f0c09f41b989f, type: 3}
   junk: 0
   twoHanded: 0
   maxStack: 3

@@ -44,7 +44,7 @@ public static class GameBuild
             Item("weapon_stunbaton", "Stun Baton", i => Weapon(i, 30, 1.5f, 2, 1.2f, 0, "pukul", "sfx_baton")),
             Item("util_scooter", "Underwater Scooter", i => { }),
             Item("util_tabung", "Spare Tank", i => { }),
-            Item("util_flare", "Flare", i => i.maxStack = 3, false),
+            Item("util_flare", "Flare", i => i.maxStack = 3),
             Item("map_ocean_fragment", "Ocean Fragment", i => i.twoHanded = true)
         };
 
@@ -137,7 +137,7 @@ public static class GameBuild
             var found = controller.layers[0].stateMachine.states.Select(s => s.state.name).ToList();
             foreach (var state in states.Except(found)) problems.Add(prefab.name + " has no animator state " + state);
         }
-        Clips(data.hands, "idle", "renang", "ambil", "bawa_2tangan", "serang_pisau", "pukul", "ganti_tabung", "lihat_radar", "radar_tahan");
+        Clips(data.hands, "idle", "renang", "ambil", "bawa_2tangan", "scooter", "serang_pisau", "pukul", "ganti_tabung", "lihat_radar", "radar_tahan");
         Clips(data.puffer.prefab, "renang", "mengembang", "serang", "pingsan");
         foreach (var e in data.enemies)
             Clips(e.prefab, new[] { e.swimClip, e.alertClip, e.attackClip, e.stunClip, e.chaseClip }.Where(s => s != "").Distinct().ToArray());
@@ -174,14 +174,14 @@ public static class GameBuild
         return asset;
     }
 
-    static ItemData Item(string id, string name, Action<ItemData> defaults, bool model = true)
+    static ItemData Item(string id, string name, Action<ItemData> defaults)
     {
         var item = Asset<ItemData>(Data + "Items/" + id + ".asset", defaults);
         item.id = id;
         item.displayName = name;
         item.icon = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/ui_ikon_" + id + ".png");
         if (!item.icon) throw new Exception("GameBuild: missing icon for " + id);
-        item.prefab = model ? Prefab(World + "Items/" + id + ".prefab") : null;
+        item.prefab = Prefab(World + "Items/" + id + ".prefab");
         EditorUtility.SetDirty(item);
         return item;
     }

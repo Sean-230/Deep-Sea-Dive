@@ -19,7 +19,7 @@ public static class WorldBuild
         "junk_aki_mobil", "junk_ban", "junk_botol_kaca", "junk_botol_plastik", "junk_drum_minyak", "junk_jangkar", "junk_jaring",
         "junk_kaleng", "junk_kantong_plastik", "junk_kotak_hitam", "junk_mesin_perahu", "junk_pipa_besi", "junk_tv" };
     // BuildItems makes one prefab per id here; the rack items that carry a model must be listed.
-    public static IEnumerable<string> ItemIds => Junk.Concat(new[] { "util_tabung", "weapon_pisau", "weapon_harpoon", "weapon_stunbaton", "util_scooter", "map_ocean_fragment" });
+    public static IEnumerable<string> ItemIds => Junk.Concat(new[] { "util_tabung", "weapon_pisau", "weapon_harpoon", "weapon_stunbaton", "util_scooter", "util_flare", "map_ocean_fragment" });
 
     // The 11 new creatures (GDD 21.2) and the clip each one starts in.
     static readonly (string id, string start)[] NewCreatures = {

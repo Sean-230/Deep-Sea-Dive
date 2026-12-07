@@ -1,63 +1,119 @@
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace DeepSeaDive.UI
 {
-    // The quota counter at the top of the view, like the haul bar of REPO and the profit quota of Lethal Company: what is sold,
-    // what lies in the cargo (counting up as it is dropped in) and the quota, with +credits popups for every piece.
+    // The cargo display and HUD receipt both show projected quota progress, split between sold junk and cargo.
     public class QuotaBoard : MonoBehaviour
     {
-        const float Visible = 7;
-        static readonly Color Panel = new Color(0.03f, 0.07f, 0.1f, 0.88f), Sold = new Color(0.35f, 0.85f, 0.95f), Cargo = new Color(1f, 0.78f, 0.25f), Met = new Color(0.4f, 0.95f, 0.5f);
+        const float Visible = 7, GainVisible = 1.6f, TrackWidth = 496, TrackHeight = 11, HudTop = -100;
+        static readonly Vector2 PanelSize = new Vector2(540, 154);
+        static readonly Color Panel = new Color(0.03f, 0.07f, 0.1f, 0.96f), Sold = new Color(0.35f, 0.85f, 0.95f), Cargo = new Color(1f, 0.78f, 0.25f), Met = new Color(0.4f, 0.95f, 0.5f);
         TMP_FontAsset font;
+        Material signMaterial;
         CanvasGroup group;
+        KeycapText hudMessage;
         RectTransform soldBar, cargoBar;
-        Image soldFill, cargoFill;
-        TMP_Text title, numbers, extra;
+        Image cargoFill;
+        TMP_Text title, numbers, extra, detail;
         int quota, soldNow, cargoNow;
-        float shownCargo, shownSold, left;
-        readonly List<(TMP_Text text, float age)> popups = new List<(TMP_Text, float)>();
+        int renderedSold = -1, renderedCargo = -1, renderedQuota = -1;
+        float shownCargo, shownSold, left, gainLeft;
 
-        public static QuotaBoard Create(Transform hud, TMP_FontAsset font)
+        public static QuotaBoard Create(HudView hud, TMP_FontAsset font)
         {
-            var root = new GameObject("QuotaBoard", typeof(RectTransform), typeof(CanvasGroup), typeof(Image), typeof(Outline), typeof(QuotaBoard));
-            root.transform.SetParent(hud, false);
-            var rect = (RectTransform)root.transform;
+            var board = CreatePanel("QuotaBoard", hud.transform, font);
+            var rect = (RectTransform)board.transform;
             rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1);
             rect.pivot = new Vector2(0.5f, 1);
-            rect.anchoredPosition = new Vector2(0, -34);
-            rect.sizeDelta = new Vector2(700, 150);
+            rect.anchoredPosition = new Vector2(0, HudTop);
+            board.hudMessage = hud.message;
+            board.group = board.gameObject.AddComponent<CanvasGroup>();
+            board.group.alpha = 0;
+            board.group.blocksRaycasts = false;
+            return board;
+        }
+
+        public static QuotaBoard CreateCargo(Transform area, TMP_FontAsset font)
+        {
+            var sign = new GameObject("CargoQuotaDisplay").transform;
+            sign.SetParent(area, false);
+            // Beside the pen, facing the path from the cabin.
+            sign.localPosition = new Vector3(1.94f, 0.99f, 0.31f);
+            sign.localRotation = Quaternion.Euler(0, 36f, 0);
+
+            var metal = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            metal.SetFloat("_Smoothness", 0.25f);
+            MakeSignPart(sign, "Housing", Vector3.zero, new Vector3(1.66f, 0.55f, 0.12f), metal, new Color(0.12f, 0.2f, 0.24f));
+            MakeSignPart(sign, "Post", new Vector3(0, -0.59f, 0.04f), new Vector3(0.14f, 0.79f, 0.15f), metal, new Color(0.16f, 0.24f, 0.27f));
+            MakeSignPart(sign, "Foot", new Vector3(0, -0.96f, 0.04f), new Vector3(0.30f, 0.06f, 0.25f), metal, Cargo);
+
+            var face = new GameObject("Screen", typeof(RectTransform), typeof(Canvas));
+            face.transform.SetParent(sign, false);
+            face.transform.localPosition = Vector3.back * 0.064f;
+            face.transform.localScale = Vector3.one * 0.00285f;
+            ((RectTransform)face.transform).sizeDelta = PanelSize;
+            face.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
+            var board = CreatePanel("QuotaPanel", face.transform, font);
+            board.signMaterial = metal;
+            board.GetComponent<Image>().color = new Color(0.03f, 0.07f, 0.1f);
+            return board;
+        }
+
+        static void MakeSignPart(Transform sign, string name, Vector3 position, Vector3 size, Material metal, Color color)
+        {
+            var part = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            part.name = name;
+            part.transform.SetParent(sign, false);
+            part.transform.localPosition = position;
+            part.transform.localScale = size;
+            var collider = part.GetComponent<Collider>();
+            collider.enabled = false;
+            Destroy(collider);
+            var renderer = part.GetComponent<Renderer>();
+            renderer.sharedMaterial = metal;
+            var tint = new MaterialPropertyBlock();
+            tint.SetColor("_BaseColor", color);
+            renderer.SetPropertyBlock(tint);
+        }
+
+        void OnDestroy()
+        {
+            if (signMaterial) Destroy(signMaterial);
+        }
+
+        static QuotaBoard CreatePanel(string name, Transform parent, TMP_FontAsset font)
+        {
+            var root = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Outline), typeof(QuotaBoard));
+            root.transform.SetParent(parent, false);
+            ((RectTransform)root.transform).sizeDelta = PanelSize;
             root.GetComponent<Image>().color = Panel;
             root.GetComponent<Image>().raycastTarget = false;
             root.GetComponent<Outline>().effectColor = new Color(0.35f, 0.85f, 0.95f, 0.5f);
             var board = root.GetComponent<QuotaBoard>();
             board.font = font;
-            board.group = root.GetComponent<CanvasGroup>();
-            board.group.alpha = 0;
-            board.group.blocksRaycasts = false;
-            board.Build(rect);
+            board.Build((RectTransform)root.transform);
             return board;
         }
 
         void Build(RectTransform root)
         {
-            title = Text(root, new Vector2(-300, 48), new Vector2(240, 36), 28, Cargo, TextAlignmentOptions.Left, "QUOTA");
-            numbers = Text(root, new Vector2(0, 20), new Vector2(700, 80), 64, Color.white, TextAlignmentOptions.Center, "");
-            extra = Text(root, new Vector2(300, 48), new Vector2(260, 36), 26, Met, TextAlignmentOptions.Right, "");
+            title = Text(root, "Status", new Vector2(-126, 52), new Vector2(244, 30), 24, Cargo, TextAlignmentOptions.MidlineLeft);
+            extra = Text(root, "CargoValue", new Vector2(126, 52), new Vector2(244, 30), 24, Cargo, TextAlignmentOptions.MidlineRight);
+            numbers = Text(root, "Progress", new Vector2(0, 8), new Vector2(TrackWidth, 57), 48, Color.white, TextAlignmentOptions.Center);
+            detail = Text(root, "Detail", new Vector2(0, -53), new Vector2(TrackWidth, 31), 23, Sold, TextAlignmentOptions.Center);
             var back = Bar(root, "Back", new Color(0, 0, 0, 0.6f));
             cargoBar = Bar(back, "Cargo", Cargo);
             soldBar = Bar(back, "Sold", Sold);
             cargoFill = cargoBar.GetComponent<Image>();
-            soldFill = soldBar.GetComponent<Image>();
-            ((RectTransform)back).anchoredPosition = new Vector2(0, -52);
-            ((RectTransform)back).sizeDelta = new Vector2(620, 26);
+            back.anchoredPosition = new Vector2(0, -27);
+            back.sizeDelta = new Vector2(TrackWidth, TrackHeight);
         }
 
-        TMP_Text Text(RectTransform parent, Vector2 pos, Vector2 size, float fontSize, Color color, TextAlignmentOptions align, string text)
+        TMP_Text Text(RectTransform parent, string name, Vector2 pos, Vector2 size, float fontSize, Color color, TextAlignmentOptions align)
         {
-            var go = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+            var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
             go.transform.SetParent(parent, false);
             var rect = (RectTransform)go.transform;
             rect.anchoredPosition = pos;
@@ -65,11 +121,15 @@ namespace DeepSeaDive.UI
             var label = go.GetComponent<TextMeshProUGUI>();
             label.font = font;
             label.fontSize = fontSize;
+            label.enableAutoSizing = true;
+            label.fontSizeMin = fontSize * 0.58f;
+            label.fontSizeMax = fontSize;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.overflowMode = TextOverflowModes.Truncate;
             label.color = color;
             label.alignment = align;
             label.fontStyle = FontStyles.Bold;
             label.raycastTarget = false;
-            label.text = text;
             return label;
         }
 
@@ -84,7 +144,6 @@ namespace DeepSeaDive.UI
             return rect;
         }
 
-        // sold: credits already sold; cargo: what the cargo would bring; added: what was just put in (popups).
         public void Show(int sold, int cargo, int target, int added, string what = "")
         {
             quota = Mathf.Max(1, target);
@@ -93,48 +152,65 @@ namespace DeepSeaDive.UI
             cargoNow = cargo;
             left = Visible;
             if (added <= 0) return;
-            var pop = Text((RectTransform)transform, new Vector2(Random.Range(-60f, 60f), -10), new Vector2(420, 48), 40, Met, TextAlignmentOptions.Center, "+" + added + (what != "" ? "  " + what : ""));
-            popups.Add((pop, 0));
+            detail.text = "+" + added.ToString("N0") + (what.Length > 0 ? "  " + what : " credits added");
+            gainLeft = GainVisible;
+        }
+
+        public void SetProgress(int sold, int cargo, int target)
+        {
+            quota = Mathf.Max(1, target);
+            if (RenderProgress(sold, cargo)) detail.text = $"{sold:N0} credits sold";
+        }
+
+        public void HideReceipt()
+        {
+            left = gainLeft = 0;
+            group.alpha = 0;
         }
 
         void Update()
         {
+            if (!group || (left <= 0 && group.alpha <= 0)) return;
             float dt = Time.unscaledDeltaTime;
+            var message = (RectTransform)hudMessage.transform;
+            float top = hudMessage.isActiveAndEnabled && !string.IsNullOrEmpty(hudMessage.Value)
+                ? Mathf.Min(HudTop, message.anchoredPosition.y - message.rect.height * message.pivot.y - 12)
+                : HudTop;
+            ((RectTransform)transform).anchoredPosition = new Vector2(0, top);
             left -= dt;
             group.alpha = Mathf.MoveTowards(group.alpha, left > 0 ? 1 : 0, dt * 4);
             shownCargo = Mathf.MoveTowards(shownCargo, cargoNow, Mathf.Max(30, Mathf.Abs(cargoNow - shownCargo) * 2) * dt);
             shownSold = Mathf.MoveTowards(shownSold, soldNow, 200 * dt);
-            int have = Mathf.RoundToInt(shownSold + shownCargo);
-            bool done = soldNow + cargoNow >= quota;
-            numbers.text = have.ToString("N0") + "<size=60%><color=#9ab> / " + quota.ToString("N0") + "</color></size>";
-            numbers.color = done ? Met : Color.white;
-            title.text = done ? "QUOTA REACHED" : "QUOTA";
-            title.color = done ? Met : Cargo;
-            extra.text = cargoNow > 0 ? "+" + Mathf.RoundToInt(shownCargo).ToString("N0") + " in cargo" : "";
-            float w = 620;
-            Fill(soldBar, w * Mathf.Clamp01(shownSold / quota), 0);
-            Fill(cargoBar, w * Mathf.Clamp01((shownSold + shownCargo) / quota), 0);
-            cargoFill.color = done ? Met : Cargo;
-            for (int i = popups.Count - 1; i >= 0; i--)
-            {
-                var (text, age) = popups[i];
-                age += dt;
-                if (age > 1.6f) { Destroy(text.gameObject); popups.RemoveAt(i); continue; }
-                popups[i] = (text, age);
-                text.rectTransform.anchoredPosition += Vector2.down * (60 * dt);
-                var c = text.color;
-                c.a = 1 - Mathf.InverseLerp(0.9f, 1.6f, age);
-                text.color = c;
-            }
+            RenderProgress(Mathf.RoundToInt(shownSold), Mathf.RoundToInt(shownCargo));
+            gainLeft -= dt;
+            detail.alpha = Mathf.Clamp01(gainLeft / 0.35f);
         }
 
-        // A bar from the left end of the track, width in pixels.
-        static void Fill(RectTransform bar, float width, float x)
+        bool RenderProgress(int sold, int cargo)
+        {
+            if (sold == renderedSold && cargo == renderedCargo && quota == renderedQuota) return false;
+            renderedSold = sold;
+            renderedCargo = cargo;
+            renderedQuota = quota;
+            long have = (long)sold + cargo;
+            bool done = have >= quota;
+            numbers.text = $"{have:N0}<size=65%><color=#9ab> / {quota:N0}</color></size>";
+            numbers.color = done ? Met : Color.white;
+            title.text = sold >= quota ? "QUOTA REACHED" : done ? "QUOTA COVERED" : signMaterial ? "CARGO QUOTA" : "QUOTA";
+            title.color = done ? Met : Cargo;
+            extra.text = $"+{cargo:N0} in cargo";
+            Fill(soldBar, TrackWidth * Mathf.Clamp01((float)sold / quota));
+            Fill(cargoBar, TrackWidth * Mathf.Clamp01((float)have / quota));
+            cargoFill.color = done ? Met : Cargo;
+            return true;
+        }
+
+        static void Fill(RectTransform bar, float width)
         {
             bar.pivot = new Vector2(0, 0.5f);
             bar.anchorMin = bar.anchorMax = new Vector2(0, 0.5f);
-            bar.anchoredPosition = new Vector2(x, 0);
-            bar.sizeDelta = new Vector2(width, 26);
+            bar.anchoredPosition = Vector2.zero;
+            bar.sizeDelta = new Vector2(width, TrackHeight);
         }
     }
 }

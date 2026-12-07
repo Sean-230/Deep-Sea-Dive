@@ -20,7 +20,11 @@ namespace DeepSeaDive.Game
         string ChaseClip => data.chaseClip != "" ? data.chaseClip : data.swimClip;
         Animator animator;
         Vector3 home;
+        const float AimLockSeconds = 0.2f, WindupSeconds = 0.45f, LungeSeconds = 0.22f, AttackRecovery = 0.38f;
         float time, stagger, nextAttack, calm, retreat;
+        Vector3 lungeDirection;
+        float lungeRemaining;
+        bool aimLocked;
         Transform dizzy;        // the cartoon stars, part of the prefab
         bool approaching, struck;
         float lure;             // seconds left of a flare's pull (GDD 17.5)
@@ -66,6 +70,7 @@ namespace DeepSeaDive.Game
             lure = seconds;
             lureAt = at;
             approaching = false;
+            Set(State.Return, data.swimClip);
         }
 
         void Set(State state, string clip)
@@ -113,8 +118,8 @@ namespace DeepSeaDive.Game
             switch (Current)
             {
                 case State.Patrol:
-                    if (data.chases && prey && distance <= data.detectRange * game.NightBoost) Alert();
-                    else if (!data.chases && prey && distance <= Reach && nextAttack <= 0 && HighEnough(target)) Strike();
+                    if (data.chases && prey && distance <= data.detectRange) Alert();
+                    else if (!data.chases && prey && distance <= Reach && nextAttack <= 0 && HighEnough(target) && HasAttackOpening(target)) Strike();
                     else if (approaching && game.player.Swimming) Swim(target, data.chaseSpeed, dt);   // waits at the zone edge
                     else
                     {
@@ -131,33 +136,16 @@ namespace DeepSeaDive.Game
                     break;
                 case State.Chase:
                     if (!prey || distance > data.giveUpRange || Vector3.Distance(transform.position, home) > data.leash) Set(State.Return, data.swimClip);
-                    else if (distance <= data.attackRange && nextAttack <= 0) Strike();
+                    else if (distance <= data.attackRange && nextAttack <= 0 && HasAttackOpening(target)) Strike();
                     else if (distance > data.attackRange * 0.8f) Swim(target, distance <= data.lungeRange && data.lungeSpeed > 0 ? data.lungeSpeed : data.chaseSpeed, dt);
                     else Face(target, dt);
                     break;
                 case State.Attack:
-                    Face(target, dt);
-                    // A chaser telegraphs: it rears back and glows orange (0.35 s), lunges (to 0.5 s), then the hit lands.
-                    if (data.chases && time < 0.35f) transform.position = Keep(transform.position - transform.forward * 1.6f * dt);
-                    else if (data.chases && time < 0.5f && !struck) Swim(target, 10, dt);
-                    if (!struck && time >= (data.chases ? 0.5f : 0.4f))
-                    {
-                        struck = true;
-                        if (prey && Vector3.Distance(target, transform.position) <= Reach + 0.5f)
-                        {
-                            // A landed sting pushes the diver off, sideways, so the next one needs a swim back in.
-                            var away = game.player.transform.position - transform.position;
-                            if (game.vitals.Hit(data.damage, transform.position)) game.player.Knock(new Vector3(away.x, 0, away.z).normalized * 7);
-                            if (data.strikeRange > 0) game.ui.Hud.ShowOil(4);     // the Pari Oli's spit covers the screen (GDD 17.5)
-                        }
-                    }
-                    if (time < 0.9f) break;
-                    if (data.chases) { Set(State.Chase, ChaseClip); retreat = 0.5f; }
-                    else Set(State.Patrol, data.swimClip);
+                    AttackTick(dt, target, prey);
                     break;
                 case State.Return:
                     // A diver past the leash is out of reach: going after it again would only turn back at once.
-                    if (data.chases && prey && distance <= data.detectRange * game.NightBoost && Vector3.Distance(target, home) <= data.leash) Alert();
+                    if (data.chases && prey && distance <= data.detectRange && Vector3.Distance(target, home) <= data.leash) Alert();
                     else
                     {
                         Swim(home, data.chaseSpeed, dt);
@@ -184,12 +172,63 @@ namespace DeepSeaDive.Game
             game.tutorial.EnemyAlerted();
         }
 
+        bool HasAttackOpening(Vector3 target)
+        {
+            int attacking = 0;
+            foreach (var creature in game.Enemies)
+                if (creature && creature.Current == State.Attack && (creature.Center - target).sqrMagnitude < 100 && ++attacking >= 2)
+                    return false;
+            return Interaction.ClearAttackLine(Center, target);
+        }
+
         void Strike()
         {
             nextAttack = data.attackInterval;
-            struck = false;
+            struck = aimLocked = false;
             Set(State.Attack, data.attackClip);
-            if (data.chases) Flash(WarnTint, 0.35f);       // the warning: a hit is coming
+            Flash(WarnTint, WindupSeconds);
+        }
+
+        void AttackTick(float dt, Vector3 target, bool prey)
+        {
+            if (!prey) { Set(State.Return, data.swimClip); return; }
+            bool lunges = data.chases && !data.floor;
+            if (!aimLocked) Face(target, dt);
+            if (lunges && !aimLocked && time >= AimLockSeconds)
+            {
+                // Lock partway through the tell so the diver has time to move before the lunge arrives.
+                aimLocked = true;
+                var toward = target - Center;
+                lungeDirection = toward.normalized;
+                lungeRemaining = Mathf.Max(0, toward.magnitude - Mathf.Max(0.3f, data.radius * 0.35f));
+            }
+            if (time < WindupSeconds) return;
+            float contact = WindupSeconds + (lunges ? LungeSeconds : 0);
+            if (lunges && !struck)
+            {
+                float lungeTime = Mathf.Max(0, Mathf.Min(time, contact) - Mathf.Max(time - dt, WindupSeconds));
+                float step = Mathf.Min(lungeRemaining, lungeTime * 9);
+                if (step > 0 && !Obstructed(lungeDirection, step))
+                {
+                    transform.position = Keep(Center + lungeDirection * step);
+                    lungeRemaining -= step;
+                }
+            }
+            if (!struck && time >= contact)
+            {
+                struck = true;
+                var toward = target - Center;
+                float hitReach = lunges ? data.radius + 0.6f : Reach + 0.25f;
+                if (toward.magnitude <= hitReach && Interaction.ClearAttackLine(Center, target))
+                {
+                    if (game.vitals.Hit(data.damage, Center))
+                        game.player.Knock(new Vector3(toward.x, 0, toward.z).normalized * 5);
+                    if (data.strikeRange > 0) game.ui.Hud.ShowOil(4);
+                }
+            }
+            if (time < contact + AttackRecovery) return;
+            Set(data.chases ? State.Chase : State.Patrol, data.chases ? ChaseClip : data.swimClip);
+            if (data.chases) retreat = 0.5f;
         }
 
         void Face(Vector3 point, float dt)
@@ -223,7 +262,7 @@ namespace DeepSeaDive.Game
             if (data.floor) point.y = game.Ground(point + Vector3.up * 2, point.y) + 0.05f;
             Face(point, dt);
             var to = point - transform.position;
-            float far = to.magnitude, step = Mathf.Min(speed * game.NightBoost * dt, far);
+            float far = to.magnitude, step = Mathf.Min(speed * dt, far);
             if (far < 1e-4f) return;
             var ahead = to / far;
             var side = Vector3.Cross(Vector3.up, ahead).normalized;
@@ -247,6 +286,7 @@ namespace DeepSeaDive.Game
             // A hit at distance 0 is something already touching: ignored, so the fish can always get out again.
             foreach (var hit in Physics.SphereCastAll(transform.position, data.radius * 0.8f, way, length, ~0, QueryTriggerInteraction.Ignore))
                 if (hit.distance > 0 && hit.collider.transform != game.player.transform && !hit.collider.GetComponentInParent<WorldItem>()
+                    && !hit.collider.GetComponentInParent<Enemy>()
                     && !(data.floor && hit.normal.y > 0.5f))     // a floor creature slides over the sand, not into it
                     return true;
             return false;
@@ -291,6 +331,13 @@ namespace DeepSeaDive.Game
                 return;
             }
             stagger = Mathf.Max(stagger, stun);
+            if (amount > 0 && Current == State.Attack)
+            {
+                // A clean hit interrupts the tell or lunge and leaves time to swim away.
+                nextAttack = Mathf.Max(nextAttack, 0.85f);
+                Set(data.chases ? State.Chase : State.Patrol, data.chases ? ChaseClip : data.swimClip);
+                return;
+            }
             if (!data.chases) return;
             // Hit it and it fights back at once: no alert pause, no backing off, the next strike comes soon.
             retreat = 0;

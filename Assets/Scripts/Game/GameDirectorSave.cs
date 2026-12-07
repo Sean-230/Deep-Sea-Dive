@@ -34,7 +34,7 @@ namespace DeepSeaDive.Game
         // What Continue would load now. During a dive that is the next day at the base: what is carried is lost, the cargo stays.
         SaveData Snapshot()
         {
-            bool dayUsed = Diving || !World;       // no world: the Day Summary is up
+            bool dayUsed = Diving || home != 0 || !World;  // the return trip and Day Summary both consume the expedition day
             var s = new SaveData
             {
                 money = ui.money, cycle = ui.cycle, sold = ui.sold, totalTrash = inventory.trashRemoved,
@@ -68,7 +68,7 @@ namespace DeepSeaDive.Game
 
         void SaveTick()
         {
-            if (CurrentMode != Mode.Rowan || runOver) return;
+            if (ui.DeveloperSession || CurrentMode != Mode.Rowan || runOver) return;
             if (doom < 0 && !Finale && Time.unscaledTime < saveDue) return;
             SaveRun();
         }
@@ -76,7 +76,7 @@ namespace DeepSeaDive.Game
         // Also called when the player leaves to the menu or closes the game. A lost or won run has no save (GDD 15.5).
         void SaveRun()
         {
-            if (CurrentMode != Mode.Rowan || runOver) return;
+            if (ui.DeveloperSession || CurrentMode != Mode.Rowan || runOver) return;
             saveDue = Time.unscaledTime + 1;
             try
             {
@@ -126,6 +126,7 @@ namespace DeepSeaDive.Game
         // UIManager already shows the island's screen.
         void ContinueRun()
         {
+            SetDeveloperSession(false);
             var s = ReadSave();
             if (s == null)
             {

@@ -1,4 +1,4 @@
-// Cheap sea surface seen from both sides: moving noise ripples, no textures, no depth pass.
+// The surface masks submerged geometry from above and retains the existing light from below.
 Shader "DeepSeaDive/Water"
 {
     Properties
@@ -14,7 +14,7 @@ Shader "DeepSeaDive/Water"
         Pass
         {
             Blend SrcAlpha OneMinusSrcAlpha
-            ZWrite Off
+            ZWrite On
             Cull Off
             HLSLPROGRAM
             #pragma vertex vert
@@ -60,11 +60,12 @@ Shader "DeepSeaDive/Water"
                 s *= 0.22 * saturate(1.0 - dist / 160.0);       // calm far away, no shimmering
                 float3 n = normalize(float3(-s.x, 1.0, -s.y));
                 float4 c;
-                if (_WorldSpaceCameraPos.y > i.ws.y)
+                if (_WorldSpaceCameraPos.y >= i.ws.y)
                 {
                     float f = pow(1.0 - saturate(dot(n, view)), 3.0);
                     c = lerp(_Deep, _Sky, f);
-                    c.a = lerp(c.a, 1.0, saturate((dist - 8.0) / 20.0));     // far sea hides what lies under it
+                    c.rgb *= 1.0 + (h - 0.75) * 0.12 * saturate(1.0 - dist / 115.0);
+                    c.a = 1.0;
                 }
                 else
                 {

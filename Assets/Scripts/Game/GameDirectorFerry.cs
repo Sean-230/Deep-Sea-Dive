@@ -33,7 +33,7 @@ namespace DeepSeaDive.Game
         }
 
         public bool CanSteer => (CurrentMode == Mode.Rowan || CurrentMode == Mode.Tutorial && tutorial.Current == TutorialSystem.Step.T16)
-            && Diving && !Filming && World && World.ferry;
+            && Diving && !Filming && !FerryLeft && World && World.ferry;
 
         public void TakeHelm()
         {
@@ -61,7 +61,7 @@ namespace DeepSeaDive.Game
         {
             get
             {
-                if (!World || !World.ferry || player.Swimming || player.Climbing) return false;
+                if (!World || !World.ferry || FerryLeft || player.Swimming || player.Climbing) return false;
                 var local = World.ferry.InverseTransformPoint(player.transform.position);
                 return Mathf.Abs(local.x) < 3.6f && Mathf.Abs(local.z) < 8.2f;
             }

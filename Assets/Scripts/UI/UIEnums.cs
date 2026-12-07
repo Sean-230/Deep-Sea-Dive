@@ -4,7 +4,7 @@ namespace DeepSeaDive.UI
     public enum UIScreenId
     {
         MainMenu, Settings, Intro, Base, Pause, Confirm, Loading, Hud, DaySummary, Sell, Shop, Upgrades,
-        Map, FerryBoard, GameOver, EndingRestoration, EndingEarly, SignalLost, Storage
+        Map, FerryBoard, GameOver, EndingRestoration, EndingEarly, SignalLost, Storage, Developer
     }
 
     public enum UIAction
@@ -12,7 +12,7 @@ namespace DeepSeaDive.UI
         None, NewGame, Continue, OpenScreen, ShowScreen, Back, QuitGame, IntroNext, QuitToMenu, ConfirmYes,
         SellOne, SellAll, Buy, ShopTab, BuyUpgrade, SelectMap, UnlockMap, SubmitQuota, SpecialMission,
         HeadBack, SummaryContinue, TryAgain, MainMenu, PreviewToggle, PreviewHud, ToggleCamera,
-        Tutorial, ToggleRadar, PreviewRadio, SkipTutorial
+        Tutorial, ToggleRadar, PreviewRadio, SkipTutorial, DeveloperStart, DeveloperTool
     }
 
     public enum CardState { Buy, NotEnough, Locked, Owned }

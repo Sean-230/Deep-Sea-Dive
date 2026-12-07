@@ -26,7 +26,6 @@ public static class WorldBuildIsland
         var upgrades = new GameObject("UpgradeProps").transform; upgrades.SetParent(root.transform, false);
         var groups = UpgradeNames.ToDictionary(n => n, n => { var g = new GameObject(n).transform; g.SetParent(upgrades, false); return g; });
         root.AddComponent<BaseUpgrades>();
-        var ground = new List<Collider>();
         var targets = new List<GameObject>();
         foreach (var p in data.objects)
         {
@@ -36,7 +35,7 @@ public static class WorldBuildIsland
             if (ferry)
             {
                 go.name = "Ferry"; world.ferry = go.transform;
-                var c = go.AddComponent<MeshCollider>(); c.sharedMesh = M.FerryCollision(); ground.Add(c);
+                var c = go.AddComponent<MeshCollider>(); c.sharedMesh = M.FerryCollision();
                 M.FerryGuards(go.transform);
                 continue;
             }
@@ -48,7 +47,6 @@ public static class WorldBuildIsland
                 M.PointLight(env, p.asset + "_inside", M.U(p.pos) + Vector3.up * 2.2f, new Color(1f, 0.78f, 0.48f), 5f, 2f);
             if (p.asset == "struct_api_unggun")
                 M.PointLight(part ?? env, "campfire_light", M.U(p.pos) + Vector3.up * 0.8f, new Color(1f, 0.55f, 0.2f), 7f, 3f);
-            if (p.asset == "struct_pulau" || p.asset == "struct_dermaga") ground.AddRange(go.GetComponentsInChildren<Collider>());
         }
         M.Water(root.transform);
         Physics.SyncTransforms();
@@ -121,7 +119,6 @@ public static class WorldBuildIsland
         Extra("Lounge", "struct_bangku", 19.6f, -30.6f, 200);
         Extra("Sturdy Bag 2", "struct_jemuran", -14.0f, -32.0f, 90);
 
-        Walls(root.transform, ground, ferryT, Ground(M.U(spawn.pos)));
         MiniGameSpots(root.transform, data.spawns, targets.ToArray(), Ground);
         Signs(root.transform, data);
         WorldBuildMood.ForIsland(root, world);
@@ -264,81 +261,5 @@ public static class WorldBuildIsland
             tub.cove = cove;
         }
         Debug.Log($"WORLD: mini game spots {group.GetComponentsInChildren<MiniGameSpot>().Length}, targets {targets.Length}, cove {cove.Length}");
-    }
-
-    // Invisible walls (GDD 18.1): sample the ground on a grid, flood from the spawn over everything that is walkable and
-    // above the water, then stand a fence on the outline of that area. The ferry keeps itself closed with its own rails.
-    static void Walls(Transform root, List<Collider> ground, Transform ferry, Vector3 spawn)
-    {
-        const float Step = 0.2f, MinHeight = 0.55f, MaxRise = 0.3f, X0 = -66f, Z0 = -60f;
-        int nx = Mathf.RoundToInt(132f / Step) + 1, nz = Mathf.RoundToInt(120f / Step) + 1;
-        var h = new float[nx, nz];
-        var bounds = ground.Select(c => c.bounds).ToArray();
-        for (int i = 0; i < nx; i++)
-            for (int j = 0; j < nz; j++)
-            {
-                var ray = new Ray(new Vector3(X0 + i * Step, 40f, Z0 + j * Step), Vector3.down);
-                float y = -100f;
-                for (int k = 0; k < ground.Count; k++)
-                {
-                    var b = bounds[k];
-                    if (ray.origin.x < b.min.x || ray.origin.x > b.max.x || ray.origin.z < b.min.z || ray.origin.z > b.max.z) continue;
-                    if (ground[k].Raycast(ray, out var hit, 60f)) y = Mathf.Max(y, hit.point.y);
-                }
-                h[i, j] = y;
-            }
-        var open = new bool[nx, nz];
-        var queue = new Queue<(int, int)>();
-        var start = (Mathf.RoundToInt((spawn.x - X0) / Step), Mathf.RoundToInt((spawn.z - Z0) / Step));
-        open[start.Item1, start.Item2] = true; queue.Enqueue(start);
-        var dirs = new[] { (1, 0), (-1, 0), (0, 1), (0, -1) };
-        while (queue.Count > 0)
-        {
-            var (i, j) = queue.Dequeue();
-            foreach (var (di, dj) in dirs)
-            {
-                int a = i + di, b = j + dj;
-                if (a < 0 || b < 0 || a >= nx || b >= nz || open[a, b] || h[a, b] < MinHeight || Mathf.Abs(h[a, b] - h[i, j]) > MaxRise) continue;
-                open[a, b] = true; queue.Enqueue((a, b));
-            }
-        }
-        // close the upper side of drops that both sides can reach by another way
-        var cliff = new List<(int, int)>();
-        for (int i = 1; i < nx - 1; i++)
-            for (int j = 1; j < nz - 1; j++)
-                if (open[i, j] && dirs.Any(d => open[i + d.Item1, j + d.Item2] && h[i, j] - h[i + d.Item1, j + d.Item2] > MaxRise)) cliff.Add((i, j));
-        foreach (var (i, j) in cliff) open[i, j] = false;
-
-        // marching squares: one vertical quad (both faces) per outline segment
-        var verts = new List<Vector3>(); var tris = new List<int>();
-        for (int i = 0; i < nx - 1; i++)
-            for (int j = 0; j < nz - 1; j++)
-            {
-                var corner = new[] { (i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1) };
-                var on = corner.Select(c => open[c.Item1, c.Item2]).ToArray();
-                if (on.All(v => v) || on.All(v => !v)) continue;
-                var mid = new List<Vector3>();
-                for (int e = 0; e < 4; e++)
-                {
-                    if (on[e] == on[(e + 1) % 4]) continue;
-                    var p = corner[e]; var q = corner[(e + 1) % 4];
-                    mid.Add(new Vector3(X0 + (p.Item1 + q.Item1) * 0.5f * Step, 0f, Z0 + (p.Item2 + q.Item2) * 0.5f * Step));
-                }
-                var heights = corner.Where((c, k) => on[k]).Select(c => h[c.Item1, c.Item2]).ToArray();
-                float lo = heights.Min() - 1.5f, hi = heights.Max() + 3f;
-                for (int m = 0; m + 1 < mid.Count; m += 2)
-                {
-                    var local = ferry.InverseTransformPoint((mid[m] + mid[m + 1]) * 0.5f);
-                    if (Mathf.Abs(local.x) <= 3.1f && Mathf.Abs(local.z) <= 7.6f) continue;
-                    int n = verts.Count;
-                    verts.Add(new Vector3(mid[m].x, lo, mid[m].z)); verts.Add(new Vector3(mid[m + 1].x, lo, mid[m + 1].z));
-                    verts.Add(new Vector3(mid[m + 1].x, hi, mid[m + 1].z)); verts.Add(new Vector3(mid[m].x, hi, mid[m].z));
-                    foreach (var t in new[] { 0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2 }) tris.Add(n + t);
-                }
-            }
-        var wall = new GameObject("InvisibleWalls");
-        wall.transform.SetParent(root, false);
-        wall.AddComponent<MeshCollider>().sharedMesh = M.MeshAsset("island_walls", verts.ToArray(), tris.ToArray());
-        Debug.Log($"WORLD: island walls {verts.Count / 4} segments");
     }
 }

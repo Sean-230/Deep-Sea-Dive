@@ -107,6 +107,11 @@ namespace DeepSeaDive.Game
             if (PlantProgress < 1) return;
             PlantProgress = 0;
             inventory.Consume(inventory.twoHanded);
+            PlaceHeartFragment();
+        }
+
+        void PlaceHeartFragment()
+        {
             ShowPlanted(Planted++);
             Beat();
             sound.Play("sfx_fragment_pasang");
